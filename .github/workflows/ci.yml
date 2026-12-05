@@ -104,6 +104,31 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Until the owner turns Pages on (docs/deploy.md), skip the publish and pass, so main stays
+      # green. Any answer other than "on", "off" or "not found" fails the job.
+      - name: Check that GitHub Pages is on with source GitHub Actions
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          if body="$(gh api "repos/$GITHUB_REPOSITORY/pages" 2>&1)"; then
+            build_type="$(printf '%s' "$body" | jq -r '.build_type')"
+            if [ "$build_type" = "workflow" ]; then
+              echo "enabled=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::Pages source is '$build_type', not GitHub Actions; not deploying (docs/deploy.md)."
+              echo "enabled=false" >> "$GITHUB_OUTPUT"
+            fi
+          elif printf '%s' "$body" | grep -q 'HTTP 404'; then
+            echo "::notice::GitHub Pages is not on for this repository yet; not deploying (docs/deploy.md)."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$body"
+            exit 1
+          fi
+
       - name: Deploy to GitHub Pages
         id: deployment
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

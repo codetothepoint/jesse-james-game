@@ -1,6 +1,6 @@
 # ADR-0004 Hosting: GitHub Pages from this repository
 
-Status: Accepted (2026-12-05, by the owner: "we can just use a GitHub page associated with this repo"). Supersedes [ADR-0002](0002-hosting-and-deploy.md).
+Status: Accepted (2026-12-05, by the owner: "we can just use a GitHub page associated with this repo", with no deploy key). Supersedes [ADR-0002](0002-hosting-and-deploy.md). The trigger (every green push to `main`, rather than a hand-started run) is the spec author's choice, put to the owner with the first deploy; changing it changes only the deploy job's `on`/`if`.
 
 ## Context
 
@@ -14,6 +14,7 @@ Status: Accepted (2026-12-05, by the owner: "we can just use a GitHub page assoc
 
 - **Address:** `https://codetothepoint.github.io/jesse-james-game/`, base path `/jesse-james-game/` (`APP.basePath` in `app/src/app.ts`). The PWA manifest's `id`, `start_url` and `scope`, and the service worker's scope, all follow it.
 - **Deploy:** a `deploy` job in `.github/workflows/ci.yml`. On every push to `main`, once every check, the build and the browser tests have passed, the checked `app/dist/` is uploaded as the Pages artifact and published with `actions/deploy-pages`. Pushes to other branches and pull requests never deploy.
+- **Until Pages is on:** the deploy job first asks the API whether Pages is on with source GitHub Actions. If not, it skips the publish with a notice and passes, so `main` stays green before the owner's setting.
 - **Repository setting (owner, once):** Settings, Pages, Source: **GitHub Actions** ([docs/deploy.md](../../docs/deploy.md)).
 
 ## Rules
@@ -32,7 +33,7 @@ Status: Accepted (2026-12-05, by the owner: "we can just use a GitHub page assoc
 ## Consequences
 
 - Every push to `main` that passes the checks is live within minutes. `main` staying green ([docs/workflow.md](../../docs/workflow.md)) now also means the phone always has a working build.
-- Code published here shares an origin with nutri-lab-app (fact 4) without the owner reviewing each deploy, which nutri-lab ADR-0004 R-1 asked for. Mitigations: R-2; CLAUDE.md forbids networking; the content security policy (`connect-src 'self'`, `app/vite.config.ts`) stops the game's code from sending data to any other site.
+- Code published here shares an origin with nutri-lab-app (fact 4) without the owner reviewing each deploy, which nutri-lab ADR-0004 R-1 asked for. Mitigations: R-2; CLAUDE.md forbids networking; the content security policy (`connect-src 'self'`, `app/vite.config.ts`) blocks fetch and XHR to other sites, though not navigation, and `'self'` is the whole shared origin. Before installing, the owner rechecks nutri-lab ADR-0004 R-1 ([docs/deploy.md](../../docs/deploy.md)).
 - `.github/workflows/deploy.yml`, the `APP_DEPLOY_TOKEN` secret and the `jesse-james-game-app` repository are no longer used. The token, if it was ever created, can be revoked.
 - If the repository goes public (OQ-05), its specs, source and full history become readable by anyone. It holds no film material (OQ-01; CLAUDE.md "Never").
 - Actions minutes: a private repository on Free uses its monthly allowance for CI and deploys; a public one does not.

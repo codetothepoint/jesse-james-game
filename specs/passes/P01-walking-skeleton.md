@@ -28,7 +28,8 @@ On Android and iPhone, after the owner's deploy ([docs/deploy.md](../../docs/dep
 | [F01](../features/F01-title.md), [F02](../features/F02-picture-level.md), [F03](../features/F03-cards.md), [F04](../features/F04-ending.md) | Created from what the spike does |
 | [03-art-direction.md](../03-art-direction.md), [05-text.md](../05-text.md) | Created, for these scenes only |
 | [04-audio.md](../04-audio.md), [ADR-0003](../adr/0003-audio-synthesis.md) | Created: the spike's two pieces, synthesised in the game |
-| [open-questions.md](../open-questions.md), [ADR-0002](../adr/0002-hosting-and-deploy.md) | OQ-01 to OQ-03 answered; ADR-0002 accepted |
+| [open-questions.md](../open-questions.md), [ADR-0002](../adr/0002-hosting-and-deploy.md) | OQ-01 to OQ-03 answered; ADR-0002 accepted, then superseded by ADR-0004 the same day |
+| [ADR-0004](../adr/0004-pages-from-this-repository.md), [OQ-05](../open-questions.md) | Created: GitHub Pages from this repository, deployed on every green push to `main` |
 
 Out of scope: a sound switch, an app icon redesign, accessibility text for the canvas, `06-architecture.md`, more levels.
 
