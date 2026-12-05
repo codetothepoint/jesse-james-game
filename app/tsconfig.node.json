@@ -11,6 +11,8 @@
     "scripts",
     "tests",
     "src/app.ts",
-    "src/engine"
+    "src/engine",
+    "src/game",
+    "src/platform/input.ts"
   ]
 }

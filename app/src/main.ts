@@ -1,4 +1,4 @@
-import { SCREEN } from './app.ts'
+import { APP, SCREEN } from './app.ts'
 import { Framebuffer } from './engine/framebuffer.ts'
 import { startLoop } from './engine/loop.ts'
 import { integerScale, Presenter } from './engine/present.ts'
@@ -11,6 +11,8 @@ const canvas = document.querySelector<HTMLCanvasElement>('#screen')
 if (!canvas) {
   throw new Error('Missing <canvas id="screen"> in index.html')
 }
+
+document.body.style.backgroundColor = APP.backgroundColor
 
 const fb = new Framebuffer(SCREEN.width, SCREEN.height)
 const presenter = new Presenter(canvas, fb)

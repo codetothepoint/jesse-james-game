@@ -4,6 +4,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { APP } from '../src/app.ts'
 import { hex } from '../src/engine/color.ts'
 import { Framebuffer } from '../src/engine/framebuffer.ts'
 import { encodePng } from './png.ts'
@@ -14,7 +15,7 @@ const outDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', 
 function drawArt(): Framebuffer {
   const fb = new Framebuffer(GRID, GRID)
   const top = hex('#2b2118')
-  const bottom = hex('#0c0907')
+  const bottom = hex(APP.backgroundColor)
   for (let y = 0; y < GRID; y += 1) {
     for (let x = 0; x < GRID; x += 1) {
       fb.dither(x, y, top, bottom, y / (GRID - 1))

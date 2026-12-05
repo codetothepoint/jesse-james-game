@@ -1,10 +1,10 @@
 name: CI
 
-# Runs on every push to main (docs/workflow.md: commits land on main) and on any pull request
-# opened for an alternative approach. Holds no secrets.
+# Runs on every push to any branch (docs/workflow.md: commits land on main; a branch exists only
+# for an alternative approach the owner asked for) and on any pull request. Holds no secrets.
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
 
 permissions:
@@ -78,4 +78,4 @@ jobs:
 
       - name: Browser tests against the build
         working-directory: app
-        run: npm run e2e
+        run: npx playwright test

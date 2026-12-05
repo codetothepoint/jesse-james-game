@@ -1,27 +1,55 @@
 import type { Presenter } from '../engine/present.ts'
 
+interface Size {
+  width: number
+  height: number
+}
+
+interface Box {
+  left: number
+  top: number
+  width: number
+  height: number
+}
+
+// Maps a point in CSS pixels to game pixels inside the canvas box, or null when it falls outside.
+// Pure, so it is unit-tested (tests/unit/input.test.ts).
+export function toGamePixel(
+  clientX: number,
+  clientY: number,
+  box: Box,
+  size: Size,
+): { x: number; y: number } | null {
+  if (box.width <= 0 || box.height <= 0) {
+    return null
+  }
+  const x = ((clientX - box.left) / box.width) * size.width
+  const y = ((clientY - box.top) / box.height) * size.height
+  if (x < 0 || y < 0 || x >= size.width || y >= size.height) {
+    return null
+  }
+  return { x, y }
+}
+
 // Turns pointer events on the canvas into taps in game-pixel coordinates.
 export function onTap(
   canvas: HTMLCanvasElement,
-  size: { width: number; height: number },
+  size: Size,
   handler: (x: number, y: number) => void,
 ): void {
   canvas.addEventListener('pointerdown', (event) => {
     event.preventDefault()
-    const box = canvas.getBoundingClientRect()
-    if (box.width === 0 || box.height === 0) {
-      return
+    const point = toGamePixel(event.clientX, event.clientY, canvas.getBoundingClientRect(), size)
+    if (point) {
+      handler(point.x, point.y)
     }
-    const x = ((event.clientX - box.left) / box.width) * size.width
-    const y = ((event.clientY - box.top) / box.height) * size.height
-    handler(x, y)
   })
 }
 
-// Keeps the canvas at the largest whole-number scale that fits the window, in CSS pixels.
+// Keeps the canvas at the largest whole-number scale that fits inside the body's safe area.
 export function fitToWindow(
   presenter: Presenter,
-  size: { width: number; height: number },
+  size: Size,
   scaleFor: (w: number, h: number, availW: number, availH: number) => number,
 ): void {
   const fit = (): void => {

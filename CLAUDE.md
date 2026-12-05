@@ -20,7 +20,8 @@ Read this file, then the README of the folder you are working in. Follow the lin
 
 - The layers of `app/src/` and what each may import are in [app/src/README.md](app/src/README.md) and enforced by lint.
 - New folder: add a `README.md` that says what lives there, and link it from the parent folder's README.
-- Generated files (icons, audio, fonts) are made by a script in `app/scripts/` and committed with the script that made them. Never hand-edit a generated file.
+- Generated files are made by a script in `app/scripts/` and committed with the script that made them: images in `app/public/`, binary assets in `app/assets/`, TypeScript data in `app/src/generated/`. Never hand-edit a generated file.
+- Change files under `.github/` only when a work item or the owner asks for it, and say so in the commit message: a workflow can read the deploy token (ADR-0002).
 - `docs/prior-art/` is a frozen reference. Read it; never edit it, import from it, or build it.
 
 ## Never

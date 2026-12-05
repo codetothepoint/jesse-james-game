@@ -38,3 +38,4 @@ The same pattern as nutri-lab:
 
 - Owner setup before the first deploy: [docs/deploy.md](../../docs/deploy.md).
 - GitHub Actions minutes on this private repository count against the Free plan's allowance; CI uses a few minutes per push.
+- The deploy token is a repository secret. On the Free plan a private repository cannot keep it in a protected environment, so any workflow file on `main` could read it, and a commit that edits a workflow could leak or misuse it. The token is scoped to the public build repository only, so the worst case is a bad or defaced build there. CLAUDE.md therefore limits changes under `.github/` to work items or owner requests, named in the commit message, and the owner can revoke the token at any time. Alternative if this ever matters more: a custom domain, or a paid plan with environment secrets and required reviewers.

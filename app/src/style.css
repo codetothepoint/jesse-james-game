@@ -1,5 +1,6 @@
 /* The page is only a dark housing around the game canvas (ADR-0001). Everything the player sees
-   inside the game is drawn into the canvas. */
+   inside the game is drawn into the canvas. The housing colour is APP.backgroundColor, set on the
+   body by main.ts; color-scheme keeps the first paint dark until then. */
 :root {
   color-scheme: dark;
 }
@@ -9,7 +10,6 @@ body {
   margin: 0;
 }
 body {
-  background: #0c0907;
   display: flex;
   align-items: center;
   justify-content: center;

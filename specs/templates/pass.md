@@ -1,6 +1,6 @@
 # Pnn Short name
 
-Status: Planned | In progress | Done
+Status: Proposed | Planned | In progress | Done
 
 ## Goal
 

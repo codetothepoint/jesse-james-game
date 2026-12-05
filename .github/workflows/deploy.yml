@@ -66,7 +66,7 @@ jobs:
 
       - name: Browser tests against the build
         working-directory: app
-        run: npm run e2e
+        run: npx playwright test
 
       - name: Check the build output (ADR-0002)
         run: node tools/check-build-output.mjs app/dist

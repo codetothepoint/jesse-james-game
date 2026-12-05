@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
-import { APP } from './src/app.ts'
+import { APP, SHIPPED_EXTENSIONS } from './src/app.ts'
 
 // ADR-0002: the build is served from a sub-path on GitHub Pages (APP.basePath). Every URL in the app
 // is relative to it, and the e2e tests load the app under it so a wrong path fails locally.
@@ -16,7 +16,8 @@ export default defineConfig({
   plugins: [
     {
       name: 'jjg-index-html',
-      transformIndexHtml: (html) => html.replaceAll('%APP_NAME%', APP.name),
+      transformIndexHtml: (html) =>
+        html.replaceAll('%APP_NAME%', APP.name).replaceAll('%APP_BG%', APP.backgroundColor),
     },
     {
       name: 'jjg-content-security-policy',
@@ -38,7 +39,7 @@ export default defineConfig({
       strategies: 'generateSW',
       includeManifestIcons: false,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,mp3,woff2,ttf}'],
+        globPatterns: [`**/*.{${SHIPPED_EXTENSIONS.join(',')}}`],
         // Music files are a few hundred KB each; keep the precache limit well above that.
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: 'index.html',

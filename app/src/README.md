@@ -4,15 +4,18 @@ Plain TypeScript, no framework ([ADR-0001](../../specs/adr/0001-app-stack.md)). 
 
 ## Layers
 
-Each layer may import only what this table allows. Lint enforces the rows for `engine/` and `game/`.
+Each layer may import only what this table allows. Lint enforces every row (`eslint.config.js`): a forbidden import, a package import in `engine/`, `generated/` or `game/`, or any import of `tests/`, `scripts/` or files outside `app/` fails `npm run check`.
 
-| Folder                          | Holds                                                                                                           | May import                        |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| [engine/](engine/README.md)     | Framebuffer, colour, presenting to the canvas, the game loop                                                    | `engine/` only                    |
-| [game/](game/README.md)         | Scenes and game rules: what the spec describes                                                                  | `game/`, `engine/`                |
-| [platform/](platform/README.md) | Browser services: input, window fitting, service worker, later audio and storage                                | `engine/`, packages, browser APIs |
-| `main.ts`                       | Wires the layers together at start-up. No rules of its own                                                      | Everything                        |
-| `app.ts`                        | Name, base path, colours and screen size. Read by the build config, tests and scripts too, so it touches no DOM | Nothing                           |
-| `style.css`                     | The housing around the canvas                                                                                   | –                                 |
+| Folder                            | Holds                                                                                                            | May import                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [engine/](engine/README.md)       | Framebuffer, colour, presenting to the canvas, the game loop                                                     | `engine/` only                                            |
+| [generated/](generated/README.md) | Data a script in `scripts/` writes as TypeScript, such as bitmap font glyphs. Never edited by hand               | Nothing                                                   |
+| [game/](game/README.md)           | Scenes and game rules: what the spec describes                                                                   | `game/`, `engine/`, `generated/`                          |
+| [platform/](platform/README.md)   | Browser services: input, window fitting, service worker, later audio and storage                                 | `engine/`, `app.ts`, `../assets/`, packages, browser APIs |
+| `main.ts`                         | Wires the layers together at start-up. No rules of its own                                                       | Everything in `src/`                                      |
+| `app.ts`                          | Name, base path, colours, screen size and shipped file types. Read by the build config, tools, tests and scripts | Nothing                                                   |
+| `style.css`                       | The housing around the canvas                                                                                    | –                                                         |
+
+Binary assets (music, font files) live in [`app/assets/`](../assets/README.md), outside `src/`; only `platform/` loads them, by URL. Data the game logic reads, such as glyph shapes, goes to `generated/` instead.
 
 Why: game rules stay testable in Node without a browser, and the engine can be reused by asset scripts (`app/scripts/` draws the icons with it).

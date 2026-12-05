@@ -1,10 +1,12 @@
 // Checks a built app/dist before it is published (ADR-0002): it must hold an index page and a
-// service worker, no source maps, and only the file types the game ships.
+// service worker, no source maps, and only the file types the game ships (SHIPPED_EXTENSIONS in
+// app/src/app.ts, the one list; Node 22.18+ imports the .ts file directly).
 // Usage: node tools/check-build-output.mjs <dist folder>   (exits 1 on any problem)
 import { existsSync, readdirSync } from 'node:fs'
 import { extname, join, relative } from 'node:path'
+import { SHIPPED_EXTENSIONS } from '../app/src/app.ts'
 
-const ALLOWED = new Set(['.html', '.js', '.css', '.webmanifest', '.png', '.mp3', '.woff2', '.ttf'])
+const ALLOWED = new Set(SHIPPED_EXTENSIONS.map((ext) => `.${ext}`))
 const ALLOWED_NAMES = new Set(['.nojekyll'])
 
 const dist = process.argv[2]

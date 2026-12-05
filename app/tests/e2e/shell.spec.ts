@@ -1,8 +1,18 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { APP, SCREEN } from '../../src/app.ts'
+import { MARKER } from '../../src/game/placeholder.ts'
 
 // Pass 0 (specs/passes/P00-scaffold.md): the production build loads under the base path, draws into
-// the canvas at a whole-number scale, and is installable.
+// the canvas at a whole-number scale, maps taps to the right game pixel, and is installable.
+
+const pixelAt = (page: Page, x: number, y: number) =>
+  page
+    .locator('canvas#screen')
+    .evaluate(
+      (el: HTMLCanvasElement, at) =>
+        Array.from(el.getContext('2d')?.getImageData(at.x, at.y, 1, 1).data.slice(0, 3) ?? []),
+      { x, y },
+    )
 
 test('the game screen draws at a whole-number scale', async ({ page }) => {
   await page.goto('')
@@ -18,13 +28,26 @@ test('the game screen draws at a whole-number scale', async ({ page }) => {
   expect(size.backingW).toBe(SCREEN.width)
   expect(size.backingH).toBe(SCREEN.height)
   const devicePixelsPerGamePixel = (size.cssW * size.dpr) / SCREEN.width
-  expect(devicePixelsPerGamePixel).toBeCloseTo(Math.round(devicePixelsPerGamePixel), 5)
-  // Something other than a blank canvas was drawn.
-  const painted = await canvas.evaluate((el: HTMLCanvasElement) => {
-    const data = el.getContext('2d')?.getImageData(0, 0, el.width, el.height).data ?? []
-    return Array.from(data).some((v, i) => i % 4 !== 3 && v > 0)
-  })
-  expect(painted).toBe(true)
+  expect(Math.abs(devicePixelsPerGamePixel - Math.round(devicePixelsPerGamePixel))).toBeLessThan(
+    0.01,
+  )
+  // The first frame has been drawn (the canvas starts black).
+  await expect.poll(async () => (await pixelAt(page, 90, 10)).some((v) => v > 0)).toBe(true)
+})
+
+test('a tap lands on the game pixel under the finger', async ({ page }) => {
+  await page.goto('')
+  const canvas = page.locator('canvas#screen')
+  const box = await canvas.boundingBox()
+  expect(box).not.toBeNull()
+  if (!box) return
+  // Game pixel (30, 250), tapped at its centre.
+  const target = { x: 30, y: 250 }
+  await page.mouse.click(
+    box.x + ((target.x + 0.5) / SCREEN.width) * box.width,
+    box.y + ((target.y + 0.5) / SCREEN.height) * box.height,
+  )
+  await expect.poll(() => pixelAt(page, target.x, target.y)).toEqual([...MARKER])
 })
 
 test('the manifest and icons resolve under the base path', async ({ page, request }) => {
@@ -46,6 +69,7 @@ test('the manifest and icons resolve under the base path', async ({ page, reques
     expect(response.status(), icon.src).toBe(200)
   }
   const touch = await page.locator('link[rel="apple-touch-icon"]').getAttribute('href')
+  expect(touch?.startsWith(APP.basePath)).toBe(true)
   expect((await request.get(new URL(touch ?? '', page.url()).href)).status()).toBe(200)
 })
 
