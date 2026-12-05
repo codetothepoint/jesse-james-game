@@ -46,6 +46,15 @@ export function onTap(
   })
 }
 
+// Calls `handler` at the end of each touch or click on the canvas. A touch's pointerdown does not
+// count as a user gesture in every browser (Android Chrome), its pointerup and touchend do, so
+// anything that needs one, like starting sound (AU-07), listens here as well as on the tap.
+export function onGestureEnd(canvas: HTMLCanvasElement, handler: () => void): void {
+  for (const type of ['pointerup', 'touchend', 'click'] as const) {
+    canvas.addEventListener(type, handler)
+  }
+}
+
 // Keeps the canvas at the largest whole-number scale that fits inside the body's safe area.
 export function fitToWindow(
   presenter: Presenter,

@@ -6,7 +6,7 @@ import { Game } from './game/flow.ts'
 import { renderPiecesInSteps, SAMPLE_RATE } from './game/music/index.ts'
 import { HEIGHT, WIDTH } from './game/screen.ts'
 import { MusicPlayer } from './platform/audio.ts'
-import { fitToWindow, onTap } from './platform/input.ts'
+import { fitToWindow, onGestureEnd, onTap } from './platform/input.ts'
 import { registerServiceWorker } from './platform/service-worker.ts'
 
 // Wires engine, game and platform together. Holds no game rules.
@@ -49,10 +49,27 @@ function renderSomeMusic(): void {
   }
 }
 
+// AU-07: sound is best-effort. A browser without Web Audio, or one that refuses it, must never stop
+// the game, so every call into the player is caught here.
+function withSound(action: () => void): void {
+  try {
+    action()
+  } catch (error) {
+    console.warn('Music unavailable:', error)
+  }
+}
+
 fitToWindow(presenter, SCREEN, integerScale)
 onTap(canvas, SCREEN, (x, y) => {
-  music.unlock() // AU-07: the tap is the gesture that lets sound play
   game.tap(x, y)
+  withSound(() => {
+    music.unlock() // AU-07: the tap is the gesture that lets sound play
+  })
+})
+onGestureEnd(canvas, () => {
+  withSound(() => {
+    music.unlock()
+  })
 })
 startLoop({
   update: (dt) => {
@@ -61,7 +78,9 @@ startLoop({
   draw: () => {
     game.draw(fb)
     presenter.present(fb)
-    music.update(game.music())
+    withSound(() => {
+      music.update(game.music())
+    })
     renderSomeMusic()
   },
 })

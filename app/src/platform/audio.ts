@@ -23,6 +23,12 @@ interface AudioSessionNavigator {
   audioSession?: { type: string }
 }
 
+// iPhones before iOS 14.5 have only the prefixed constructor, and some browsers have neither.
+interface SoundWindow {
+  AudioContext?: typeof AudioContext
+  webkitAudioContext?: typeof AudioContext
+}
+
 export class MusicPlayer {
   readonly #rate: number
   readonly #samples = new Map<string, Float32Array>()
@@ -51,7 +57,12 @@ export class MusicPlayer {
       if (session) {
         session.type = 'playback'
       }
-      this.#context = new AudioContext()
+      const sound = window as SoundWindow
+      const Context = sound.AudioContext ?? sound.webkitAudioContext
+      if (!Context) {
+        return // no Web Audio: the game plays on in silence
+      }
+      this.#context = new Context()
       // A silent sound started inside the gesture opens audio on older iPhones.
       const silence = this.#context.createBufferSource()
       silence.buffer = this.#context.createBuffer(1, 1, this.#context.sampleRate)

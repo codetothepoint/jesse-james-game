@@ -69,7 +69,7 @@ Out of scope: a sound switch, an app icon redesign, accessibility text for the c
 
 ### P01-W6 Deploy and phone check
 
-- **Owner:** the setup in [docs/deploy.md](../../docs/deploy.md), the deploy, and the [phone check](../../docs/phone-check.md) with the demo above. Extra items: music plays after the first tap; with the ringer switch off on iPhone (AU-08).
+- **Owner:** the setup in [docs/deploy.md](../../docs/deploy.md), the deploy, and the [phone check](../../docs/phone-check.md) with the demo above. Extra items: music starts on the title tap itself, not a later one, on both phones (AU-07); it plays with the ringer switch off on iPhone (AU-08).
 
 ## Review
 
