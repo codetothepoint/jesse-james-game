@@ -15,6 +15,11 @@ Read this file, then the README of the folder you are working in. Follow the lin
 - Work on `main`. One commit is one unit of work: a work item, a spec change, or a review fix. No branches or pull requests unless the owner asks for an alternative approach ([docs/workflow.md](docs/workflow.md)).
 - `cd app && npm run check` and `node tools/check-docs.mjs` pass before every commit. `main` stays green.
 - Commit message: a short summary line, a blank line, then what changed and why, ending with the IDs covered (`Covers: P01, F01-R2`).
+- Commit and push as you go: each unit of work is committed and pushed to `origin main` as soon as its checks pass, so a crash or lost connection never loses more than one unit. Never hold a long run of uncommitted or unpushed work.
+
+## Models
+
+- Right-size the model to the work. Specs are detailed, so builders and other worker agents start on the cheapest tier that can do the job and move up only when the output fails the checks or the review. Stronger models are for spec and design reasoning and the adversarial review. Keep token spend low on routine work ([docs/workflow.md](docs/workflow.md), Who does what).
 
 ## Layout rules
 
