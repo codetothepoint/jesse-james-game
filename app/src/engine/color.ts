@@ -20,3 +20,14 @@ const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => 
 export function bayer(x: number, y: number): number {
   return BAYER[(y & 3) * 4 + (x & 3)] ?? 0
 }
+
+// A ramp is a list of colours from dark to light. Picks the colour for light level `level` (0..1)
+// at pixel (x, y), dithering between the two nearest colours (specs/03-art-direction.md AR-02).
+export function shade(ramp: readonly Rgb[], level: number, x: number, y: number): Rgb {
+  const last = ramp.length - 1
+  const f = Math.min(1, Math.max(0, level)) * last
+  const i = Math.floor(f)
+  const lower = ramp[i] ?? ramp[last] ?? [0, 0, 0]
+  const upper = ramp[Math.min(i + 1, last)] ?? lower
+  return f - i > bayer(Math.floor(x), Math.floor(y)) ? upper : lower
+}

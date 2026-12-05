@@ -17,7 +17,8 @@
     "test": "vitest run",
     "e2e": "npm run build && playwright test",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build",
-    "icons": "node scripts/render-icons.ts"
+    "icons": "node scripts/render-icons.ts",
+    "fonts": "python3 scripts/build-fonts.py && prettier --write src/generated/fonts.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

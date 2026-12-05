@@ -12,6 +12,7 @@
     "tests",
     "src/app.ts",
     "src/engine",
+    "src/generated",
     "src/game",
     "src/platform/input.ts"
   ]
