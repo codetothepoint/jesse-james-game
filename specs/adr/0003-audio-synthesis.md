@@ -12,7 +12,7 @@ Status: Proposed (2026-12-05), built in P01.
 ## Decision
 
 - The scores are data in `app/src/game/music/`. A synthesiser in `app/src/engine/synth.ts` turns a score into samples: pure TypeScript, no browser, unit-tested in Node.
-- The game renders both pieces once at start-up, at 22,050 samples a second, shortly after the first frame, and keeps the samples in memory.
+- The game renders both pieces at 32,000 samples a second, a few notes per frame starting after the first frame, so the title keeps drawing while they render (a few hundred milliseconds in all on Node). It keeps the samples in memory.
 - `app/src/platform/audio.ts` plays them through Web Audio: one `AudioContext`, resumed on the first tap; an `AudioBuffer` per piece; a gain node for volume. The level piece loops with no gap. It sets `navigator.audioSession.type = "playback"` where the browser has it (AU-08).
 - No audio files ship, so there is nothing to fetch, cache or fail to load.
 
@@ -23,6 +23,6 @@ Status: Proposed (2026-12-05), built in P01.
 
 ## Consequences
 
-- Start-up spends a little time rendering (measured in P01's tests on Node; well under a second).
+- Start-up spends a little time rendering, spread over frames (about 0.4 s of work for both pieces on Node in P01; slower on a phone).
 - On an older iPhone without `navigator.audioSession`, music is silent while the ringer switch is off. The phone check records it.
 - A change to the music is a change to code, reviewed like code.
