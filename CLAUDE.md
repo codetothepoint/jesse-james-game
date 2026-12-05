@@ -26,12 +26,12 @@ Read this file, then the README of the folder you are working in. Follow the lin
 - The layers of `app/src/` and what each may import are in [app/src/README.md](app/src/README.md) and enforced by lint.
 - New folder: add a `README.md` that says what lives there, and link it from the parent folder's README.
 - Generated files are made by a script in `app/scripts/` and committed with the script that made them: images in `app/public/`, binary assets in `app/assets/`, TypeScript data in `app/src/generated/`. Never hand-edit a generated file.
-- Change files under `.github/` only when a work item or the owner asks for it, and say so in the commit message: a workflow can read the deploy token (ADR-0002).
+- Change files under `.github/` only when a work item or the owner asks for it, and say so in the commit message: every green push to `main` publishes the game (ADR-0004).
 - `docs/prior-art/` is a frozen reference. Read it; never edit it, import from it, or build it.
 
 ## Never
 
-- Never start the deploy workflow or handle the deploy token ([specs/adr/0002-hosting-and-deploy.md](specs/adr/0002-hosting-and-deploy.md)).
+- Never change repository settings (Pages included), and never deploy except by pushing a commit to `main` that passes the checks ([specs/adr/0004-pages-from-this-repository.md](specs/adr/0004-pages-from-this-repository.md)). A push to `main` goes live on the owner's phone.
 - Never add networking, analytics, accounts, ads, or tracking.
 - Never add the film's music, images, dialogue, or other copyrighted material. The music is original (OQ-01, answered).
-- Never add storage names that are not prefixed `jjg-`. This game shares a web origin with another app of the owner's (ADR-0002).
+- Never add storage names that are not prefixed `jjg-`. This game shares a web origin with another app of the owner's (ADR-0004 R-2).

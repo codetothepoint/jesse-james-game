@@ -10,4 +10,4 @@ Rules every scene and pass follows. They win over every other document ([README.
 - **G-04 Time to read.** Text is held long enough to read twice before it can go away, and is never dismissed by a tap made before it could be read.
 - **G-05 Private.** No networking, analytics, accounts, ads or tracking. The game works fully offline once installed.
 - **G-06 Square pixels.** The game is a 180 x 320 portrait screen, enlarged by whole numbers ([ADR-0001](adr/0001-app-stack.md)).
-- **G-07 Own storage.** Any browser storage name starts with `jjg-` ([ADR-0002](adr/0002-hosting-and-deploy.md) R-2).
+- **G-07 Own storage.** Any browser storage name starts with `jjg-` ([ADR-0004](adr/0004-pages-from-this-repository.md) R-2).

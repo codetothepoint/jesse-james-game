@@ -1,6 +1,6 @@
 # ADR-0002 Hosting and deploy
 
-Status: Accepted (2026-12-05, by the owner, answering OQ-03).
+Status: Superseded by [ADR-0004](0004-pages-from-this-repository.md) (2026-12-05). Accepted earlier the same day by the owner, answering OQ-03; the deploy it describes never ran.
 
 ## Context
 
