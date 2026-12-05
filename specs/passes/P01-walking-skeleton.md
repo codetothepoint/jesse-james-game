@@ -50,7 +50,7 @@ Out of scope: a sound switch, an app icon redesign, accessibility text for the c
 
 - **Read:** [04-audio.md](../04-audio.md), [ADR-0003](../adr/0003-audio-synthesis.md).
 - **Deliverables:** `engine/synth.ts`; the two scores in `game/music/`; `platform/audio.ts`.
-- **Covers:** AU-01 to AU-09.
+- **Covers:** AU-01 to AU-10.
 - **Done when:** unit tests on the rendered samples (length, level, loop, fades) pass.
 
 ### P01-W4 The parlour

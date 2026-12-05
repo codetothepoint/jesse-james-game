@@ -2,7 +2,10 @@ import { APP, SCREEN } from './app.ts'
 import { Framebuffer } from './engine/framebuffer.ts'
 import { startLoop } from './engine/loop.ts'
 import { integerScale, Presenter } from './engine/present.ts'
-import { createPlaceholder } from './game/placeholder.ts'
+import { Game } from './game/flow.ts'
+import { renderPiecesInSteps, SAMPLE_RATE } from './game/music/index.ts'
+import { HEIGHT, WIDTH } from './game/screen.ts'
+import { MusicPlayer } from './platform/audio.ts'
 import { fitToWindow, onTap } from './platform/input.ts'
 import { registerServiceWorker } from './platform/service-worker.ts'
 
@@ -11,24 +14,55 @@ const canvas = document.querySelector<HTMLCanvasElement>('#screen')
 if (!canvas) {
   throw new Error('Missing <canvas id="screen"> in index.html')
 }
+if (SCREEN.width !== WIDTH || SCREEN.height !== HEIGHT) {
+  throw new Error('app.ts SCREEN and game/screen.ts disagree')
+}
 
 document.body.style.backgroundColor = APP.backgroundColor
 
 const fb = new Framebuffer(SCREEN.width, SCREEN.height)
 const presenter = new Presenter(canvas, fb)
-const scene = createPlaceholder()
+const game = new Game(Math.random)
+const music = new MusicPlayer(SAMPLE_RATE)
+
+// ADR-0003: the pieces render a few notes per frame, after the first frame, so the title keeps
+// drawing. Each frame spends at most RENDER_BUDGET_MS on it.
+const RENDER_BUDGET_MS = 6
+const rendering = renderPiecesInSteps(SAMPLE_RATE)
+let rendered = false
+let firstFrame = true
+
+function renderSomeMusic(): void {
+  if (rendered || firstFrame) {
+    firstFrame = false
+    return
+  }
+  const stop = performance.now() + RENDER_BUDGET_MS
+  while (performance.now() < stop) {
+    const step = rendering.next()
+    if (step.done) {
+      music.add('level', step.value.level)
+      music.add('credits', step.value.credits)
+      rendered = true
+      return
+    }
+  }
+}
 
 fitToWindow(presenter, SCREEN, integerScale)
 onTap(canvas, SCREEN, (x, y) => {
-  scene.tap(x, y)
+  music.unlock() // AU-07: the tap is the gesture that lets sound play
+  game.tap(x, y)
 })
 startLoop({
   update: (dt) => {
-    scene.update(dt)
+    game.update(dt)
   },
   draw: () => {
-    scene.draw(fb)
+    game.draw(fb)
     presenter.present(fb)
+    music.update(game.music())
+    renderSomeMusic()
   },
 })
 registerServiceWorker()

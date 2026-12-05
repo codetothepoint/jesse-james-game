@@ -25,3 +25,4 @@ Both are the spike's pieces (`docs/prior-art/spike/tools/music.py`), kept note f
 - **AU-07 First tap.** Sound starts on the first tap (iPhone allows no sound before a gesture). If the pieces are not ready yet, the level piece starts as soon as it is.
 - **AU-08 Ringer switch.** Where the browser lets the game say it plays media, it does, so music plays on an iPhone with the ringer switched off, as it did in the spike.
 - **AU-09 Silence.** No music on the title before the first tap, during the cut, on the win card, or on the title after the credits.
+- **AU-10 Out of sight.** While the game is hidden (another app in front, the screen locked), its music pauses, and it picks up where it was when the game comes back.

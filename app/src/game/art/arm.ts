@@ -10,7 +10,8 @@ import { RAMPS, tone } from './palette.ts'
 
 export const SHOULDER = [196, 440] as const
 
-// o outline, D dark, M mid, L light; the fingertip is at the top centre.
+// o outline, D dark, M mid, L light. The fingertip is the middle of the top row's three pixels.
+const FINGERTIP = [7.5, 0] as const
 const HAND = [
   '......ooo...........',
   '.....oLMMo..........',
@@ -69,7 +70,13 @@ export function drawArm(fb: Framebuffer, tx: number, ty: number): void {
   const dy = (ty - shy) / length
   const sprite = hand()
   const reach = sprite.height
-  fb.blitRotated(sprite, tx - dx * (reach / 2), ty - dy * (reach / 2), Math.atan2(dx, -dy))
+  // Turn the sprite to point along the arm, with the tip of its finger on (tx, ty).
+  const angle = Math.atan2(dx, -dy)
+  const u = FINGERTIP[0] - sprite.width / 2
+  const v = FINGERTIP[1] - sprite.height / 2
+  const cos = Math.cos(angle)
+  const sin = Math.sin(angle)
+  fb.blitRotated(sprite, tx - (cos * u - sin * v), ty - (sin * u + cos * v), angle)
   // The sleeve, from the shoulder to the wrist, lit from the upper left.
   const wx = tx - dx * (reach - 5)
   const wy = ty - dy * (reach - 5)

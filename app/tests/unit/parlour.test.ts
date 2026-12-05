@@ -123,10 +123,11 @@ describe('the room', () => {
       const fb = new Framebuffer(WIDTH, HEIGHT)
       drawArm(fb, tx, ty)
       let near = false
-      for (let dy = -2; dy <= 2; dy += 1) {
-        for (let dx = -2; dx <= 2; dx += 1) near ||= fb.opaque(tx + dx, ty + dy)
+      for (let dy = -1; dy <= 1; dy += 1) {
+        for (let dx = -1; dx <= 1; dx += 1) near ||= fb.opaque(tx + dx, ty + dy)
       }
       expect(near).toBe(true)
+      expect(fb.opaque(tx, ty)).toBe(true)
       expect(fb.opaque(tx, ty - 6)).toBe(false) // nothing past the fingertip along the arm
     }
   })
