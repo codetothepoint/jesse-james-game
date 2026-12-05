@@ -1,20 +1,22 @@
 # Deploy
 
-How the game gets from `main` to the phones, per [ADR-0002](../specs/adr/0002-hosting-and-deploy.md) (Accepted 2026-12-05). Agents never run any step here.
+How the game gets from `main` to the phones, per [ADR-0004](../specs/adr/0004-pages-from-this-repository.md).
+
+The game is at **https://codetothepoint.github.io/jesse-james-game/**.
 
 ## One-time owner setup
 
-1. On GitHub, create the **public** repository `codetothepoint/jesse-james-game-app`, empty (no README, no licence).
-2. Create a fine-grained personal access token: repository access **only** `jesse-james-game-app`; permissions Contents read and write (Metadata read-only is added automatically); an expiry date at most a year out.
-3. In this repository, Settings, Secrets and variables, Actions: add the secret `APP_DEPLOY_TOKEN` with that token.
-4. Before installing on a phone, check nutri-lab's ADR-0004 R-1 again: no custom domain on the account's user site, and every Pages site on the account is one you review. This game becomes one of them.
+1. GitHub Pages needs this repository to be public, or a paid plan such as GitHub Pro ([OQ-05](../specs/open-questions.md)). To make it public: Settings, General, Danger Zone, **Change visibility**, Public.
+2. Settings, **Pages**, Build and deployment, Source: **GitHub Actions**.
+3. Re-run the latest CI run on `main` (Actions, CI, the newest run, **Re-run all jobs**), or push any commit to `main`. Later deploys need nothing.
 
 ## Each deploy
 
-1. Actions, **Deploy**, Run workflow, on `main`.
-2. The `build` job runs every check and the browser tests, builds, and checks the build output. It holds no secrets.
-3. The `publish` job pushes the build to `jesse-james-game-app` as one commit, "Deploy" and the source commit's short hash.
-4. The first time only: in `jesse-james-game-app`, Settings, Pages, deploy from the `main` branch, root folder.
-5. The game is at `https://codetothepoint.github.io/jesse-james-game-app/`. Run the [phone check](phone-check.md).
+1. A commit lands on `main`. CI's `checks` job runs every check, the build and the browser tests, then checks the build output. It holds no secrets.
+2. On `main` only, the same job uploads the tested `app/dist/` as the Pages artifact.
+3. The `deploy` job, which needs `checks`, publishes that artifact with `actions/deploy-pages`. It holds only the workflow's own token (`pages: write`, `id-token: write`) and runs no repository code.
+4. If the deploy changed what a pass shows, run the [phone check](phone-check.md).
+
+Pushes to other branches and pull requests run the checks but never deploy. Agents never change the Pages settings (ADR-0004 R-4).
 
 An installed game picks up the new version the next time it is opened after every window of it was closed.

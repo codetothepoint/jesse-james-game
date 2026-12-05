@@ -16,7 +16,7 @@ It ships as a web app (PWA) that installs to the home screen on Android and iPho
 | `app/` | The game: source, tests, assets, scripts | [app/README.md](app/README.md) |
 | `docs/` | How we work, phone checks, deploy setup, prior art | [docs/README.md](docs/README.md) |
 | `tools/` | Repository checks that are not part of the app | [tools/README.md](tools/README.md) |
-| `.github/workflows/` | CI on every push; deploy started by hand | [docs/deploy.md](docs/deploy.md) |
+| `.github/workflows/` | CI on every push; a green push to `main` deploys to GitHub Pages | [docs/deploy.md](docs/deploy.md) |
 | `CLAUDE.md` | Rules for coding agents | [CLAUDE.md](CLAUDE.md) |
 
 Every folder has a README that says what lives there and links onward, so an agent can find its way by reading one README at a time instead of loading the whole tree. `tools/check-docs.mjs` keeps that true.

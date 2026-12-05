@@ -24,7 +24,7 @@ The game: an installable web app (PWA) for Android and iPhone, built per [ADR-00
 | `npm run dev`     | Dev server with hot reload (no service worker)                                                                                       |
 | `npm run check`   | Lint, format check, type-check, unit tests, build. Must pass before every commit                                                     |
 | `npm run e2e`     | Builds, then runs the browser tests against `dist/`. Needs Playwright browsers: `npx playwright install --with-deps chromium webkit` |
-| `npm run preview` | Serve the built `dist/` at `http://localhost:4173/jesse-james-game-app/`                                                             |
+| `npm run preview` | Serve the built `dist/` at `http://localhost:4173/jesse-james-game/`                                                                 |
 | `npm run icons`   | Redraw the icons in `public/icons/`                                                                                                  |
 | `npm run format`  | Fix formatting                                                                                                                       |
 

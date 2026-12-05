@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
 import { APP, SHIPPED_EXTENSIONS } from './src/app.ts'
 
-// ADR-0002: the build is served from a sub-path on GitHub Pages (APP.basePath). Every URL in the app
+// ADR-0004: the build is served from a sub-path on GitHub Pages (APP.basePath). Every URL in the app
 // is relative to it, and the e2e tests load the app under it so a wrong path fails locally.
 const BASE_PATH = APP.basePath
 
