@@ -73,7 +73,23 @@ Out of scope: a sound switch, an app icon redesign, accessibility text for the c
 
 ## Review
 
-To be filled in after the adversarial review.
+An adversarial review (2026-12-05) of the build at 59c49d4 found 11 issues. All are resolved on `main`; each fix is its own commit, titled "Review fix: ...".
+
+| # | Finding | Resolution |
+|---|---|---|
+| 1 | A touch's pointerdown is not a user gesture on Android Chrome, so music could wait for a second tap | Sound also unlocks on pointerup, touchend and click; AU-07 says Android too; the phone check checks music on the title tap |
+| 2 | A throw from the audio player (no `AudioContext` on old iPhones) froze the title or stopped the loop | The tap reaches the game first; every audio call is caught; falls back to `webkitAudioContext` |
+| 3 | Frames too heavy for phones (7.4 ms title, 4.9 ms level on a desktop), drawn on every animation frame; render steps up to 34 ms | Shadow limited to its box, reflection buffers reused, in-place band blend, draw only when a step ran, echoes and finishing passes as separate steps: 3.5 ms and 3.1 ms; longest render step about 11 ms (one long lead note), which a phone may still feel once while the title shows |
+| 4 | The credits piece lacked the spike's 0.4 s fade-in | Added, with AU-06 and a test |
+| 5 | F02-R7 and F02-R13 had been changed away from the spike without the owner | F02-R7 is the spike's again (hit judged at the tap). F02-R13 keeps a card earned during a quick second tap, where the spike skipped it: [OQ-04](../open-questions.md) asks the owner |
+| 6 | Claimed IDs with no test: the music player, TX-01 to TX-14, title and hint text, a dropped waiting card | Tests for each, including one that reads `05-text.md` itself |
+| 7 | The browser tests' clock was not paused; no browser test closed a card | Clock paused with `pauseAt`; the card test now closes the card |
+| 8 | Card and ending timing tests were loose by about 0.08 s | They count from the screen's own clock, a step either side |
+| 9 | Sleeve 31 to 17 px against AR-09's 30 to 16; stale READMEs on music files | Fixed, with a sleeve test |
+| 10 | AR-11, F04-R5, F04-R6 and the flow diagram disagreed with the code or were unclear; the credits jumped 6 px at the hold | Specs reworded; the roll now stops on its own "The End" line |
+| 11 | Each piece held in memory twice | The samples are dropped once the `AudioBuffer` exists |
+
+Judgement calls made overnight without the owner, for his review: F02-R13 (OQ-04); F04-R6's roll now stops rather than redrawing "The End" (the spike's 6 px jump); seeded random is mulberry32; sounds start on Android's first tap as on iPhone. The phone preview page used for a first look is a private claude.ai page built from `main`, not the deploy.
 
 ## Phone check
 
