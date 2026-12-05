@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { Framebuffer } from '../../src/engine/framebuffer.ts'
 import { seeded } from '../../src/engine/random.ts'
-import { DIM_PARCHMENT, INK } from '../../src/game/art/palette.ts'
+import { DIM_PARCHMENT, GILT, INK, PARCHMENT } from '../../src/game/art/palette.ts'
+import { wall } from '../../src/game/art/wall.ts'
 import { placement } from '../../src/game/art/picture.ts'
 import { cardLines, cardTop, ORNAMENT_FROM_EDGE } from '../../src/game/card.ts'
 import { FONTS } from '../../src/game/fonts.ts'
@@ -15,7 +16,13 @@ import {
   WIN_ALONE,
   WIN_TAP_FROM,
 } from '../../src/game/flow.ts'
-import { CREDITS_HOLD, CREDITS_SPEED, creditsBottom, drawCredits } from '../../src/game/screens.ts'
+import {
+  CREDITS_HOLD,
+  CREDITS_SPEED,
+  creditsBottom,
+  drawCredits,
+  drawWinCard,
+} from '../../src/game/screens.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
 import { MONOLOGUE, WIN_CARD } from '../../src/game/text.ts'
 
@@ -24,6 +31,14 @@ import { MONOLOGUE, WIN_CARD } from '../../src/game/text.ts'
 const STEP = 1 / 60
 const run = (game: Game, seconds: number): void => {
   for (let t = 0; t < seconds - 1e-9; t += STEP) game.update(STEP)
+}
+// Runs until the game has been on its screen for `seconds`, so timings are checked exactly.
+const runTo = (game: Game, seconds: number): void => {
+  while (game.since < seconds) game.update(STEP)
+}
+// Runs until the game moves on to `screen`.
+const runUntil = (game: Game, screen: string): void => {
+  for (let guard = 0; guard < 60 * 120 && game.screen !== screen; guard += 1) game.update(STEP)
 }
 const tapPicture = (game: Game): void => {
   const p = placement(game.level.tilt)
@@ -74,13 +89,13 @@ describe('F01 title', () => {
 })
 
 describe('F03 cards', () => {
-  it('F03-AC1 a tap at 2.3 s leaves the card; at 2.5 s it closes', () => {
+  it('F03-AC1 a tap just before 2.4 s leaves the card; at 2.4 s it closes', () => {
     const game = new Game(seeded(2))
     toFirstCard(game)
-    run(game, 2.3)
+    runTo(game, CARD_TAP_FROM - STEP)
     game.tap(1, 1)
     expect(game.screen).toBe('card')
-    run(game, 0.2)
+    runTo(game, CARD_TAP_FROM)
     game.tap(1, 1)
     expect(game.screen).toBe('level')
   })
@@ -89,9 +104,9 @@ describe('F03 cards', () => {
     const game = new Game(seeded(3))
     toFirstCard(game)
     expect(game.music()).toMatchObject({ piece: 'level', volume: 0.45 })
-    run(game, CARD_STAYS - 0.1)
+    runTo(game, CARD_STAYS - STEP)
     expect(game.screen).toBe('card')
-    run(game, 0.2)
+    game.update(STEP)
     expect(game.screen).toBe('level')
     expect(game.music().volume).toBe(0.9)
   })
@@ -140,9 +155,9 @@ describe('the cut and the ending', () => {
   it('F04-AC1 the win card shows 2.6 s after the cut starts', () => {
     const game = new Game(seeded(5))
     toCut(game)
-    run(game, CUT_TO_WIN - 0.05)
+    runTo(game, CUT_TO_WIN - STEP)
     expect(game.screen).toBe('cut')
-    run(game, 0.1)
+    game.update(STEP)
     expect(game.screen).toBe('win')
     expect(game.music().piece).toBeNull()
   })
@@ -150,11 +165,11 @@ describe('the cut and the ending', () => {
   it('F04-AC2 a tap before 7.5 s leaves the win card; from 7.5 s it opens the credits', () => {
     const game = new Game(seeded(6))
     toCut(game)
-    run(game, CUT_TO_WIN + 0.05)
-    run(game, WIN_TAP_FROM - 0.2)
+    runUntil(game, 'win')
+    runTo(game, WIN_TAP_FROM - STEP)
     game.tap(1, 1)
     expect(game.screen).toBe('win')
-    run(game, 0.2)
+    runTo(game, WIN_TAP_FROM)
     game.tap(1, 1)
     expect(game.screen).toBe('credits')
     expect(game.music()).toMatchObject({ piece: 'credits', loop: false, volume: 0.95 })
@@ -163,10 +178,10 @@ describe('the cut and the ending', () => {
   it('F04-AC2 with no tap the credits open at 27 s', () => {
     const game = new Game(seeded(7))
     toCut(game)
-    run(game, CUT_TO_WIN + 0.05)
-    run(game, WIN_ALONE - 0.1)
+    runUntil(game, 'win')
+    runTo(game, WIN_ALONE - STEP)
     expect(game.screen).toBe('win')
-    run(game, 0.2)
+    game.update(STEP)
     expect(game.screen).toBe('credits')
   })
 
@@ -211,12 +226,13 @@ describe('the cut and the ending', () => {
     const game = new Game(seeded(9))
     toCut(game)
     const old = game.level
-    run(game, CUT_TO_WIN + 0.05)
-    run(game, WIN_ALONE + 0.1)
-    run(game, CREDITS_TAP_FROM - 0.2)
+    runUntil(game, 'win')
+    runUntil(game, 'credits')
+    expect(game.screen).toBe('credits')
+    runTo(game, CREDITS_TAP_FROM - STEP)
     game.tap(1, 1)
     expect(game.screen).toBe('credits')
-    run(game, 0.2)
+    runTo(game, CREDITS_TAP_FROM)
     game.tap(1, 1)
     expect(game.screen).toBe('title')
     expect(game.music().piece).toBeNull()
@@ -252,5 +268,53 @@ describe('the cut and the ending', () => {
       screens.add(game.screen)
     }
     expect([...screens].sort()).toEqual(['card', 'credits', 'cut', 'level', 'win'])
+  })
+})
+
+// Pixels of exactly `color` in rows y0 (inclusive) to y1 (exclusive).
+function countColor(fb: Framebuffer, color: readonly number[], y0: number, y1: number): number {
+  let n = 0
+  for (let y = y0; y < y1; y += 1)
+    for (let x = 0; x < fb.width; x += 1) if (fb.get(x, y).join() === color.join()) n += 1
+  return n
+}
+const rows = (fb: Framebuffer, y0: number, y1: number): number[] => [
+  ...fb.pixels.subarray(y0 * fb.width * 4, y1 * fb.width * 4),
+]
+
+describe('text on screen', () => {
+  it('F01-R2 F01-R3 the name in gilt and parchment; TAP TO BEGIN blinks', () => {
+    const game = new Game(seeded(12))
+    const fb = new Framebuffer(WIDTH, HEIGHT)
+    run(game, 0.1)
+    game.draw(fb)
+    expect(countColor(fb, GILT, 196, 219)).toBeGreaterThan(20) // "Jesse James"
+    expect(countColor(fb, PARCHMENT, 219, 242)).toBeGreaterThan(20) // "Adventures"
+    expect(countColor(fb, PARCHMENT, 260, 280)).toBeGreaterThan(20) // TAP TO BEGIN, shown
+    run(game, 0.625)
+    game.draw(fb)
+    expect(countColor(fb, PARCHMENT, 260, 280)).toBe(0) // and hidden
+  })
+
+  it('F02-R4 TAP THE PICTURE shows until the first tap, then is gone', () => {
+    const game = new Game(seeded(13))
+    game.tap(1, 1)
+    const fb = new Framebuffer(WIDTH, HEIGHT)
+    run(game, 0.5)
+    game.draw(fb)
+    expect(rows(fb, 286, 302)).not.toEqual(rows(wall(), 286, 302))
+    game.tap(10, 30) // off the picture: no nudge, no card
+    run(game, 2)
+    game.draw(fb)
+    expect(rows(fb, 286, 302)).toEqual(rows(wall(), 286, 302))
+  })
+
+  it('F04-R2 YOU WIN THE GAME appears from 2.5 s, gilt, at y = 236', () => {
+    const fb = new Framebuffer(WIDTH, HEIGHT)
+    drawWinCard(fb, 2.4)
+    expect(countColor(fb, GILT, 236, 252)).toBe(0)
+    drawWinCard(fb, 4)
+    expect(countColor(fb, GILT, 236, 252)).toBeGreaterThan(20)
+    expect(countColor(fb, GILT, 220, 236)).toBe(0)
   })
 })

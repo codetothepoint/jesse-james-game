@@ -163,6 +163,21 @@ describe('F02 the arm and the nudge', () => {
     expect(events).toEqual(['card 1'])
   })
 
+  it('F02-R13 a card still waiting when the winning nudge lands is not shown', () => {
+    let seed = 1
+    while (new Level(seeded(seed)).winningNudge !== 14) seed += 1
+    const level = new Level(seeded(seed))
+    while (level.nudges < 12) nudge(level)
+    let p = placement(level.tilt)
+    level.tap(p.cx, p.cy) // nudge 13 earns its card
+    const events = run(level, REACH + PRESS + 0.1)
+    p = placement(level.tilt)
+    level.tap(p.cx, p.cy) // called back before it withdrew: the winning nudge
+    events.push(...run(level, REACH + PRESS + WITHDRAW + SWING_SETTLES + 1))
+    expect(level.nudges).toBe(14)
+    expect(events).toEqual(['settled'])
+  })
+
   it('F02-AC9 F02-R14 after the winning nudge, taps do nothing', () => {
     const level = new Level(seeded(11))
     while (level.nudges < level.winningNudge - 1) nudge(level)
