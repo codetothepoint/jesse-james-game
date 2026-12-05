@@ -80,7 +80,7 @@ export class MusicPlayer {
   }
 
   has(piece: string): boolean {
-    return this.#samples.has(piece)
+    return this.#samples.has(piece) || this.#buffers.has(piece)
   }
 
   update(wish: MusicWish): void {
@@ -156,6 +156,7 @@ export class MusicPlayer {
     const buffer = context.createBuffer(1, samples.length, this.#rate)
     buffer.getChannelData(0).set(samples)
     this.#buffers.set(piece, buffer)
+    this.#samples.delete(piece) // the buffer holds them now; keep one copy, not two
     return buffer
   }
 }
