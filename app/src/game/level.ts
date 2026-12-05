@@ -17,6 +17,7 @@ type ArmPhase = 'reach' | 'press' | 'withdraw'
 interface Arm {
   readonly from: readonly [number, number]
   readonly to: readonly [number, number]
+  readonly hit: boolean // F02-R7: the tapped point was on the picture when tapped
   phase: ArmPhase
   since: number
 }
@@ -76,6 +77,7 @@ export class Level {
     this.#arm = {
       from: arm ? (this.fingertip() ?? REST) : REST,
       to: [x, y],
+      hit: hitsPicture(this.tilt, x, y),
       phase: 'reach',
       since: this.time,
     }
@@ -108,7 +110,7 @@ export class Level {
       if (arm.phase === 'reach' && k >= REACH) {
         arm.phase = 'press'
         arm.since = this.time
-        if (hitsPicture(this.tilt, arm.to[0], arm.to[1])) this.#nudge()
+        if (arm.hit) this.#nudge()
       } else if (arm.phase === 'press' && k >= PRESS) {
         arm.phase = 'withdraw'
         arm.since = this.time

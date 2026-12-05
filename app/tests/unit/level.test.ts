@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { seeded } from '../../src/engine/random.ts'
-import { placement } from '../../src/game/art/picture.ts'
+import { hitsPicture, placement } from '../../src/game/art/picture.ts'
 import { Level, PRESS, REACH, SWING_SETTLES, swingAt, WITHDRAW } from '../../src/game/level.ts'
 
 // P01-W5: the picture level's rules (specs/features/F02-picture-level.md).
@@ -134,6 +134,23 @@ describe('F02 the arm and the nudge', () => {
       cards.push(...run(level, SWING_SETTLES))
     }
     expect(cards).toEqual(['card 1', 'card 4', 'card 7', 'card 10', 'card 13'])
+  })
+
+  it('F02-R7 the hit is judged when the tap lands, not when the finger arrives', () => {
+    const on = new Level(seeded(12))
+    const p = placement(on.tilt)
+    on.tap(p.cx, p.cy)
+    on.tilt += 40 // the picture has swung away by the press
+    run(on, REACH + STEP)
+    expect(on.nudges).toBe(1)
+    const off = new Level(seeded(12))
+    off.tilt = 90 // swung far round: the hanging-level centre is off the picture
+    const centre = placement(0)
+    expect(hitsPicture(off.tilt, centre.cx, centre.cy)).toBe(false)
+    off.tap(centre.cx, centre.cy)
+    off.tilt = 0 // by the press it is on the picture
+    run(off, REACH + STEP)
+    expect(off.nudges).toBe(0)
   })
 
   it('F02-R13 a card earned while the arm is called back waits for it to withdraw', () => {
