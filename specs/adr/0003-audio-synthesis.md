@@ -12,7 +12,7 @@ Status: Proposed (2026-12-05), built in P01.
 ## Decision
 
 - The scores are data in `app/src/game/music/`. A synthesiser in `app/src/engine/synth.ts` turns a score into samples: pure TypeScript, no browser, unit-tested in Node.
-- The game renders both pieces at 32,000 samples a second, a few notes per frame starting after the first frame, so the title keeps drawing while they render (a few hundred milliseconds in all on Node). It keeps the samples in memory.
+- The game renders both pieces at 32,000 samples a second, a few notes per frame starting after the first frame, so the title keeps drawing while they render (a few hundred milliseconds in all on Node). Each note, its echo and each slice of the finishing passes (fades, low-pass, level) is its own step. Once a piece is handed to Web Audio, only its `AudioBuffer` is kept.
 - `app/src/platform/audio.ts` plays them through Web Audio: one `AudioContext`, resumed on the first tap; an `AudioBuffer` per piece; a gain node for volume. The level piece loops with no gap. It sets `navigator.audioSession.type = "playback"` where the browser has it (AU-08).
 - No audio files ship, so there is nothing to fetch, cache or fail to load.
 

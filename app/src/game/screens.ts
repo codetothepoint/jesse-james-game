@@ -37,7 +37,7 @@ export function drawTitle(fb: Framebuffer, t: number, dust: readonly Mote[]): vo
   fb.dim(0.38)
   for (let y = TITLE_BAND; y < HEIGHT; y += 1) {
     const alpha = y < TITLE_BAND + 6 ? (y - TITLE_BAND) / 6 : 0.88
-    for (let x = 0; x < WIDTH; x += 1) fb.blend(x, y, INK, alpha)
+    fb.blendRect(0, y, WIDTH, 1, INK, alpha)
   }
   drawText(fb, FONTS.card, NAME[0], CENTRE, 196, GILT, 'center')
   drawText(fb, FONTS.card, NAME[1], CENTRE, 219, PARCHMENT, 'center')

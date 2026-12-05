@@ -64,12 +64,28 @@ export function drawPicture(
 ): Placement {
   const p = placement(tilt)
   const { width: w, height: h, frame } = PICTURE
-  // A soft shadow, 3 px right and 4 px down, a pixel bigger all round.
-  for (let y = 0; y < fb.height; y += 1) {
-    for (let x = 0; x < fb.width; x += 1) {
-      const [u, v] = toPicture(p, x + 0.5 - SHADOW[0], y + 0.5 - SHADOW[1])
-      if (Math.abs(u) <= w / 2 + 1 && Math.abs(v) <= h / 2 + 1)
-        fb.set(x, y, mix(fb.get(x, y), INK, 0.55))
+  // A soft shadow, 3 px right and 4 px down, a pixel bigger all round. Only the box the turned
+  // shadow can reach is visited, and pixels are mixed in place: this runs every frame.
+  const halfW = w / 2 + 1
+  const halfH = h / 2 + 1
+  const sx = p.cx + SHADOW[0]
+  const sy = p.cy + SHADOW[1]
+  const reach = Math.ceil(Math.hypot(halfW, halfH)) + 1
+  const px = fb.pixels
+  for (let y = Math.max(0, Math.floor(sy - reach)); y < Math.min(fb.height, sy + reach); y += 1) {
+    for (let x = Math.max(0, Math.floor(sx - reach)); x < Math.min(fb.width, sx + reach); x += 1) {
+      const dx = x + 0.5 - sx
+      const dy = y + 0.5 - sy
+      const u = p.cos * dx + p.sin * dy
+      const v = -p.sin * dx + p.cos * dy
+      if (Math.abs(u) <= halfW && Math.abs(v) <= halfH) {
+        const i = (y * fb.width + x) * 4
+        for (let k = 0; k < 3; k += 1) {
+          const c = px[i + k] ?? 0
+          px[i + k] = c + ((INK[k] ?? 0) - c) * 0.55
+        }
+        px[i + 3] = 255
+      }
     }
   }
   // The wire to two points 14 px in from the frame's top corners, and the nail.

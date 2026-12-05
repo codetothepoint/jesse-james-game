@@ -1,10 +1,12 @@
-// A fixed-step game loop: update() runs at `stepsPerSecond` whatever the display's refresh rate, and
-// draw() runs once per animation frame. Long gaps (a backgrounded tab) are clamped so the game
+// A fixed-step game loop: update() runs at `stepsPerSecond` whatever the display's refresh rate;
+// draw() runs on animation frames in which at least one step ran (a 120 Hz screen does not draw the
+// same picture twice), and frame(), if given, on every animation frame. Long gaps (a backgrounded tab) are clamped so the game
 // does not race to catch up.
 
 export interface LoopHooks {
   update(dt: number): void
   draw(): void
+  frame?(): void
 }
 
 export const MAX_STEPS_PER_FRAME = 5
@@ -29,6 +31,7 @@ export function startLoop(hooks: LoopHooks, stepsPerSecond = 60): () => void {
   let last: number | null = null
   let accumulated = 0
   let handle = 0
+  let drawn = false
   const frame = (now: number): void => {
     const elapsed = last === null ? 0 : (now - last) / 1000
     last = now
@@ -37,7 +40,11 @@ export function startLoop(hooks: LoopHooks, stepsPerSecond = 60): () => void {
     for (let i = 0; i < steps; i += 1) {
       hooks.update(step)
     }
-    hooks.draw()
+    if (steps > 0 || !drawn) {
+      hooks.draw()
+      drawn = true
+    }
+    hooks.frame?.()
     handle = requestAnimationFrame(frame)
   }
   handle = requestAnimationFrame(frame)

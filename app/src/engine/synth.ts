@@ -201,6 +201,9 @@ export function renderScore(score: Score, rate: number): Float32Array {
 
 // The same, one note at a time: each next() renders one note, and the last returns the samples.
 // The game drives it a few milliseconds per frame, so rendering never stalls the screen.
+// Samples per step of the finishing passes: a few milliseconds of work on a phone.
+const FINISH_CHUNK = 16384
+
 export function* renderSteps(score: Score, rate: number): Generator<void, Float32Array> {
   const out = new Float32Array(Math.floor(score.length * rate))
   const lfsr: Lfsr = { state: 1, value: 1, clock: 0 }
@@ -212,6 +215,7 @@ export function* renderSteps(score: Score, rate: number): Generator<void, Float3
         const env: Envelope = { attack: 0.005, fade: 0.45, release: 0.05 }
         const seconds = ev.duration + ARP_RING
         addPulse(out, rate, ev.start, seconds, hz, 0.125, ev.volume, env)
+        yield // the echo is a second step: long notes are the slowest work
         addPulse(out, rate, ev.start + 0.27, seconds, hz, 0.125, ev.volume * 0.3, env)
         break
       }
@@ -222,6 +226,7 @@ export function* renderSteps(score: Score, rate: number): Generator<void, Float3
           release: 0.18,
         }
         addPulse(out, rate, ev.start, ev.duration, hz, 0.25, ev.volume, env, 0.006)
+        yield
         addPulse(out, rate, ev.start + 0.36, ev.duration, hz, 0.25, ev.volume * 0.25, env, 0.006)
         break
       }
@@ -233,7 +238,8 @@ export function* renderSteps(score: Score, rate: number): Generator<void, Float3
         break
     }
   }
-  // Fades, then the low-pass, then normalise to PEAK.
+  // Fades, then the low-pass, then normalise to PEAK, yielding every FINISH_CHUNK samples so no
+  // single step holds up a frame.
   const fadeIn = Math.floor(score.fadeIn * rate)
   const fadeOut = Math.floor(score.fadeOut * rate)
   for (let i = 0; i < fadeIn && i < out.length; i += 1) {
@@ -246,15 +252,23 @@ export function* renderSteps(score: Score, rate: number): Generator<void, Float3
   const a = 1 - Math.exp((-2 * Math.PI * LOWPASS_HZ) / rate)
   let acc = 0
   let peak = 0
-  for (let i = 0; i < out.length; i += 1) {
-    acc += a * ((out[i] ?? 0) - acc)
-    out[i] = acc
-    peak = Math.max(peak, Math.abs(acc))
+  for (let start = 0; start < out.length; start += FINISH_CHUNK) {
+    yield
+    const end = Math.min(out.length, start + FINISH_CHUNK)
+    for (let i = start; i < end; i += 1) {
+      acc += a * ((out[i] ?? 0) - acc)
+      out[i] = acc
+      peak = Math.max(peak, Math.abs(acc))
+    }
   }
   if (peak > 0) {
     const gain = PEAK / peak
-    for (let i = 0; i < out.length; i += 1) {
-      out[i] = (out[i] ?? 0) * gain
+    for (let start = 0; start < out.length; start += FINISH_CHUNK) {
+      yield
+      const end = Math.min(out.length, start + FINISH_CHUNK)
+      for (let i = start; i < end; i += 1) {
+        out[i] = (out[i] ?? 0) * gain
+      }
     }
   }
   return out

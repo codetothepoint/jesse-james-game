@@ -60,6 +60,20 @@ describe('Framebuffer drawing', () => {
     fb.blend(0, 0, RED, 1)
     expect(fb.get(0, 0)).toEqual(RED)
   })
+  it('AR-11 blendRect gives the same pixels as blend, clipped to the buffer', () => {
+    const a = new Framebuffer(6, 5)
+    const b = new Framebuffer(6, 5)
+    const random = seeded(4)
+    for (let y = 0; y < 5; y += 1)
+      for (let x = 0; x < 6; x += 1) {
+        const c: Rgb = [random() * 255, random() * 255, random() * 255]
+        a.set(x, y, c)
+        b.set(x, y, c)
+      }
+    for (let y = 1; y < 5; y += 1) for (let x = 2; x < 6; x += 1) a.blend(x, y, BLUE, 0.37)
+    b.blendRect(2, 1, 9, 9, BLUE, 0.37)
+    expect(b.pixels).toEqual(a.pixels)
+  })
   it('dims every pixel', () => {
     const fb = new Framebuffer(2, 1)
     fb.clear([200, 100, 50])

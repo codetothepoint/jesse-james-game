@@ -65,7 +65,9 @@ describe('synthesiser', () => {
       count += 1
       result = steps.next()
     }
-    expect(count).toBe(SCORES.credits.events.length)
+    // ADR-0003: a step per note and per echo, and the finishing passes in slices.
+    const echoes = SCORES.credits.events.filter((e) => e.voice === 'arp' || e.voice === 'lead')
+    expect(count).toBeGreaterThan(SCORES.credits.events.length + echoes.length)
     expect(result.value).toEqual(a)
     expect(renderScore(SCORES.credits, RATE)).toEqual(a)
   })

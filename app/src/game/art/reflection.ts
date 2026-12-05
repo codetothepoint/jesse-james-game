@@ -15,6 +15,9 @@ export interface Reflection {
 // Where his shoulders sit above the picture's centre when standing (the spike's stills).
 const SHOULDERS = -18
 
+let buffers: { light: Float32Array; figure: Uint8Array } | null = null
+
+// The result is valid until the next call, which reuses its buffers.
 export function reflection(
   width: number,
   height: number,
@@ -23,8 +26,13 @@ export function reflection(
   ford: FordAt,
   seconds: number,
 ): Reflection {
-  const light = new Float32Array(width * height)
-  const figure = new Uint8Array(width * height)
+  // The buffers are reused from frame to frame (this runs every frame); the result is read at once.
+  if (buffers?.light.length !== width * height) {
+    buffers = { light: new Float32Array(width * height), figure: new Uint8Array(width * height) }
+  }
+  const { light, figure } = buffers
+  light.fill(0)
+  figure.fill(0)
   const index = (x: number, y: number): number => {
     const px = Math.round(x + cx)
     const py = Math.round(y + cy)

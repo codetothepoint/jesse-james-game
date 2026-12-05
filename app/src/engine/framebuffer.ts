@@ -83,6 +83,29 @@ export class Framebuffer {
     }
   }
 
+  // Blends `color` over a rectangle by `alpha` (0..1), in place. The same result as blend() on each
+  // pixel, without a new colour per pixel, for large areas drawn every frame.
+  blendRect(x: number, y: number, w: number, h: number, color: Rgb, alpha: number): void {
+    if (alpha <= 0) {
+      return
+    }
+    const a = Math.min(1, alpha)
+    const x0 = Math.max(0, Math.floor(x))
+    const y0 = Math.max(0, Math.floor(y))
+    const x1 = Math.min(this.width, Math.floor(x) + w)
+    const y1 = Math.min(this.height, Math.floor(y) + h)
+    const px = this.pixels
+    for (let j = y0; j < y1; j += 1) {
+      for (let i = (j * this.width + x0) * 4, end = (j * this.width + x1) * 4; i < end; i += 4) {
+        for (let k = 0; k < 3; k += 1) {
+          const c = px[i + k] ?? 0
+          px[i + k] = c + ((color[k] ?? 0) - c) * a
+        }
+        px[i + 3] = 255
+      }
+    }
+  }
+
   // Multiplies every pixel's colour by `factor` (0..1): dims the whole screen.
   dim(factor: number): void {
     for (let i = 0; i < this.pixels.length; i += 4) {

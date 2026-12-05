@@ -78,6 +78,8 @@ startLoop({
   draw: () => {
     game.draw(fb)
     presenter.present(fb)
+  },
+  frame: () => {
     withSound(() => {
       music.update(game.music())
     })
