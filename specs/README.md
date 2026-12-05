@@ -1,0 +1,33 @@
+# Specification
+
+The source of truth for what the game does. Code follows these documents ([CLAUDE.md](../CLAUDE.md)).
+
+The spec grows one pass at a time ([passes/](passes/README.md)): each pass writes only the documents and sections it builds, at the depth that pass needs. A document listed below as **Planned** does not exist yet; the pass that needs it creates it from a [template](templates/README.md).
+
+## Documents
+
+Read top to bottom. Lower rows build on higher ones.
+
+| Layer | Document | Answers | Status |
+|---|---|---|---|
+| 0 | `00-vision.md` | What the game is, the feeling it aims for, what is out of scope | Planned (P01) |
+| 0 | `01-design-rules.md` | What the game must never do; tone and pillars. Overrides everything below | Planned (P01) |
+| 1 | `02-game-flow.md` | Screens and scenes, and how the player moves between them | Planned (P01) |
+| 2 | [features/](features/README.md) | One file per scene or mechanic: requirements and acceptance criteria | Planned (P01) |
+| 2 | `03-art-direction.md` | Palette, pixel rules, type, motion | Planned |
+| 2 | `04-audio.md` | Music and sound: pieces, moods, when each plays | Planned (blocked by OQ-01) |
+| 2 | `05-text.md` | Every word the game shows | Planned |
+| 3 | `06-architecture.md` | Stack-neutral constraints: loop, input, storage, offline, performance | Planned |
+| 3 | [adr/](adr/README.md) | Decisions and their status | 2 proposed |
+| 4 | [passes/](passes/README.md) | The build plan: what each pass delivers and its work items | P00 in progress |
+| – | [open-questions.md](open-questions.md) | Questions that need the owner's answer | Open |
+| – | [templates/](templates/README.md) | Skeletons for new spec documents | Ready |
+
+## Conventions
+
+- **Requirement IDs.** `G-nn` design rule, `F01-R1` feature requirement, `F01-AC1` acceptance criterion, `A-nn` architecture constraint, `ADR-nnnn` decision, `Pnn` pass, `Pnn-Wn` work item, `OQ-nn` open question. A new prefix is added to this list before it is used. IDs are never reused or renumbered; a removed requirement keeps its ID and is marked "Withdrawn".
+- **Keywords.** "Must" is required. "Should" is expected unless a stated reason prevents it. "May" is optional.
+- **Acceptance criteria** use Given / When / Then and are written to become automated tests. Tests are named with the ID they cover.
+- **Status line.** Every document starts with `Status:` Draft, Reviewed (by the owner), or Accepted. Only Reviewed or Accepted text may be built; a pass may build Draft text the owner has approved in its pass file.
+- **Conflicts.** Design rules win over everything. Then game flow wins over features, and features win over art, audio and text.
+- **Links.** Documents link to each other with relative links. `tools/check-docs.mjs` fails on a broken one.

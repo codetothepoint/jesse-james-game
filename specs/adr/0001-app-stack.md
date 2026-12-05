@@ -1,0 +1,33 @@
+# ADR-0001 App stack
+
+Status: Proposed (2026-12-05). The Pass 0 scaffold is built on it.
+
+## Context
+
+- The owner wants a game that installs on Android and iPhone from one code base, like the nutri-lab project: a PWA, not app-store builds.
+- The spike (`docs/prior-art/spike/`) drew everything into a 180 x 320 software framebuffer from plain JavaScript and played music as MP3 files. The owner liked the result. Nothing in it needed a game engine or a UI framework.
+- The game is one screen at a time with tap input. It has no forms, lists or text fields.
+- Agents write most of the code, so the stack should be small, strict, and checked by tools.
+
+## Decision
+
+- **Language and build:** TypeScript (strict, erasable syntax only, so Node can run scripts without a compile step) and Vite.
+- **No UI or game framework.** The page is one `<canvas>`. `app/src/engine/` holds a software framebuffer of RGBA bytes, copied to the canvas once per frame and enlarged by whole numbers with pixelated scaling, so every game pixel stays square.
+- **Screen:** 180 x 320 game pixels, portrait (`SCREEN` in `app/src/app.ts`). Letterboxed on the housing colour when the phone's shape differs.
+- **Loop:** fixed 60 steps a second for game logic, drawing once per display frame, long gaps clamped.
+- **PWA:** `vite-plugin-pwa` in `generateSW` mode. All build files, including audio and fonts, are precached so the game plays offline. A new version installs in the background and takes over only after every window of the game is closed: no update prompt, nothing reloads mid-scene. Display mode `fullscreen`, portrait.
+- **Tests:** Vitest for engine and game logic in Node; Playwright against the production build under the real base path, on a Pixel 7 profile (Chromium) and an iPhone 14 profile (WebKit).
+- **Quality gates:** ESLint (typescript-eslint strict, plus import rules that keep the layers of `app/src/README.md` apart) and Prettier.
+- **Versions:** exact versions in `app/package.json`, matched to the set nutri-lab already runs, with a lock file. Node 22.18 or newer.
+
+## Alternatives considered
+
+- **React, as in nutri-lab.** Its strength is DOM UI, which this game has none of. It would add weight and a second rendering model.
+- **Phaser or PixiJS.** Sprite engines built around image assets and WebGL. The art here is procedural pixels in a tiny framebuffer, which the spike drew fast enough in plain code.
+- **Native apps or Capacitor.** App-store accounts and builds for a hobby game; the owner asked for a PWA.
+
+## Consequences
+
+- Audio is handled in the audio pass. iPhone plays sound only after a user gesture, so the first tap must start it (the spike did this).
+- Text is drawn as pixel fonts inside the canvas. Accessibility for the canvas (a label, and any spoken text) is specified in `06-architecture.md` when it is written.
+- If a later pass needs WebGL effects, a new ADR replaces the presenter, not the framebuffer API.

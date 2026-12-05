@@ -1,0 +1,22 @@
+<title>Straighten the Picture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion: a hushed joke game
+   IDEA an 8-bit cartridge for the wrong film, shown on a dark CRT-black housing
+   PICTURE the game screen itself, as large as the phone allows
+   COLOUR fixed: near-black #0c0907 housing, parchment ink #e8dcc0, gilt #f0d070
+   TYPE system sans for the one control; everything else is pixels in the canvas
+   LAYOUT one screen: canvas centred, sound toggle under it */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#0c0907;color:#e8dcc0;font:14px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block;box-shadow:0 0 0 1px #2b2118,0 0 40px #000;cursor:pointer;touch-action:none}
+button{font:inherit;color:#8c7d62;background:none;border:1px solid #2b2118;border-radius:6px;min-height:36px;padding:0 14px}
+button:hover,button:focus-visible{color:#e8dcc0;border-color:#8c7d62;outline:none}
+</style>
+<canvas id="screen" aria-label="Game screen: tap the picture to straighten it"></canvas>
+<button id="mute" aria-pressed="false">Sound on</button>
+<script>
+/*BUNDLE*/
+</script>

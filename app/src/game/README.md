@@ -1,0 +1,10 @@
+# Game
+
+Scenes and the rules the spec describes. Imports only `game/` and `engine/`, so everything here runs in Node tests.
+
+| File             | What                                           |
+| ---------------- | ---------------------------------------------- |
+| `scene.ts`       | The `Scene` interface: `update`, `draw`, `tap` |
+| `placeholder.ts` | Pass 0 placeholder scene; replaced in Pass 1   |
+
+Each scene file names the feature spec it implements ([specs/features/](../../../specs/features/README.md)).

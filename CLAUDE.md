@@ -1,0 +1,31 @@
+# Rules for coding agents
+
+Read this file, then the README of the folder you are working in. Follow the links from there; do not load the whole repository.
+
+## Source of truth
+
+- `specs/` is the source of truth. Code follows the spec, never the reverse.
+- Build only what the current pass ([specs/passes/](specs/passes/README.md)) and its work item ask for. Do not invent features, text, colours, or music.
+- If the spec is silent, ambiguous, or contradicts itself, stop and report it. Add the question to [specs/open-questions.md](specs/open-questions.md); do not guess.
+- A behaviour change starts with a spec change, in the same commit or an earlier one.
+- Every requirement has an ID (see [specs/README.md](specs/README.md), Conventions). Cite the IDs a change implements in the commit message and in test names.
+
+## Commits
+
+- Work on `main`. One commit is one unit of work: a work item, a spec change, or a review fix. No branches or pull requests unless the owner asks for an alternative approach ([docs/workflow.md](docs/workflow.md)).
+- `cd app && npm run check` and `node tools/check-docs.mjs` pass before every commit. `main` stays green.
+- Commit message: a short summary line, a blank line, then what changed and why, ending with the IDs covered (`Covers: P01, F01-R2`).
+
+## Layout rules
+
+- The layers of `app/src/` and what each may import are in [app/src/README.md](app/src/README.md) and enforced by lint.
+- New folder: add a `README.md` that says what lives there, and link it from the parent folder's README.
+- Generated files (icons, audio, fonts) are made by a script in `app/scripts/` and committed with the script that made them. Never hand-edit a generated file.
+- `docs/prior-art/` is a frozen reference. Read it; never edit it, import from it, or build it.
+
+## Never
+
+- Never start the deploy workflow or handle the deploy token ([specs/adr/0002-hosting-and-deploy.md](specs/adr/0002-hosting-and-deploy.md)).
+- Never add networking, analytics, accounts, ads, or tracking.
+- Never add the film's music, images, dialogue, or other copyrighted material unless the spec says so (open question OQ-01).
+- Never add storage names that are not prefixed `jjg-`. This game shares a web origin with another app of the owner's (ADR-0002).

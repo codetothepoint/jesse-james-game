@@ -1,0 +1,10 @@
+# Docs
+
+How the project is run. What the game does lives in [specs/](../specs/README.md), not here.
+
+| Document | For |
+|---|---|
+| [workflow.md](workflow.md) | The pass loop, commits on `main`, reviews, who does what |
+| [deploy.md](deploy.md) | One-time owner setup for publishing, and how a deploy runs |
+| [phone-check.md](phone-check.md) | The owner's checklist on Android and iPhone at the end of each pass |
+| [prior-art/](prior-art/README.md) | The art and music spike the game grew from; frozen reference |
