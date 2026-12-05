@@ -15,7 +15,7 @@ The owner chose original 8-bit pieces over the film's own music (OQ-01), "as lon
 | ID | Piece | Plays | Shape |
 |---|---|---|---|
 | AU-04 | *Dust on the Frame* | The picture level, from the first tap on the title until the cut; loops | D minor, 3/4, 64 beats a minute, 16 bars (Dm Bb F C Dm Gm Asus A, then Dm Bb F C Dm Gm A Dm). Music box and bass throughout, a clock tick on every beat; the lead enters for the second eight bars. Fades in over 0.4 s and out over its last 3 s |
-| AU-06 | *The Picture Hangs True* | The credits, once | D minor to D major, 4/4, 74 beats a minute, 12 bars (Dm F C Gm Bb F A Dm Bb C A D). Music box, a walking root-and-fifth bass, and the lead throughout, ending on D major. Fades out over its last 3.5 s |
+| AU-06 | *The Picture Hangs True* | The credits, once | D minor to D major, 4/4, 74 beats a minute, 12 bars (Dm F C Gm Bb F A Dm Bb C A D). Music box, a walking root-and-fifth bass, and the lead throughout, ending on D major. Fades in over 0.4 s and out over its last 3.5 s |
 
 Both are the spike's pieces (`docs/prior-art/spike/tools/music.py`), kept note for note.
 

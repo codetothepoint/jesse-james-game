@@ -62,6 +62,6 @@ function events(): NoteEvent[] {
 export const THE_PICTURE_HANGS_TRUE: Score = {
   events: events(),
   length: PROGRESSION.length * BAR + 3,
-  fadeIn: 0,
+  fadeIn: 0.4,
   fadeOut: 3.5,
 }

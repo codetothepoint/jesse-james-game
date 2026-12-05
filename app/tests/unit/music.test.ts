@@ -90,11 +90,14 @@ describe('the pieces', () => {
     })
   }
 
-  it('AU-04 the level piece fades in from silence over 0.4 s', () => {
-    const out = pieces.level
-    expect(Math.abs(out[0] ?? 1)).toBeLessThan(0.001)
-    expect(peak(out.subarray(0, Math.floor(0.05 * RATE)))).toBeLessThan(0.2)
-  })
+  for (const name of ['level', 'credits'] as const) {
+    it(`AU-04 AU-06 ${name}: fades in from silence over 0.4 s`, () => {
+      const out = pieces[name]
+      expect(Math.abs(out[0] ?? 1)).toBeLessThan(0.001)
+      expect(peak(out.subarray(0, Math.floor(0.05 * RATE)))).toBeLessThan(0.2)
+      expect(SCORES[name].fadeIn).toBe(0.4)
+    })
+  }
 
   it('AU-04 the level piece: music box, bass and a tick on every beat; the lead from bar 9', () => {
     const beat = 60 / 64
