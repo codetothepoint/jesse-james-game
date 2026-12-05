@@ -176,7 +176,7 @@ export class Game implements Scene {
 
   // F04-R6: the roll has risen past y = 180 and the screen holds on The End.
   get creditsHeld(): boolean {
-    return this.screen === 'credits' && creditsBottom(this.since) < CREDITS_HOLD
+    return this.screen === 'credits' && creditsBottom(this.since) <= CREDITS_HOLD
   }
 
   #drawLevel(fb: Framebuffer, aiming = false): void {

@@ -41,4 +41,4 @@ Single colours: ink #0c0907 (cards, the housing, black), parchment #e8dcc0 (text
 
 - **AR-10 Fonts.** Three bitmap faces, made from OFL-licensed Google Fonts (`app/assets/fonts/`): _card_, Jersey 10 at 20 px; _body_, Jersey 10 at 16 px; _small_, Micro 5 at 16 px. Glyphs are 1-bit: no smoothing.
 - **AR-12 Text positions.** Where a spec places text at a y, that is the top of its line; "centred" means centred across the screen.
-- **AR-11 Fading text.** Text and cards fade by blending toward what is behind them, never by changing size.
+- **AR-11 Fading text.** Text fades by blending toward what is behind it, never by changing size. A card's ink ground covers the scene at once, as in the spike; its rules, ornaments and text fade in and out on that ground.

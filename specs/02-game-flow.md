@@ -9,7 +9,7 @@ Title --tap--> Picture level <--> Monologue card
                     |
              winning nudge settles
                     v
-                 The cut --> Win card --> Credits --> The End --tap--> Title
+                 The cut --> Win card --> Credits (ending on The End) --tap--> Title
 ```
 
 | ID | From | To | When | Spec |

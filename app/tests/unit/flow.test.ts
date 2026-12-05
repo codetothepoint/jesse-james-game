@@ -15,7 +15,7 @@ import {
   WIN_ALONE,
   WIN_TAP_FROM,
 } from '../../src/game/flow.ts'
-import { CREDITS_SPEED, creditsBottom } from '../../src/game/screens.ts'
+import { CREDITS_HOLD, CREDITS_SPEED, creditsBottom, drawCredits } from '../../src/game/screens.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
 import { MONOLOGUE, WIN_CARD } from '../../src/game/text.ts'
 
@@ -180,6 +180,31 @@ describe('the cut and the ending', () => {
     expect(game.creditsHeld).toBe(false)
     run(game, 60)
     expect(game.creditsHeld).toBe(true)
+  })
+
+  it('F04-R6 the roll stops with The End at y = 152, with no jump, and TAP TO PLAY AGAIN below', () => {
+    const hold = (creditsBottom(0) - CREDITS_HOLD) / CREDITS_SPEED
+    const before = new Framebuffer(WIDTH, HEIGHT)
+    const after = new Framebuffer(WIDTH, HEIGHT)
+    drawCredits(before, hold - 0.02)
+    drawCredits(after, hold + 5)
+    // Everything down to the gap above y = 180 is the same: the roll stopped where it was.
+    const rows = (fb: Framebuffer): number[] => [...fb.pixels.subarray(0, WIDTH * 176 * 4)]
+    expect(rows(after)).toEqual(rows(before))
+    // The End's glyphs sit between y = 152 and 174; the line below it is empty until 180.
+    const inkRows = (fb: Framebuffer, y0: number, y1: number): number => {
+      let n = 0
+      for (let y = y0; y < y1; y += 1)
+        for (let x = 0; x < WIDTH; x += 1) if (fb.get(x, y).join() !== INK.join()) n += 1
+      return n
+    }
+    expect(inkRows(after, 152, 174)).toBeGreaterThan(0)
+    expect(inkRows(after, 140, 152)).toBe(0)
+    expect(inkRows(before, 180, 200)).toBe(0)
+    // It pulses, so look at two moments half a pulse apart.
+    const later = new Framebuffer(WIDTH, HEIGHT)
+    drawCredits(later, hold + 5 + Math.PI / 3)
+    expect(inkRows(after, 180, 200) + inkRows(later, 180, 200)).toBeGreaterThan(0)
   })
 
   it('F04-AC4 FL-08 FL-09 a tap before 3 s does nothing; from 3 s it returns to a fresh title and level', () => {

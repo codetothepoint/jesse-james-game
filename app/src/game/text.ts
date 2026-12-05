@@ -29,6 +29,8 @@ const name = (text: string): CreditLine => ({ kind: 'name', text })
 const blank: CreditLine = { kind: 'blank', text: '' }
 
 // TX-12
+export const THE_END = 'The End' // TX-13, the roll's last line
+
 export const CREDITS: readonly CreditLine[] = [
   gilt('Thank you for playing.'),
   blank,
@@ -60,8 +62,7 @@ export const CREDITS: readonly CreditLine[] = [
   gilt('No pictures were harmed.'),
   blank,
   blank,
-  gilt('The End'),
+  gilt(THE_END),
 ]
 
-export const THE_END = 'The End' // TX-13
 export const TAP_TO_PLAY_AGAIN = 'TAP TO PLAY AGAIN' // TX-14

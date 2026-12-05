@@ -14,7 +14,6 @@ import {
   ONE_PLAYER,
   TAP_TO_BEGIN,
   TAP_TO_PLAY_AGAIN,
-  THE_END,
   WIN_CARD,
   YOU_WIN,
   type CreditKind,
@@ -54,30 +53,30 @@ export function drawWinCard(fb: Framebuffer, t: number): void {
 }
 
 export const CREDITS_SPEED = 15 // px a second, F04-R5
-export const CREDITS_HOLD = 180 // F04-R6
+const THE_END_Y = 152 // F04-R6: where the roll stops, by the top of its last line
+const TAP_AGAIN_Y = 180
 const LINE_HEIGHT: Readonly<Record<CreditKind, number>> = {
   gilt: 22,
   heading: 15,
   name: 17,
   blank: 17,
 }
+const ROLL_LENGTH = CREDITS.reduce((sum, line) => sum + LINE_HEIGHT[line.kind], 0)
+// The roll holds once its bottom edge, under its last line "The End", is this high.
+export const CREDITS_HOLD = THE_END_Y + LINE_HEIGHT.gilt
 
-// The y of the roll's bottom edge, `t` seconds into the credits.
+// The y of the roll's bottom edge, `t` seconds into the credits, as if it never stopped.
 export function creditsBottom(t: number): number {
-  return HEIGHT - CREDITS_SPEED * t + CREDITS.reduce((sum, line) => sum + LINE_HEIGHT[line.kind], 0)
+  return HEIGHT - CREDITS_SPEED * t + ROLL_LENGTH
 }
 
-// F04-R5, F04-R6. `t` is seconds since the credits started.
+// F04-R5, F04-R6. `t` is seconds since the credits started. The roll rises until its last line,
+// "The End", reaches y = 152, then stays there with "TAP TO PLAY AGAIN" pulsing below it.
 export function drawCredits(fb: Framebuffer, t: number): void {
   fb.clear(INK)
-  if (creditsBottom(t) < CREDITS_HOLD) {
-    drawText(fb, FONTS.body, THE_END, CENTRE, 152, GILT, 'center')
-    const pulse = 0.5 + 0.5 * Math.sin(t * 3)
-    drawText(fb, FONTS.small, TAP_TO_PLAY_AGAIN, CENTRE, 180, DIM_PARCHMENT, 'center', pulse)
-    return
-  }
+  const held = creditsBottom(t) <= CREDITS_HOLD
   const fade = Math.min(1, t / 1.5)
-  let y = HEIGHT - CREDITS_SPEED * t
+  let y = held ? CREDITS_HOLD - ROLL_LENGTH : HEIGHT - CREDITS_SPEED * t
   for (const line of CREDITS) {
     if (line.kind !== 'blank' && y > -24 && y < HEIGHT) {
       const font = line.kind === 'heading' ? FONTS.small : FONTS.body
@@ -86,5 +85,9 @@ export function drawCredits(fb: Framebuffer, t: number): void {
       drawText(fb, font, line.text, CENTRE, Math.round(y), color, 'center', fade)
     }
     y += LINE_HEIGHT[line.kind]
+  }
+  if (held) {
+    const pulse = 0.5 + 0.5 * Math.sin(t * 3)
+    drawText(fb, FONTS.small, TAP_TO_PLAY_AGAIN, CENTRE, TAP_AGAIN_Y, DIM_PARCHMENT, 'center', pulse)
   }
 }

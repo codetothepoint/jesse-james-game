@@ -12,8 +12,8 @@ What follows the cut: the somber win card, the credits roll with its own music, 
 - **F04-R2** From 2.5 s, "YOU WIN THE GAME" (TX-11) fades in over 1 s in the small font, gilt, centred at y = 236.
 - **F04-R3** A tap from 7.5 s on goes to the credits; at 27 s the credits start on their own. Earlier taps are ignored.
 - **F04-R4** The credits start the credits music (AU-06) once, not looped.
-- **F04-R5** The credits roll (TX-12) starts below the bottom of the screen and rises at 15 px a second, fading in over 1.5 s. Lines are centred; headings in the small font and dim, names in the body font and parchment, the larger lines in the body font and gilt. A line takes 22 px if gilt, 15 px if a heading, 17 px otherwise, blank lines included.
-- **F04-R6** Once the bottom of the roll has risen above y = 180, the screen holds on "The End" (TX-13) in the body font, gilt, centred at y = 152, with "TAP TO PLAY AGAIN" (TX-14) pulsing in the small font below it at y = 180.
+- **F04-R5** The credits roll (TX-12) starts below the bottom of the screen and rises at 15 px a second, fading in over 1.5 s. Lines are centred; headings in the small font and dim, names in the body font and parchment, gilt lines (TX-12) in the body font and gilt. A line takes 22 px if gilt, 15 px if a heading, 17 px otherwise, blank lines included.
+- **F04-R6** The roll's last line is "The End" (TX-13). When that line has risen to y = 152, the roll stops where it is, and "TAP TO PLAY AGAIN" (TX-14) pulses in the small font, dim, centred at y = 180. (The spike cleared the roll and drew "The End" again 6 px higher; the roll now simply stops.)
 - **F04-R7** From 3 s after the credits start, a tap stops the music and returns to the title (FL-08, FL-09).
 
 ## Acceptance criteria
