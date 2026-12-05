@@ -1,6 +1,6 @@
 # P00 Scaffold
 
-Status: In progress
+Status: Done (2026-12-05). CI green on main, browser tests included.
 
 ## Goal
 

@@ -6,6 +6,6 @@ A pass file (from the [pass template](../templates/pass.md)) holds the goal, the
 
 | Pass | Goal | Status |
 |---|---|---|
-| [P00](P00-scaffold.md) | Scaffold: layout, tooling, workflow; an installable placeholder | In progress |
+| [P00](P00-scaffold.md) | Scaffold: layout, tooling, workflow; an installable placeholder | Done |
 | [P01](P01-walking-skeleton.md) | Walking skeleton: the spike's title, picture level and credits, specified and rebuilt in the app, deployed and played on both phones | Proposed |
 | P02 and on | Planned at the end of P01, from what the owner sees on the phone | – |

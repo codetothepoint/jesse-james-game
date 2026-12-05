@@ -6,7 +6,7 @@ It ships as a web app (PWA) that installs to the home screen on Android and iPho
 
 ## Status
 
-**Pass 0, scaffold.** The repository layout, tooling and workflow exist; the app is an installable placeholder. No specs are written yet. See [specs/passes/](specs/passes/README.md) for what each pass delivers.
+**Pass 0, scaffold: done.** The repository layout, tooling and workflow exist; the app is an installable placeholder. No game specs are written yet; Pass 1 (walking skeleton) is next. See [specs/passes/](specs/passes/README.md) for what each pass delivers.
 
 ## Where things are
 
