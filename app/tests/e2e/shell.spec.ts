@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { APP, SCREEN } from '../../src/app.ts'
-import { DIM_PARCHMENT, RAMPS } from '../../src/game/art/palette.ts'
+import { DIM_PARCHMENT, INK, RAMPS } from '../../src/game/art/palette.ts'
 
 // Pass 0 (specs/passes/P00-scaffold.md): the production build loads under the base path, draws into
 // the canvas at a whole-number scale, maps taps to the right game pixel, and is installable.
@@ -46,12 +46,29 @@ async function tapAt(page: Page, x: number, y: number): Promise<void> {
   )
 }
 
-// The game on a paused clock, so each test moves time on exactly (page.clock.runFor).
+// The game on a paused clock, so each test moves time on exactly (page.clock.runFor). install()
+// alone keeps the fake clock running in real time; pauseAt stops it.
 async function openPaused(page: Page): Promise<void> {
-  await page.clock.install()
+  await page.clock.install({ time: 0 })
   await page.goto('')
+  await page.clock.pauseAt(1000)
   await page.clock.runFor(200)
 }
+
+// The colours of the (2r + 1) x (2r + 1) game pixels around (x, y), read in one go.
+const blockAt = (page: Page, x: number, y: number, r: number) =>
+  page.locator('canvas#screen').evaluate(
+    (el: HTMLCanvasElement, at) => {
+      const data = el
+        .getContext('2d')
+        ?.getImageData(at.x - at.r, at.y - at.r, 2 * at.r + 1, 2 * at.r + 1).data
+      const out: number[][] = []
+      for (let i = 0; data && i < data.length; i += 4)
+        out.push([data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0])
+      return out
+    },
+    { x, y, r },
+  )
 
 const isSkin = (c: number[]): boolean => RAMPS.skin.some((s) => s.every((v, i) => v === c[i]))
 
@@ -65,15 +82,12 @@ test('F01-AC2 a tap on the title starts the level; the next tap lands under the 
   const target = { x: 20, y: 40 }
   await tapAt(page, target.x, target.y)
   await page.clock.runFor(340)
-  const around: number[][] = []
-  for (let dy = -1; dy <= 1; dy += 1) {
-    for (let dx = -1; dx <= 1; dx += 1)
-      around.push(await pixelAt(page, target.x + dx, target.y + dy))
-  }
-  expect(around.some(isSkin)).toBe(true)
+  expect((await blockAt(page, target.x, target.y, 1)).some(isSkin)).toBe(true)
 })
 
-test('F02-AC8 the first nudge opens the first monologue card', async ({ page }) => {
+test('F02-AC8 F03-AC1 the first nudge opens the first monologue card; a tap closes it', async ({
+  page,
+}) => {
   await openPaused(page)
   await tapAt(page, 150, 40) // the title
   await page.clock.runFor(200)
@@ -82,6 +96,12 @@ test('F02-AC8 the first nudge opens the first monologue card', async ({ page }) 
   await page.clock.runFor(1200) // and fades in
   // F03-R1: the card's outer rule, dim parchment on ink.
   expect(await pixelAt(page, 10, 100)).toEqual([...DIM_PARCHMENT])
+  // F03-R4: from 2.4 s a tap closes it and the level is back.
+  await page.clock.runFor(1200)
+  await tapAt(page, 1, 1)
+  await page.clock.runFor(100)
+  expect(await pixelAt(page, 10, 100)).not.toEqual([...DIM_PARCHMENT])
+  expect(await pixelAt(page, 5, 5)).not.toEqual([...INK])
 })
 
 test('the manifest and icons resolve under the base path', async ({ page, request }) => {
