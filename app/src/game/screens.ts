@@ -88,6 +88,15 @@ export function drawCredits(fb: Framebuffer, t: number): void {
   }
   if (held) {
     const pulse = 0.5 + 0.5 * Math.sin(t * 3)
-    drawText(fb, FONTS.small, TAP_TO_PLAY_AGAIN, CENTRE, TAP_AGAIN_Y, DIM_PARCHMENT, 'center', pulse)
+    drawText(
+      fb,
+      FONTS.small,
+      TAP_TO_PLAY_AGAIN,
+      CENTRE,
+      TAP_AGAIN_Y,
+      DIM_PARCHMENT,
+      'center',
+      pulse,
+    )
   }
 }
