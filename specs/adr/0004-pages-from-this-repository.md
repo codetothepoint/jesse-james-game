@@ -5,7 +5,7 @@ Status: Accepted (2026-12-05, by the owner: "we can just use a GitHub page assoc
 ## Context
 
 1. **The owner asked for a simpler deploy**: Pages on this repository, no separate build repository and no deploy key (2026-12-05).
-2. **Pages needs a public repository or a paid plan.** On GitHub Free, Pages publishes only from public repositories; GitHub Pro and up also publish from private ones. This repository is private. Which way the owner goes is [OQ-05](../open-questions.md). The published site is public either way.
+2. **Pages needs a public repository or a paid plan.** On GitHub Free, Pages publishes only from public repositories; GitHub Pro and up also publish from private ones. This repository was private; the owner made it public (2026-12-05, [OQ-05](../open-questions.md)). The published site is public either way.
 3. **A PWA is tied to its origin and path.** Nothing has been installed from ADR-0002's address, because that deploy never ran, so moving now costs no reinstall.
 4. **Shared origin.** Every Pages project site of the account is served from `codetothepoint.github.io`, where `nutri-lab-app` already runs and keeps its data in browser storage. Browser storage is per origin, not per path.
 5. **Pages can be deployed from a workflow** with the workflow's own short-lived token (`pages: write`, `id-token: write`), so no secret is stored anywhere.
