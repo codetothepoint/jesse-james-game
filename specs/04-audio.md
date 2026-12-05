@@ -1,0 +1,27 @@
+# Audio
+
+Status: Draft (P01)
+
+## The brief
+
+The owner chose original 8-bit pieces over the film's own music (OQ-01), "as long as they carry the same profiles as the original score". The film's score is by Nick Cave and Warren Ellis. Per its soundtrack album's liner notes, Cave played piano, celesta and other keyboards, and Ellis played violin, viola, guitar and keyboards, with a small string ensemble on some pieces; one untitled piece is described as "the eerie, vacant sound heard during the intense moments in the film" ([Wikipedia: the soundtrack](https://en.wikipedia.org/wiki/The_Assassination_of_Jesse_James_by_the_Coward_Robert_Ford_(soundtrack)), read 2026-12-05).
+
+- **AU-01 Profile.** Every piece carries that profile in NES voices: a keyboard part as a music-box arpeggio (the celesta and piano), a lone bowed-string lead (the violin and viola), a low string bass, and a near-silent pulse. Slow, sparse, minor, mournful, with room between the notes. Nothing quotes the film's score (G-02).
+- **AU-02 Voices.** Square-wave pulse at 12.5% duty (music box, with a quiet echo 0.27 s later) and 25% duty (the lead, with vibrato that comes in late and an echo 0.36 s later), a 16-step triangle (bass), and 15-bit LFSR noise (a soft clock tick). Volume moves in 16 steps. The mix passes through a gentle one-pole low-pass, like a TV speaker.
+- **AU-03 Made in the game.** The pieces are written as notes in code and synthesised by the game when it starts ([ADR-0003](adr/0003-audio-synthesis.md)). No audio files ship.
+
+## Pieces
+
+| ID | Piece | Plays | Shape |
+|---|---|---|---|
+| AU-04 | *Dust on the Frame* | The picture level, from the first tap on the title until the cut; loops | D minor, 3/4, 64 beats a minute, 16 bars (Dm Bb F C Dm Gm Asus A, then Dm Bb F C Dm Gm A Dm). Music box and bass throughout, a clock tick on every beat; the lead enters for the second eight bars. Fades in over 0.4 s and out over its last 3 s |
+| AU-06 | *The Picture Hangs True* | The credits, once | D minor to D major, 4/4, 74 beats a minute, 12 bars (Dm F C Gm Bb F A Dm Bb C A D). Music box, a walking root-and-fifth bass, and the lead throughout, ending on D major. Fades out over its last 3.5 s |
+
+Both are the spike's pieces (`docs/prior-art/spike/tools/music.py`), kept note for note.
+
+## Playback
+
+- **AU-05 Levels.** The level piece plays at 90% volume, and at 45% while a monologue card shows (F03-R5). The credits piece plays at 95%.
+- **AU-07 First tap.** Sound starts on the first tap (iPhone allows no sound before a gesture). If the pieces are not ready yet, the level piece starts as soon as it is.
+- **AU-08 Ringer switch.** Where the browser lets the game say it plays media, it does, so music plays on an iPhone with the ringer switched off, as it did in the spike.
+- **AU-09 Silence.** No music on the title before the first tap, during the cut, on the win card, or on the title after the credits.

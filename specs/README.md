@@ -10,22 +10,22 @@ Read top to bottom. Lower rows build on higher ones.
 
 | Layer | Document | Answers | Status |
 |---|---|---|---|
-| 0 | `00-vision.md` | What the game is, the feeling it aims for, what is out of scope | Planned (P01) |
-| 0 | `01-design-rules.md` | What the game must never do; tone and pillars. Overrides everything below | Planned (P01) |
-| 1 | `02-game-flow.md` | Screens and scenes, and how the player moves between them | Planned (P01) |
-| 2 | [features/](features/README.md) | One file per scene or mechanic: requirements and acceptance criteria | Planned (P01) |
-| 2 | `03-art-direction.md` | Palette, pixel rules, type, motion | Planned |
-| 2 | `04-audio.md` | Music and sound: pieces, moods, when each plays | Planned (P01; OQ-01 answered: original pieces) |
-| 2 | `05-text.md` | Every word the game shows | Planned |
+| 0 | [00-vision.md](00-vision.md) | What the game is, the feeling it aims for, what is out of scope | Draft (P01) |
+| 0 | [01-design-rules.md](01-design-rules.md) | What the game must never do; tone and pillars. Overrides everything below | Draft (P01) |
+| 1 | [02-game-flow.md](02-game-flow.md) | Screens and scenes, and how the player moves between them | Draft (P01) |
+| 2 | [features/](features/README.md) | One file per scene or mechanic: requirements and acceptance criteria | Draft (P01) |
+| 2 | [03-art-direction.md](03-art-direction.md) | Palette, pixel rules, type, motion | Draft (P01) |
+| 2 | [04-audio.md](04-audio.md) | Music and sound: pieces, moods, when each plays | Draft (P01) |
+| 2 | [05-text.md](05-text.md) | Every word the game shows | Draft (P01) |
 | 3 | `06-architecture.md` | Stack-neutral constraints: loop, input, storage, offline, performance | Planned |
-| 3 | [adr/](adr/README.md) | Decisions and their status | 1 proposed, 1 accepted |
-| 4 | [passes/](passes/README.md) | The build plan: what each pass delivers and its work items | P00 in progress |
+| 3 | [adr/](adr/README.md) | Decisions and their status | 2 proposed, 1 accepted |
+| 4 | [passes/](passes/README.md) | The build plan: what each pass delivers and its work items | P01 in progress |
 | – | [open-questions.md](open-questions.md) | Questions that need the owner's answer | Open |
 | – | [templates/](templates/README.md) | Skeletons for new spec documents | Ready |
 
 ## Conventions
 
-- **Requirement IDs.** `G-nn` design rule, `F01-R1` feature requirement, `F01-AC1` acceptance criterion, `A-nn` architecture constraint, `ADR-nnnn` decision, `ADR-nnnn R-n` a rule inside a decision, `Pnn` pass, `Pnn-Wn` work item, `OQ-nn` open question. A new prefix is added to this list before it is used. IDs are never reused or renumbered; a removed requirement keeps its ID and is marked "Withdrawn".
+- **Requirement IDs.** `G-nn` design rule, `FL-nn` game flow rule, `AR-nn` art direction rule, `AU-nn` audio rule, `TX-nn` text entry, `F01-R1` feature requirement, `F01-AC1` acceptance criterion, `A-nn` architecture constraint, `ADR-nnnn` decision, `ADR-nnnn R-n` a rule inside a decision, `Pnn` pass, `Pnn-Wn` work item, `OQ-nn` open question. A new prefix is added to this list before it is used. IDs are never reused or renumbered; a removed requirement keeps its ID and is marked "Withdrawn".
 - **Keywords.** "Must" is required. "Should" is expected unless a stated reason prevents it. "May" is optional.
 - **Acceptance criteria** use Given / When / Then and are written to become automated tests. Tests are named with the ID they cover.
 - **Status line.** Every document starts with `Status:` and one word from the list for its kind:

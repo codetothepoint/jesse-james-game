@@ -4,4 +4,7 @@ One file per scene or mechanic, named `Fnn-short-name.md`, made from the [featur
 
 | ID | Feature | Pass | Status |
 |---|---|---|---|
-| – | None yet. Pass 1 adds the first ones (title, the picture level, credits). | | |
+| [F01](F01-title.md) | Title screen | P01 | Draft |
+| [F02](F02-picture-level.md) | The picture level: tilt, arm, nudge, Ford in the glass, winning | P01 | Draft |
+| [F03](F03-cards.md) | Title cards: monologue and win card look and timing | P01 | Draft |
+| [F04](F04-ending.md) | Ending: the cut, win card, credits, The End | P01 | Draft |

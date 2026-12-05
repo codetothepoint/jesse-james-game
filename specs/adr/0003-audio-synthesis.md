@@ -1,0 +1,28 @@
+# ADR-0003 Music synthesised in the game
+
+Status: Proposed (2026-12-05), built in P01.
+
+## Context
+
+- The spike made its two pieces with Python (numpy) and ffmpeg into MP3 files. The app depends on neither, and the scripts README left the choice of encoding open for Pass 1.
+- In the spike's second round the music did not play when it came as separate files; the third round inlined it in the page.
+- iPhone plays sound only after a tap, and Web Audio there follows the ringer switch unless the page declares it plays media.
+- The pieces are short (about 40 s each), mono, and made of a few simple waveforms.
+
+## Decision
+
+- The scores are data in `app/src/game/music/`. A synthesiser in `app/src/engine/synth.ts` turns a score into samples: pure TypeScript, no browser, unit-tested in Node.
+- The game renders both pieces once at start-up, at 22,050 samples a second, shortly after the first frame, and keeps the samples in memory.
+- `app/src/platform/audio.ts` plays them through Web Audio: one `AudioContext`, resumed on the first tap; an `AudioBuffer` per piece; a gain node for volume. The level piece loops with no gap. It sets `navigator.audioSession.type = "playback"` where the browser has it (AU-08).
+- No audio files ship, so there is nothing to fetch, cache or fail to load.
+
+## Alternatives considered
+
+- **MP3 files made by a script** (the spike's way). Needs ffmpeg or an encoder package for the scripts, adds files to cache, and is what failed once.
+- **WAV made at run time, played by an `<audio>` element.** Plays through the ringer switch everywhere, but loops with a gap, and each element needs its own tap on iPhone.
+
+## Consequences
+
+- Start-up spends a little time rendering (measured in P01's tests on Node; well under a second).
+- On an older iPhone without `navigator.audioSession`, music is silent while the ringer switch is off. The phone check records it.
+- A change to the music is a change to code, reviewed like code.

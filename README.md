@@ -2,11 +2,11 @@
 
 An 8-bit cartridge for the wrong film: a hushed, somber mobile game set inside *The Assassination of Jesse James by the Coward Robert Ford*. Its first level is the quietest scene of the film: straighten a crooked picture of a horse while Robert Ford's reflection aims at your back.
 
-It ships as a web app (PWA) that installs to the home screen on Android and iPhone and plays offline. Every pixel and every note is made from code.
+It ships as a web app (PWA) that installs to the home screen on Android and iPhone and plays offline. Every pixel and every note is made from code; the music is original.
 
 ## Status
 
-**Pass 0, scaffold: done.** The repository layout, tooling and workflow exist; the app is an installable placeholder. No game specs are written yet; Pass 1 (walking skeleton) is next. See [specs/passes/](specs/passes/README.md) for what each pass delivers.
+**Pass 1, walking skeleton: in progress.** Every piece of the spike built fresh from specs and playing end to end. See [specs/passes/](specs/passes/README.md) for what each pass delivers.
 
 ## Where things are
 

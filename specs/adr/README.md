@@ -6,3 +6,4 @@ One file per decision, made from the [ADR template](../templates/adr.md). A deci
 |---|---|---|
 | [0001](0001-app-stack.md) | App stack: Vite and TypeScript PWA, canvas framebuffer, no UI framework | Proposed |
 | [0002](0002-hosting-and-deploy.md) | Hosting: GitHub Pages from a public build-only repository, deployed by hand | Accepted (2026-12-05) |
+| [0003](0003-audio-synthesis.md) | Music synthesised in the game with Web Audio; no audio files | Proposed |
