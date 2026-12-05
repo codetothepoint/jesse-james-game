@@ -132,6 +132,19 @@ describe('the room', () => {
     }
   })
 
+  it('AR-09 the sleeve is 30 px across at the shoulder and narrows to 16 px at the cuff', () => {
+    // A buffer big enough to hold the shoulder, with the arm pointing straight up.
+    const fb = new Framebuffer(400, 500)
+    drawArm(fb, 196, 100)
+    const across = (y: number): number => {
+      let n = 0
+      for (let x = 0; x < fb.width; x += 1) if (fb.opaque(x, y)) n += 1
+      return n
+    }
+    expect(across(440)).toBe(30)
+    expect(across(130)).toBe(16) // just below the hand, which ends at y = 126
+  })
+
   it('AR-08 26 motes drift down and stay in the upper room', () => {
     const random = seeded(1)
     const dust = makeDust(random)

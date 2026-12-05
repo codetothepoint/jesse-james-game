@@ -5,7 +5,7 @@ import { RAMPS, tone } from './palette.ts'
 
 // specs/03-art-direction.md AR-09: your arm. A 20 x 27 hand sprite (back of a right hand, index
 // finger out) at the fingertip, turned to point along the arm, and a white shirt sleeve from a
-// shoulder off-screen at (196, 440), 15 px wide at the shoulder narrowing to 8 px at the cuff,
+// shoulder off-screen at (196, 440), 30 px across at the shoulder narrowing to 16 px at the cuff,
 // shaded by the window light, with a few creases near the elbow.
 
 export const SHOULDER = [196, 440] as const
@@ -87,7 +87,7 @@ export function drawArm(fb: Framebuffer, tx: number, ty: number): void {
     const f = k / n
     const cx = shx + (wx - shx) * f
     const cy = shy + (wy - shy) * f
-    const half = 15 - 7 * f
+    const half = 14.5 - 7 * f // half the width, centre to edge: 30 px across, then 16
     const cuff = k > n - 5
     for (let s = -half; s <= half; s += 0.5) {
       const x = Math.round(cx + nx * s)
