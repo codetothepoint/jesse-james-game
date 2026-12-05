@@ -1,11 +1,11 @@
 # ADR-0002 Hosting and deploy
 
-Status: Proposed (2026-12-05). Open question OQ-03 asks the owner to accept it.
+Status: Accepted (2026-12-05, by the owner, answering OQ-03).
 
 ## Context
 
 1. **This repository is private.** GitHub Pages on the Free plan publishes only from public repositories (nutri-lab ADR-0004 records the same fact).
-2. **The source may hold material that should not be public**: specs that discuss the film, and possibly licensed music if OQ-01 goes that way.
+2. **The source may hold material that should not be public**: specs that discuss the film, (OQ-01 settled on original music, so no licensed material is planned).
 3. **A PWA is tied to its origin and path.** Moving it later means reinstalling it on each phone.
 4. **Shared origin.** All Pages project sites of the account are served from `codetothepoint.github.io`, where `nutri-lab-app` already runs and keeps its data in browser storage. Browser storage is per origin, not per path, so code published here can read that app's data on a phone that has both. nutri-lab ADR-0004 R-1 allows another Pages site on the account only if the owner reviews everything it publishes.
 

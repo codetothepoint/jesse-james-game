@@ -15,10 +15,10 @@ Read top to bottom. Lower rows build on higher ones.
 | 1 | `02-game-flow.md` | Screens and scenes, and how the player moves between them | Planned (P01) |
 | 2 | [features/](features/README.md) | One file per scene or mechanic: requirements and acceptance criteria | Planned (P01) |
 | 2 | `03-art-direction.md` | Palette, pixel rules, type, motion | Planned |
-| 2 | `04-audio.md` | Music and sound: pieces, moods, when each plays | Planned (blocked by OQ-01) |
+| 2 | `04-audio.md` | Music and sound: pieces, moods, when each plays | Planned (P01; OQ-01 answered: original pieces) |
 | 2 | `05-text.md` | Every word the game shows | Planned |
 | 3 | `06-architecture.md` | Stack-neutral constraints: loop, input, storage, offline, performance | Planned |
-| 3 | [adr/](adr/README.md) | Decisions and their status | 2 proposed |
+| 3 | [adr/](adr/README.md) | Decisions and their status | 1 proposed, 1 accepted |
 | 4 | [passes/](passes/README.md) | The build plan: what each pass delivers and its work items | P00 in progress |
 | – | [open-questions.md](open-questions.md) | Questions that need the owner's answer | Open |
 | – | [templates/](templates/README.md) | Skeletons for new spec documents | Ready |

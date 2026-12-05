@@ -28,5 +28,5 @@ Read this file, then the README of the folder you are working in. Follow the lin
 
 - Never start the deploy workflow or handle the deploy token ([specs/adr/0002-hosting-and-deploy.md](specs/adr/0002-hosting-and-deploy.md)).
 - Never add networking, analytics, accounts, ads, or tracking.
-- Never add the film's music, images, dialogue, or other copyrighted material unless the spec says so (open question OQ-01).
+- Never add the film's music, images, dialogue, or other copyrighted material. The music is original (OQ-01, answered).
 - Never add storage names that are not prefixed `jjg-`. This game shares a web origin with another app of the owner's (ADR-0002).

@@ -2,9 +2,10 @@
 // script read these too, so nothing here may touch the DOM.
 
 export const APP = {
-  // Working title from the spike (docs/prior-art/spike). The final name is open: specs/open-questions.md.
-  name: 'Straighten the Picture',
-  shortName: 'Picture',
+  // OQ-02 (specs/open-questions.md): the owner named the game on 2026-12-05. The short name is the
+  // home-screen label, kept short enough not to be cut off.
+  name: 'Jesse James Adventures',
+  shortName: 'Jesse James',
   // ADR-0002: the public build repository's GitHub Pages path.
   basePath: '/jesse-james-game-app/',
   // Housing colour around the game screen; also the PWA theme and splash colour.

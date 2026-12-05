@@ -1,6 +1,6 @@
 # Deploy
 
-How the game gets from `main` to the phones, per [ADR-0002](../specs/adr/0002-hosting-and-deploy.md) (Proposed until OQ-03 is answered). Agents never run any step here.
+How the game gets from `main` to the phones, per [ADR-0002](../specs/adr/0002-hosting-and-deploy.md) (Accepted 2026-12-05). Agents never run any step here.
 
 ## One-time owner setup
 

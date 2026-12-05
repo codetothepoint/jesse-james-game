@@ -14,7 +14,7 @@ The game as the owner saw it in the spike (title screen, the picture level with 
 | `features/F01-title.md`, `F02-picture-level.md`, `F03-credits.md` | Created from what the spike does, with acceptance criteria |
 | `03-art-direction.md`, `05-text.md` | Only what these three scenes use |
 
-Music stays the spike's original pieces as placeholders until OQ-01 is answered.
+Music: the spike's original pieces, kept as the game's music (OQ-01 answered).
 
 ## Work items
 

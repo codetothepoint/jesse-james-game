@@ -1,4 +1,4 @@
-# Jesse James game
+# Jesse James Adventures
 
 An 8-bit cartridge for the wrong film: a hushed, somber mobile game set inside *The Assassination of Jesse James by the Coward Robert Ford*. Its first level is the quietest scene of the film: straighten a crooked picture of a horse while Robert Ford's reflection aims at your back.
 
