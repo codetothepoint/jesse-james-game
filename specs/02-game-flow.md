@@ -39,8 +39,9 @@ The game's levels, in game order (FL-15). A level gets a row here when the owner
 | ID | Level | Scene in the film | Spec | Pass | Status |
 |---|---|---|---|---|---|
 | LV-03 | The stakeout (the first level) | Bob Ford creeps through the trees toward Frank James, who turns him away | [F06](features/F06-level-stakeout.md) | Its own level pass, after P02 | Picked 2026-12-06 |
-| – | The camp (candidate) | At the gang's camp: ladling soup for everyone | [OQ-06](open-questions.md) | – | Candidate, not picked |
-| LV-02 | Blue Cut | The James gang stops a train at night with a pile of railroad ties, Jesse on the pile with a lantern | [F05](features/F05-level-blue-cut.md) | Its own level pass, after P02 | Picked 2026-12-06; intro undecided ([OQ-11](open-questions.md)) |
+| LV-04 | The camp (the second level) | At the gang's camp: ladling soup for everyone | Idea in [OQ-06](open-questions.md), candidate 8; spec written in its pass | Its own level pass, after P02 | Picked 2026-12-06; details open |
+| LV-02 | Blue Cut (the third level) | The James gang stops a train at night with a pile of railroad ties, Jesse on the pile with a lantern | [F05](features/F05-level-blue-cut.md) | Its own level pass, after P02 | Picked 2026-12-06 |
+| LV-05 | Snow burial (the fourth level) | After Bob shoots Wood Hite at the Bolton house, the body is dumped in a ravine and covered with snow | [F07](features/F07-level-snow-burial.md) | Its own level pass, after P02 | Picked 2026-12-06; intro and outro undecided ([OQ-12](open-questions.md)) |
 | LV-01 | Straightening the picture | Jesse straightens a picture while Robert Ford, reflected in its glass, aims at his back | [F02](features/F02-picture-level.md) | P01 (its cut scenes: P02) | Built, without its own intro and outro |
 
 ## Built so far

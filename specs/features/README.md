@@ -12,3 +12,4 @@ Each level from P02 on has one file, `Fnn-level-short-name.md`, made from the [l
 | [F04](F04-ending.md) | Ending: the cut, win card, credits, The End | P01 | Draft |
 | [F05](F05-level-blue-cut.md) | Level LV-02, Blue Cut: stack the ties so Jesse can stop the train; its intro and outro | After P02 | Draft (recorded, not yet specified in full) |
 | [F06](F06-level-stakeout.md) | Level LV-03, the stakeout (first level): Bob steps toward Frank, avoiding twigs; its intro and outro | After P02 | Draft (recorded, not yet specified in full) |
+| [F07](F07-level-snow-burial.md) | Level LV-05, snow burial (fourth level): shovel snow over the body while the wind blows it away | After P02 | Draft (recorded, not yet specified in full) |
