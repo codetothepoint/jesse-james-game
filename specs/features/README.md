@@ -14,3 +14,5 @@ Each level from P02 on has one file, `Fnn-level-short-name.md`, made from the [l
 | [F06](F06-level-stakeout.md) | Level LV-03, the stakeout (first level): Bob steps toward Frank, avoiding twigs; its intro and outro | After P02 | Draft (recorded, not yet specified in full) |
 | [F07](F07-level-snow-burial.md) | Level LV-05, snow burial (fourth level): shovel snow over the body while the wind blows it away | After P02 | Draft (recorded, not yet specified in full) |
 | [F08](F08-level-ed-miller.md) | Level LV-06, Ed Miller's shack (fifth level): tidy up as Jesse looks around; the dinner offer | After P02 | Draft (recorded, not yet specified in full) |
+| [F09](F09-level-frozen-lake.md) | Level LV-07, the frozen lake: the fish slipping past slow bullets | After P02 | Draft (recorded, not yet specified in full) |
+| [F10](F10-level-shoe-box.md) | Level LV-08, the shoe box: fit the keepsakes in so the lid closes, then hide it | After P02 | Draft (recorded, not yet specified in full) |
