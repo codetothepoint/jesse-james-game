@@ -1,0 +1,320 @@
+"""Builds the P03 look sample page: title card fonts and palettes, drawn at 320 x 180.
+
+Run: python3 make.py   (Python 3 with Pillow and numpy; writes out/index.html and out/*.png)
+
+Nothing here goes into the game. It only puts options in front of the owner (P03, OQ-17).
+"""
+import base64
+import io
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+import woodtype
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "out"
+W, H = 320, 180
+SCALE = 4
+
+# ---------------------------------------------------------------- palettes
+# NES colours are from the common 2C02 table (FCEUX). Each palette maps the scene's roles to colours.
+NES = {
+    "0F": "#000000", "00": "#7c7c7c", "10": "#bcbcbc", "20": "#f8f8f8", "2D": "#787878",
+    "07": "#881400", "08": "#503000", "17": "#e45c10", "18": "#ac7c00", "26": "#f87858",
+    "27": "#fca044", "28": "#f8b800", "36": "#f0d0b0", "37": "#fce0a8", "38": "#f8d878",
+    "0C": "#004058", "1C": "#008888", "02": "#0000bc", "12": "#0058f8", "22": "#6888fc",
+    "31": "#a4e4fc", "21": "#3cbcfc", "0B": "#005800", "0A": "#006800",
+}
+
+ROLES = ["SKY0", "SKY1", "SKY2", "FAR", "TRUNK", "TRUNK_LIT", "LEAF", "LEAF_LIT", "GROUND_L",
+         "GROUND_M", "GROUND_D", "TWIG", "FIG", "FIG_LIT", "COAT", "COAT_LIT", "HAT", "HAT_LIT",
+         "HAIR", "SKIN", "SKIN_D", "CARD_BG", "CARD_RULE", "CARD_TEXT"]
+R = {name: i for i, name in enumerate(ROLES)}
+
+PALETTES = [
+    {
+        "key": "1", "name": "Prairie dusk",
+        "note": "Warm late-day gold and rust. Colours from the NES's own set.",
+        "colours": {
+            "SKY0": "26", "SKY1": "27", "SKY2": "37", "FAR": "18", "TRUNK": "0F", "TRUNK_LIT": "08",
+            "LEAF": "08", "LEAF_LIT": "18", "GROUND_L": "28", "GROUND_M": "18", "GROUND_D": "08",
+            "TWIG": "37", "FIG": "0F", "FIG_LIT": "08", "COAT": "0F", "COAT_LIT": "07", "HAT": "0F",
+            "HAT_LIT": "08", "HAIR": "08", "SKIN": "36", "SKIN_D": "18",
+            "CARD_BG": "0F", "CARD_RULE": "18", "CARD_TEXT": "37",
+        },
+    },
+    {
+        "key": "2", "name": "Cold Missouri",
+        "note": "Grey overcast, slate and teal, one warm skin tone. Colours from the NES's own set.",
+        "colours": {
+            "SKY0": "2D", "SKY1": "10", "SKY2": "20", "FAR": "00", "TRUNK": "0F", "TRUNK_LIT": "0C",
+            "LEAF": "0C", "LEAF_LIT": "1C", "GROUND_L": "10", "GROUND_M": "2D", "GROUND_D": "0C",
+            "TWIG": "20", "FIG": "0F", "FIG_LIT": "0C", "COAT": "0F", "COAT_LIT": "0C", "HAT": "0F",
+            "HAT_LIT": "2D", "HAIR": "08", "SKIN": "36", "SKIN_D": "00",
+            "CARD_BG": "0C", "CARD_RULE": "2D", "CARD_TEXT": "20",
+        },
+    },
+    {
+        "key": "3", "name": "Tintype",
+        "note": "Five sepia tones and a dark vignette, like an old photograph. Not NES colours: a handheld-style ramp.",
+        "hex": ["#16100b", "#4b3726", "#8c6c4b", "#c8a97e", "#efe3c8"],
+        "colours": {
+            "SKY0": 3, "SKY1": 4, "SKY2": 4, "FAR": 2, "TRUNK": 0, "TRUNK_LIT": 1,
+            "LEAF": 1, "LEAF_LIT": 2, "GROUND_L": 3, "GROUND_M": 2, "GROUND_D": 1,
+            "TWIG": 4, "FIG": 0, "FIG_LIT": 1, "COAT": 0, "COAT_LIT": 1, "HAT": 0,
+            "HAT_LIT": 1, "HAIR": 1, "SKIN": 3, "SKIN_D": 2,
+            "CARD_BG": 0, "CARD_RULE": 2, "CARD_TEXT": 4,
+        },
+        "vignette": True,
+    },
+]
+
+
+def lut(pal):
+    out = np.zeros((len(ROLES), 3), np.uint8)
+    for role, c in pal["colours"].items():
+        hexc = pal["hex"][c] if "hex" in pal else NES[c]
+        out[R[role]] = [int(hexc[i:i + 2], 16) for i in (1, 3, 5)]
+    return out
+
+
+def swatches(pal):
+    if "hex" in pal:
+        return pal["hex"]
+    seen = []
+    for c in pal["colours"].values():
+        if NES[c] not in seen:
+            seen.append(NES[c])
+    return sorted(seen, key=lambda h: sum(int(h[i:i + 2], 16) for i in (1, 3, 5)))
+
+
+# ---------------------------------------------------------------- the stakeout sketch
+BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + 1 / 32
+
+
+def ramp(t, roles, x, y):
+    """t from 0 to 1 across a list of roles, ordered-dithered between neighbours."""
+    v = np.clip(t, 0, 0.9999) * (len(roles) - 1)
+    base = np.floor(v).astype(int)
+    frac = v - base
+    pick = np.where(frac > BAYER[y % 4, x % 4], base + 1, base)
+    return np.array([R[r] for r in roles])[np.clip(pick, 0, len(roles) - 1)]
+
+
+def stakeout():
+    rng = np.random.default_rng(1881)
+    ys, xs = np.mgrid[0:H, 0:W]
+    m = np.zeros((H, W), np.uint8)
+    horizon = 98
+    sky = ys < horizon
+    m[sky] = ramp(ys / horizon, ["SKY0", "SKY1", "SKY2"], xs, ys)[sky]
+    ground = ~sky
+    m[ground] = ramp((ys - horizon) / (H - horizon) * 1.15, ["GROUND_L", "GROUND_M", "GROUND_D"], xs, ys)[ground]
+
+    img = Image.fromarray(m, "L")
+    d = ImageDraw.Draw(img)
+
+    # far tree line
+    for x in range(W):
+        top = horizon - 7 - 4 * np.sin(x / 9) - 3 * np.sin(x / 3.7 + 1) - 2 * rng.random()
+        d.line([(x, int(top)), (x, horizon + 2)], fill=R["FAR"])
+
+    def tree(x, base, height, width):
+        top = base - height
+        d.rectangle([x, top, x + width - 1, base], fill=R["TRUNK"])
+        d.line([(x, top), (x, base)], fill=R["TRUNK_LIT"])
+        for _ in range(4):
+            by = top + rng.integers(4, height // 2)
+            dx = int(rng.choice([-1, 1]) * rng.integers(6, 16))
+            d.line([(x + width // 2, by), (x + width // 2 + dx, by - rng.integers(5, 12))], fill=R["TRUNK"])
+        for _ in range(9):
+            cx = x + width // 2 + rng.integers(-16, 17)
+            cy = top + rng.integers(-6, height // 3)
+            r = rng.integers(4, 9)
+            d.ellipse([cx - r, cy - r, cx + r, cy + r // 1.4], fill=R["LEAF"])
+            d.ellipse([cx - r + 1, cy - r, cx + r // 3, cy - r // 3], fill=R["LEAF_LIT"])
+
+    # the thicket: back row, then nearer trees
+    for x, base, hgt, w in [(14, 104, 62, 3), (40, 103, 58, 3), (96, 104, 60, 3), (122, 103, 50, 2),
+                            (214, 104, 60, 3), (300, 103, 64, 3)]:
+        tree(x, base, hgt, w)
+
+    # Frank James, far off between the trees, a little left of centre
+    fx, fy = 158, 108  # feet
+    d.rectangle([fx - 1, fy - 3, fx, fy], fill=R["FIG"])           # legs
+    d.rectangle([fx + 2, fy - 3, fx + 3, fy], fill=R["FIG"])
+    d.rectangle([fx - 2, fy - 10, fx + 4, fy - 4], fill=R["FIG"])  # coat
+    d.line([(fx - 2, fy - 10), (fx - 2, fy - 4)], fill=R["FIG_LIT"])
+    d.rectangle([fx, fy - 13, fx + 2, fy - 11], fill=R["FIG"])     # head
+    d.rectangle([fx - 2, fy - 14, fx + 4, fy - 14], fill=R["FIG"])  # brim
+    d.rectangle([fx - 1, fy - 16, fx + 3, fy - 15], fill=R["FIG"])  # crown
+
+    for x, base, hgt, w in [(-4, 128, 112, 7), (58, 122, 100, 5), (108, 116, 86, 4), (184, 118, 92, 4)]:
+        tree(x, base, hgt, w)
+
+    # grass tufts
+    for _ in range(260):
+        x, y = rng.integers(0, W), rng.integers(horizon + 3, H)
+        h = 1 + (y - horizon) // 18
+        d.line([(x, y), (x + rng.integers(-1, 2), y - h)], fill=R[rng.choice(["GROUND_L", "GROUND_D"])])
+
+    # twigs on the ground between Bob and Frank
+    for x, y, dx, dy in [(70, 150, 10, -2), (118, 138, 8, 2), (150, 162, 12, -3), (96, 170, 9, 1),
+                         (176, 146, 7, -2), (132, 125, 6, 1), (40, 165, 8, 2)]:
+        d.line([(x, y), (x + dx, y + dy)], fill=R["TWIG"])
+        d.line([(x + dx // 2, y + dy // 2), (x + dx // 2 + 2, y + dy // 2 - 2)], fill=R["TWIG"])
+
+    # Bob Ford from behind, bottom right: shoulders, neck, hair, the beat-up top hat
+    cx = 258
+    d.ellipse([cx - 66, 150, cx + 66, 230], fill=R["COAT"])
+    d.arc([cx - 66, 150, cx + 66, 230], 185, 265, fill=R["COAT_LIT"])
+    d.polygon([(cx - 12, 138), (cx + 12, 138), (cx + 15, 158), (cx - 15, 158)], fill=R["SKIN_D"])
+    d.rectangle([cx - 9, 140, cx - 5, 154], fill=R["SKIN"])
+    collar = [(cx - 30, 160), (cx - 17, 146), (cx - 12, 152), (cx, 158), (cx + 12, 152), (cx + 17, 146), (cx + 30, 160)]
+    d.polygon(collar + [(cx + 30, 172), (cx - 30, 172)], fill=R["COAT"])
+    d.line(collar[:4], fill=R["COAT_LIT"])
+    d.ellipse([cx - 20, 104, cx + 20, 146], fill=R["HAIR"])
+    for i in range(-18, 19, 4):  # ragged hair at the collar
+        d.line([(cx + i, 138), (cx + i + 1, 144 + (i % 3))], fill=R["HAIR"])
+    # crown, leaning a little and dented on top
+    crown = [(cx - 17, 108), (cx - 15, 66), (cx - 6, 64), (cx - 1, 69), (cx + 6, 63), (cx + 16, 65), (cx + 18, 108)]
+    d.polygon(crown, fill=R["HAT"])
+    d.line([(cx - 17, 108), (cx - 15, 66)], fill=R["HAT_LIT"])
+    d.line([(cx - 15, 66), (cx - 6, 64), (cx - 1, 69)], fill=R["HAT_LIT"])
+    d.line([(cx - 10, 80), (cx - 7, 92)], fill=R["HAT_LIT"])  # a crease
+    d.rectangle([cx - 17, 100, cx + 18, 105], fill=R["COAT"])  # band
+    d.ellipse([cx - 38, 103, cx + 38, 117], fill=R["HAT"])     # brim
+    d.arc([cx - 38, 103, cx + 38, 117], 180, 300, fill=R["HAT_LIT"])
+
+    m = np.array(img)
+    return m
+
+
+def vignette(rgb, pal):
+    """Darkens the edges toward the palette's darkest tone, with ordered dither."""
+    ys, xs = np.mgrid[0:H, 0:W]
+    r = np.sqrt(((xs - W / 2) / (W / 2)) ** 2 + ((ys - H / 2) / (H / 2)) ** 2)
+    t = np.clip((r - 0.9) / 0.45, 0, 1) ** 1.5
+    dark = np.array([int(pal["hex"][0][i:i + 2], 16) for i in (1, 3, 5)], np.uint8)
+    mask = t > BAYER[ys % 4, xs % 4]
+    rgb = rgb.copy()
+    rgb[mask] = dark
+    return rgb
+
+
+# ---------------------------------------------------------------- fonts
+FONTS = [
+    {"key": "A", "name": "Handjet", "file": "fonts/Handjet.ttf", "size": 16,
+     "note": "Tall and condensed, like a narrow poster face. Upper and lower case. OFL."},
+    {"key": "B", "name": "Silkscreen", "file": "fonts/Silkscreen-Regular.ttf", "size": 16,
+     "note": "Square capitals, drawn here at double pixels for weight. Capitals only. OFL."},
+    {"key": "C", "name": "Press Start 2P", "file": "fonts/PressStart2P-Regular.ttf", "size": 8,
+     "note": "The classic 8 x 8 console face. Upper and lower case. OFL."},
+    {"key": "D", "name": "Wood type", "file": None, "size": 12,
+     "note": "A condensed slab serif in the style of 1880s wanted posters, drawn for this game. Capitals only."},
+]
+
+
+def text_mask(font, text):
+    """A 1-bit mask of one line of text, cropped to the line's height (ascent + descent)."""
+    if font["file"] is None:
+        text = text.upper()
+        cols = []
+        for ch in text:
+            if ch == " ":
+                cols.append(np.zeros((woodtype.HEIGHT, woodtype.SPACE), bool))
+                continue
+            g = woodtype.GLYPHS[ch]
+            cols.append(np.array([[c == "#" for c in row] for row in g]))
+            cols.append(np.zeros((woodtype.HEIGHT, woodtype.GAP), bool))
+        return np.hstack(cols[:-1])
+    f = ImageFont.truetype(str(HERE / font["file"]), font["size"])
+    asc, desc = f.getmetrics()
+    w = int(f.getlength(text)) + 4
+    img = Image.new("1", (w, asc + desc), 0)
+    dr = ImageDraw.Draw(img)
+    dr.fontmode = "1"
+    dr.text((0, asc), text, font=f, fill=1, anchor="ls")
+    a = np.array(img, bool)
+    cols = np.where(a.any(0))[0]
+    rows = np.where(a.any(1))[0]
+    return a[rows.min():rows.max() + 1, cols.min():cols.max() + 1] if len(cols) else a
+
+
+def title_card(font, lines):
+    m = np.full((H, W), R["CARD_BG"], np.uint8)
+    m[8, 8:W - 8] = m[H - 9, 8:W - 8] = R["CARD_RULE"]
+    m[8:H - 8, 8] = m[8:H - 8, W - 9] = R["CARD_RULE"]
+    masks = [text_mask(font, t) for t in lines]
+    gap = max(6, masks[0].shape[0] // 2)
+    total = sum(k.shape[0] for k in masks) + gap * (len(masks) - 1)
+    y = (H - total) // 2
+    for k in masks:
+        x = (W - k.shape[1]) // 2
+        region = m[y:y + k.shape[0], x:x + k.shape[1]]
+        region[k] = R["CARD_TEXT"]
+        y += k.shape[0] + gap
+    return m
+
+
+def specimen(font):
+    lines = ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz", "0123456789 .,'-:!?"]
+    if font["file"] is None or font["name"] == "Silkscreen":
+        lines = [lines[0], lines[2]]
+    masks = [text_mask(font, t) for t in lines]
+    width = max(k.shape[1] for k in masks) + 8
+    height = sum(k.shape[0] + 4 for k in masks) + 4
+    m = np.full((height, width), R["CARD_BG"], np.uint8)
+    y = 4
+    for k in masks:
+        m[y:y + k.shape[0], 4:4 + k.shape[1]][k] = R["CARD_TEXT"]
+        y += k.shape[0] + 4
+    return m
+
+
+# ---------------------------------------------------------------- page
+def png(m, pal, scale=SCALE, vig=False):
+    rgb = lut(pal)[m]
+    if vig:
+        rgb = vignette(rgb, pal)
+    img = Image.fromarray(rgb, "RGB").resize((m.shape[1] * scale, m.shape[0] * scale), Image.NEAREST)
+    buf = io.BytesIO()
+    img.save(buf, "PNG", optimize=True)
+    return buf.getvalue()
+
+
+def data_uri(b):
+    return "data:image/png;base64," + base64.b64encode(b).decode()
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    lines = ["Blue Cut, Missouri.", "1881."]
+    scene = stakeout()
+    body = []
+    body.append("<h2>Fonts</h2>")
+    for f in FONTS:
+        b = png(specimen(f), PALETTES[0], scale=3)
+        body.append(f'<div class="opt"><h3>Font {f["key"]}: {f["name"]}</h3><p>{f["note"]}</p>'
+                    f'<img class="spec" src="{data_uri(b)}" alt="Font {f["key"]} specimen"></div>')
+    for p in PALETTES:
+        sw = "".join(f'<span class="sw" style="background:{c}"></span>' for c in swatches(p))
+        body.append(f'<h2>Palette {p["key"]}: {p["name"]}</h2><p>{p["note"]}</p><div class="sws">{sw}</div>')
+        b = png(scene, p, vig=p.get("vignette", False))
+        (OUT / f"stakeout-{p['key']}.png").write_bytes(b)
+        body.append(f'<figure><img src="{data_uri(b)}" alt="Stakeout sketch, palette {p["key"]}">'
+                    f'<figcaption>{p["key"]}: the stakeout. Bob from behind, Frank far off in the trees, twigs on the ground.</figcaption></figure>')
+        for f in FONTS:
+            b = png(title_card(f, lines), p)
+            (OUT / f"card-{p['key']}{f['key']}.png").write_bytes(b)
+            body.append(f'<figure><img src="{data_uri(b)}" alt="Title card {p["key"]}{f["key"]}">'
+                        f'<figcaption>{p["key"]}{f["key"]}: {p["name"]}, {f["name"]}</figcaption></figure>')
+    html = (HERE / "page.html").read_text().replace("<!--BODY-->", "\n".join(body))
+    (OUT / "index.html").write_text(html)
+    print("wrote", OUT / "index.html", len(html) // 1024, "KB")
+
+
+if __name__ == "__main__":
+    main()
