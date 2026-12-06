@@ -38,6 +38,7 @@ The game's levels, in game order (FL-15). A level gets a row here when the owner
 
 | ID | Level | Scene in the film | Spec | Pass | Status |
 |---|---|---|---|---|---|
+| LV-02 | Blue Cut (the first level) | The James gang stops a train at night with a pile of railroad ties, Jesse on the pile with a lantern | [F05](features/F05-level-blue-cut.md) | Its own level pass, after P02 | Picked 2026-12-06; intro undecided ([OQ-11](open-questions.md)) |
 | LV-01 | Straightening the picture | Jesse straightens a picture while Robert Ford, reflected in its glass, aims at his back | [F02](features/F02-picture-level.md) | P01 (its cut scenes: P02) | Built, without its own intro and outro |
 
 ## Built so far

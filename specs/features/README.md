@@ -10,3 +10,4 @@ Each level from P02 on has one file, `Fnn-level-short-name.md`, made from the [l
 | [F02](F02-picture-level.md) | The picture level: tilt, arm, nudge, Ford in the glass, winning | P01 | Draft |
 | [F03](F03-cards.md) | Title cards: monologue and win card look and timing | P01 | Draft |
 | [F04](F04-ending.md) | Ending: the cut, win card, credits, The End | P01 | Draft |
+| [F05](F05-level-blue-cut.md) | Level LV-02, Blue Cut: stack the ties so Jesse can stop the train; its intro and outro | After P02 | Draft (recorded, not yet specified in full) |
