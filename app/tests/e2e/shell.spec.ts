@@ -1,20 +1,12 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { APP, SCREEN } from '../../src/app.ts'
 import { BLACK, GREY, WHITE } from '../../src/game/colors.ts'
+import { blockAt, openPaused, pixelAt, startLevel, tapAt, tapPastGuard } from './helpers.ts'
 
 // Pass 0 (specs/passes/P00-scaffold.md): the production build loads under the base path, draws into
 // the canvas at a whole-number scale, maps taps to the right game pixel, and is installable.
 // Pass 2 (specs/passes/P02-game-frame.md): held sideways, through the intro and the menu into a
 // level's cut scene and the level, in placeholder shapes.
-
-const pixelAt = (page: Page, x: number, y: number) =>
-  page
-    .locator('canvas#screen')
-    .evaluate(
-      (el: HTMLCanvasElement, at) =>
-        Array.from(el.getContext('2d')?.getImageData(at.x, at.y, 1, 1).data.slice(0, 3) ?? []),
-      { x, y },
-    )
 
 test('the game screen draws at a whole-number scale', async ({ page }) => {
   await page.goto('')
@@ -44,55 +36,8 @@ test('the game screen draws at a whole-number scale', async ({ page }) => {
   await expect.poll(lit).toBe(true)
 })
 
-// Taps game pixel (x, y) at its centre.
-async function tapAt(page: Page, x: number, y: number): Promise<void> {
-  const box = await page.locator('canvas#screen').boundingBox()
-  if (!box) throw new Error('no canvas')
-  await page.mouse.click(
-    box.x + ((x + 0.5) / SCREEN.width) * box.width,
-    box.y + ((y + 0.5) / SCREEN.height) * box.height,
-  )
-}
-
-// The game on a paused clock, so each test moves time on exactly (page.clock.runFor). install()
-// alone keeps the fake clock running in real time; pauseAt stops it.
-async function openPaused(page: Page): Promise<void> {
-  await page.clock.install({ time: 0 })
-  await page.goto('')
-  await page.clock.pauseAt(1000)
-  await page.clock.runFor(200)
-}
-
-// The colours of the (2r + 1) x (2r + 1) game pixels around (x, y), read in one go.
-const blockAt = (page: Page, x: number, y: number, r: number) =>
-  page.locator('canvas#screen').evaluate(
-    (el: HTMLCanvasElement, at) => {
-      const data = el
-        .getContext('2d')
-        ?.getImageData(at.x - at.r, at.y - at.r, 2 * at.r + 1, 2 * at.r + 1).data
-      const out: number[][] = []
-      for (let i = 0; data && i < data.length; i += 4)
-        out.push([data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0])
-      return out
-    },
-    { x, y, r },
-  )
-
 // The fingertip dips a pixel or two as it presses (F02-R5), so look for white near the tap.
 const isWhite = (c: number[]): boolean => c.every((v, i) => v === WHITE[i])
-
-// Taps once past the guard of the screen or shot now showing (F03-R9, FL-27).
-async function tapPastGuard(page: Page, x: number, y: number): Promise<void> {
-  await page.clock.runFor(600)
-  await tapAt(page, x, y)
-}
-
-// From the intro to the main menu, then START into the stand-in level's intro.
-async function startLevel(page: Page): Promise<void> {
-  await tapPastGuard(page, 1, 1) // the intro's animated shot
-  await tapPastGuard(page, 1, 1) // the intro's title card: the main menu opens (F12-R2)
-  await tapPastGuard(page, 160, 58) // START (F13-R2)
-}
 
 test('F12-AC3 F13-AC2 F02-R5 through the intro and menu; a tap lands under the finger', async ({
   page,

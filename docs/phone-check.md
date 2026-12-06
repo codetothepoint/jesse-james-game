@@ -11,4 +11,4 @@ The pass file lists any extra items for that pass.
 3. **Tap.** Taps land where you touch.
 4. **Offline.** Turn on airplane mode, close the game fully, and open it from the home screen. It starts and plays. Turn airplane mode off.
 5. **Update.** After a new deploy: close every window of the game, open it, close it again, open it. The new version shows.
-6. **Landscape.** Turn the phone sideways. Record what happens. (P01 is portrait; from P02 the game is landscape, [ADR-0005](../specs/adr/0005-landscape.md), and this item becomes a check that it plays sideways and how it behaves held upright.)
+6. **Sideways.** Hold the phone sideways: the game fills the screen's width as far as a whole-number scale allows, with no prompt to turn it. Turn it upright: the same landscape screen shows smaller, letterboxed across the phone's width, and play carries on where it was, not reset or paused ([A-02](../specs/06-architecture.md), [ADR-0005](../specs/adr/0005-landscape.md)).
