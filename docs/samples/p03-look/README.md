@@ -4,7 +4,10 @@ The sample page for [P03](../../../specs/passes/P03-look-and-sound.md) (OQ-17): 
 
 Fresh work: nothing comes from the [spike](../../prior-art/README.md).
 
+Round 2 (2026-12-06): the owner picked 2D with the Tintype vignette (AR-19 to AR-21) and found the round 1 art far too simple, so the page now opens with the stakeout redrawn to the drawing standard (AR-22) and portraits of Jesse and Bob with original faces (AR-23). Round 1 stays below it, folded.
+
 - `make.py` draws everything and writes `out/index.html` (one self-contained page) and the PNGs. Run `python3 make.py` here (Python 3, Pillow, numpy). `out/` is not committed.
+- `scene.py` draws round 2: shading by material ramps with a restrained ordered dither, the vignette, the stakeout and the two portraits.
 - `woodtype.py` is font D, a slab-serif face drawn for this sample, capitals only.
 - `page.html` is the page's frame.
 - [fonts/](fonts/README.md) holds fonts A to C (Handjet, Silkscreen, Press Start 2P), each under the SIL Open Font License 1.1.

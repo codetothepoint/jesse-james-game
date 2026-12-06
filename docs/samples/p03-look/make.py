@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import scene
 import woodtype
 
 HERE = Path(__file__).resolve().parent
@@ -289,11 +290,44 @@ def data_uri(b):
     return "data:image/png;base64," + base64.b64encode(b).decode()
 
 
+def rgb_png(rgb):
+    img = Image.fromarray(rgb, "RGB").resize((W * SCALE, H * SCALE), Image.NEAREST)
+    buf = io.BytesIO()
+    img.save(buf, "PNG", optimize=True)
+    return buf.getvalue()
+
+
+def round_two():
+    """Round 2: the owner's pick (2D, with the vignette) at the AR-22 drawing standard."""
+    body = ['<h2>Round 2: 2D with the vignette</h2>',
+            '<p>Your pick, palette 2 (Cold Missouri) with font D (Wood type), and the Tintype vignette on scenes. '
+            'The art is redrawn to a much higher bar: shaded bark, grass and fog, Bob drawn properly, and two original faces.</p>']
+    st = scene.stakeout().render()
+    b = rgb_png(st)
+    (OUT / "r2-stakeout.png").write_bytes(b)
+    body.append(f'<figure><img src="{data_uri(b)}" alt="The stakeout, redrawn"><figcaption>The stakeout. Bob from behind in his '
+                'beat-up top hat, Frank far off in the thicket, a trodden path with twigs across it.</figcaption></figure>')
+    cv = scene.cast()
+    for name, x0 in (("JESSE JAMES", 24), ("ROBERT FORD", 176)):
+        k = text_mask(FONTS[3], name)
+        x = x0 + (120 - k.shape[1]) // 2
+        cv.fixed[164:164 + k.shape[0], x:x + k.shape[1]][k] = "W"
+    b = rgb_png(cv.render(vignette=False))
+    (OUT / "r2-cast.png").write_bytes(b)
+    body.append(f'<figure><img src="{data_uri(b)}" alt="Jesse and Bob, portraits"><figcaption>Original faces, not the actors. Jesse: lean, '
+                'weathered, trimmed dark beard, a hard level stare. Bob: young and soft-featured, wide eager eyes, a little nervous.'
+                '</figcaption></figure>')
+    b = png(title_card(FONTS[3], ["Blue Cut, Missouri.", "1881."]), PALETTES[1])
+    body.append(f'<figure><img src="{data_uri(b)}" alt="Title card 2D"><figcaption>The title card, 2D.</figcaption></figure>')
+    return body
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     lines = ["Blue Cut, Missouri.", "1881."]
-    scene = stakeout()
-    body = []
+    scene_map = stakeout()
+    body = round_two()
+    body.append("<details><summary>Round 1: all the options</summary>")
     body.append("<h2>Fonts</h2>")
     for f in FONTS:
         b = png(specimen(f), PALETTES[0], scale=3)
@@ -302,7 +336,7 @@ def main():
     for p in PALETTES:
         sw = "".join(f'<span class="sw" style="background:{c}"></span>' for c in swatches(p))
         body.append(f'<h2>Palette {p["key"]}: {p["name"]}</h2><p>{p["note"]}</p><div class="sws">{sw}</div>')
-        b = png(scene, p, vig=p.get("vignette", False))
+        b = png(scene_map, p, vig=p.get("vignette", False))
         (OUT / f"stakeout-{p['key']}.png").write_bytes(b)
         body.append(f'<figure><img src="{data_uri(b)}" alt="Stakeout sketch, palette {p["key"]}">'
                     f'<figcaption>{p["key"]}: the stakeout. Bob from behind, Frank far off in the trees, twigs on the ground.</figcaption></figure>')
@@ -311,6 +345,7 @@ def main():
             (OUT / f"card-{p['key']}{f['key']}.png").write_bytes(b)
             body.append(f'<figure><img src="{data_uri(b)}" alt="Title card {p["key"]}{f["key"]}">'
                         f'<figcaption>{p["key"]}{f["key"]}: {p["name"]}, {f["name"]}</figcaption></figure>')
+    body.append("</details>")
     html = (HERE / "page.html").read_text().replace("<!--BODY-->", "\n".join(body))
     (OUT / "index.html").write_text(html)
     print("wrote", OUT / "index.html", len(html) // 1024, "KB")
