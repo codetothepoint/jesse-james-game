@@ -19,4 +19,4 @@ Scenes and the rules the spec describes. Everything is drawn in placeholder shap
 | `screen.ts`                 | The screen size in game pixels, 320 x 180 landscape (G-06, ADR-0005)                                                                                                   |
 | [`music/`](music/README.md) | The two pieces as scores (specs/04-audio.md)                                                                                                                           |
 
-Rules take a `Random` (`engine/random.ts`); the game passes `Math.random`, tests a seeded one. Tests: `tests/unit/level.test.ts`, `flow.test.ts`, `shots.test.ts`, `stand-in.test.ts`, `text.test.ts`, `music.test.ts`.
+Rules take a `Random` (`engine/random.ts`); the game passes `Math.random`, tests a seeded one. Tests in `tests/unit/`: `flow.test.ts` (the frame), `music-cues.test.ts` (what music each screen asks for, and the remembered toggle), `shots.test.ts`, `level.test.ts`, `stand-in.test.ts`, `text.test.ts`, `font.test.ts`, `music.test.ts`.

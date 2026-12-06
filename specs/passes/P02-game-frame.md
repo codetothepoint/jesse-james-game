@@ -23,7 +23,7 @@ The owner left these to the build ("I trust your best judgement", 2026-12-05). E
 - **A cut scene is a run of shots.** Each shot is either a title card or an animated shot (a flat block crossing the screen, with a label). A tap after the 0.5 s guard ends the shot on screen and starts the next, so a tap never skips more than one shot (FL-18, FL-19, [F03](../features/F03-cards.md)).
 - **Today's ending becomes the frame:** the cut and the win card become the picture level's outro cut scene; the final cut scenes are new; the credits roll stays, with placeholder lines ([F04](../features/F04-ending.md)).
 - **The music:** *Dust on the Frame* loops through the intro, the menu, the picker, the level and its cut scenes without restarting; *The Picture Hangs True* plays once from the final cut scenes through the credits (AU-04, AU-06, AU-14).
-- **Held upright:** the landscape screen, scaled to fit the phone's width and letterboxed; no words, and nothing resets (A-02).
+- **Held upright:** the landscape screen, as large as a whole-number scale allows across the phone's width, and letterboxed; no words, and nothing resets (A-02).
 - **The menu and picker ignore a tap in their first 0.5 s too**, so a tap that ends the screen before cannot press a button (FL-27).
 
 ## Goal
@@ -94,7 +94,22 @@ Each is one commit. Builders read the documents named and nothing else.
 
 ## Review
 
-Not run yet.
+An adversarial review (2026-12-06) of the build at cd8c7a3 found 12 issues, none serious. All are resolved on `main` in the commits titled "Review fix: ...".
+
+| # | Finding | Resolution |
+|---|---|---|
+| 1 | The housing round the screen (and the browser's theme colour) was still the POC's ink, #0c0907, and the placeholder icon its gilt frame | The housing is black and the icon a light grey frame on black (AR-14, A-02); the real icon is in [OQ-17](../open-questions.md) for P03 |
+| 2 | A-02 said the upright screen shows "at the phone's width", but a whole-number scale leaves housing at the sides | A-02, this pass and the phone check say "as large as a whole number allows" |
+| 3 | The arm's phases ended on the first frame past 0.32 s and 0.18 s, so at 60 Hz the nudge landed late | The overshoot carries into the next phase; a test with eighth-second frames |
+| 4 | Tests compared against the code's own constants (guard, hold, volumes), not the spec's numbers | Asserted as 0.5 s, 1.4 s, 90% and 95% |
+| 5 | A toggle test never pressed the toggle | It presses it twice and checks what was reported |
+| 6 | Nothing checked that only the five greys are drawn (AR-14) | A test draws every screen and checks every pixel |
+| 7 | Which words go in which shot was unchecked | Tested for the intro, the level's intro and outro, and the final cut scenes |
+| 8 | "Each start is a fresh level" was tested once only | Tested again after a full play and back to the menu |
+| 9 | Sound starting on a tap inside the intro's guard (F12-R3, AU-07) has no automated test | Left to the phone check (demo step 2): headless browsers do not play sound |
+| 10 | READMEs, a piece name in the audio tests and comments still named P01 rules | Updated |
+| 11 | Gaps: no length limit for an animated shot's label or a level's name; the level had no tap guard, so a quick double tap that ended the intro also sent the arm; FL-12 spoke of "today's title screen" | AR-17 and F13-R8 give the limits (40 and 24 characters); FL-27 and F02-R5 give the level the 0.5 s guard (a judgement call for the owner's review); FL-12 reworded |
+| 12 | A browser test named F13-AC5 did not check for silence | Renamed; silence when off is covered by the unit cue tests |
 
 ## Phone check
 

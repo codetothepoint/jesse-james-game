@@ -41,7 +41,7 @@ export function textWidth(font: BitmapFont, text: string): number {
 }
 
 // Draws one line of text with its top at y. Centred text is centred on x. Alpha (0..1) fades it
-// toward what is behind it (specs/03-art-direction.md AR-11).
+// toward what is behind it.
 export function drawText(
   fb: Framebuffer,
   font: BitmapFont,

@@ -107,7 +107,7 @@ const wish = (piece: string | null, take: number, volume = 0.9, loop = true): Mu
 const music = (rendered = true): MusicPlayer => {
   const player = new MusicPlayer(32000)
   if (rendered) {
-    player.add('level', new Float32Array(10))
+    player.add('frame', new Float32Array(10))
     player.add('credits', new Float32Array(10))
   }
   return player
@@ -121,11 +121,11 @@ const context = (): FakeContext => {
 describe('MusicPlayer', () => {
   it('AU-07 AU-09 plays nothing before the first tap, then starts on it', () => {
     const player = music()
-    player.update(wish('level', 1))
+    player.update(wish('frame', 1))
     expect(FakeContext.made).toHaveLength(0)
     player.unlock()
     expect(context().state).toBe('running')
-    player.update(wish('level', 1))
+    player.update(wish('frame', 1))
     const level = context().sources.find((s) => s.loop)
     expect(level?.started).toBe(1)
   })
@@ -139,19 +139,19 @@ describe('MusicPlayer', () => {
     const player = music(false)
     player.unlock()
     const silent = context().sources.length // the gesture's silent sound
-    player.update(wish('level', 1))
+    player.update(wish('frame', 1))
     expect(context().sources).toHaveLength(silent)
-    player.add('level', new Float32Array(10))
-    player.update(wish('level', 1))
+    player.add('frame', new Float32Array(10))
+    player.update(wish('frame', 1))
     expect(context().sources).toHaveLength(silent + 1)
   })
 
   it('AU-05 a new volume glides; the same take never restarts', () => {
     const player = music()
     player.unlock()
-    player.update(wish('level', 1))
+    player.update(wish('frame', 1))
     const count = context().sources.length
-    player.update(wish('level', 1, 0.45))
+    player.update(wish('frame', 1, 0.45))
     expect(context().sources).toHaveLength(count)
     expect(context().gains.at(-1)?.gain.targets).toEqual([0.45])
   })
@@ -159,11 +159,11 @@ describe('MusicPlayer', () => {
   it('AU-09 FL-10 silence stops the piece; a new take starts it from the beginning', () => {
     const player = music()
     player.unlock()
-    player.update(wish('level', 1))
+    player.update(wish('frame', 1))
     const first = context().sources.at(-1)
     player.update(wish(null, 1))
     expect(first?.stopped).toBe(1)
-    player.update(wish('level', 2))
+    player.update(wish('frame', 2))
     expect(context().sources.at(-1)).not.toBe(first)
     expect(context().sources.at(-1)?.started).toBe(1)
   })
@@ -195,7 +195,7 @@ describe('MusicPlayer', () => {
     const player = music()
     expect(() => {
       player.unlock()
-      player.update(wish('level', 1))
+      player.update(wish('frame', 1))
     }).not.toThrow()
   })
 })

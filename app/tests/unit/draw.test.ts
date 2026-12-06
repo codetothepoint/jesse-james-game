@@ -3,7 +3,8 @@ import { shade, type Rgb } from '../../src/engine/color.ts'
 import { Framebuffer } from '../../src/engine/framebuffer.ts'
 import { between, seeded } from '../../src/engine/random.ts'
 
-// P01-W2: drawing primitives the parlour is built from (specs/03-art-direction.md).
+// P01-W2: the engine's drawing primitives. (The P01 art rules they were written for, AR-02 and
+// AR-11, were withdrawn in P02; the primitives stay for P03's art.)
 
 const RED: Rgb = [255, 0, 0]
 const BLUE: Rgb = [0, 0, 255]
@@ -18,19 +19,19 @@ const count = (fb: Framebuffer, color: Rgb): number => {
   return n
 }
 
-describe('AR-02 ramp shading', () => {
+describe('ramp shading', () => {
   const ramp: Rgb[] = [
     [0, 0, 0],
     [100, 100, 100],
     [200, 200, 200],
   ]
-  it('AR-02 gives the end colours at levels 0 and 1, clamped beyond', () => {
+  it('gives the end colours at levels 0 and 1, clamped beyond', () => {
     expect(shade(ramp, 0, 0, 0)).toEqual([0, 0, 0])
     expect(shade(ramp, 1, 3, 3)).toEqual([200, 200, 200])
     expect(shade(ramp, -5, 1, 2)).toEqual([0, 0, 0])
     expect(shade(ramp, 7, 1, 2)).toEqual([200, 200, 200])
   })
-  it('AR-02 dithers between neighbours in proportion to the level', () => {
+  it('dithers between neighbours in proportion to the level', () => {
     let upper = 0
     for (let y = 0; y < 4; y += 1) {
       for (let x = 0; x < 4; x += 1) {
@@ -50,7 +51,7 @@ describe('Framebuffer drawing', () => {
     expect(fb.opaque(1, 1)).toBe(true)
     expect(fb.opaque(-1, 0)).toBe(false)
   })
-  it('AR-11 blends by alpha, and ignores alpha 0', () => {
+  it('blends by alpha, and ignores alpha 0', () => {
     const fb = new Framebuffer(1, 1)
     fb.set(0, 0, [0, 0, 0])
     fb.blend(0, 0, [200, 100, 0], 0)
@@ -60,7 +61,7 @@ describe('Framebuffer drawing', () => {
     fb.blend(0, 0, RED, 1)
     expect(fb.get(0, 0)).toEqual(RED)
   })
-  it('AR-11 blendRect gives the same pixels as blend, clipped to the buffer', () => {
+  it('blendRect gives the same pixels as blend, clipped to the buffer', () => {
     const a = new Framebuffer(6, 5)
     const b = new Framebuffer(6, 5)
     const random = seeded(4)

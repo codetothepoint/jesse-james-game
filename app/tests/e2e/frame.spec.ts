@@ -29,7 +29,7 @@ test('FL-11 FL-12 F12-AC3 the intro ends on the main menu', async ({ page }) => 
   await expectMenu(page)
 })
 
-test('AU-13 A-01 F13-AC4 F13-AC5 music off is remembered after a reload', async ({ page }) => {
+test('A-01 F13-AC4 F13-R6 music off is remembered after a reload', async ({ page }) => {
   // Real time here: the reload starts the game afresh, intro first.
   const tapAfterGuard = async (x: number, y: number) => {
     await page.waitForTimeout(700)

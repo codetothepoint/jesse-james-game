@@ -42,6 +42,7 @@ const frame = (take: number) => ({ piece: 'frame', volume: FRAME_VOLUME, loop: t
 describe('AU-04 AU-14 Dust on the Frame runs through the frame without starting over', () => {
   it('AU-04 AU-05 AU-14 intro, menu, picker, level cut scenes and level share one take', () => {
     const game = new Game(seeded(1))
+    expect([FRAME_VOLUME, ENDING_VOLUME]).toEqual([0.9, 0.95]) // AU-05
     const cue = game.music()
     expect(cue).toEqual(frame(cue.take))
     const seen = [game.music()]
@@ -174,15 +175,20 @@ describe('A-01 F13-R6 the choice is remembered', () => {
     }).not.toThrow()
   })
 
-  it('F13-R6 the game tells the platform each press, and the picker stores nothing', () => {
+  it('F13-R6 the game tells the platform each press, and nothing else is reported', () => {
     const told: boolean[] = []
     const game = new Game(seeded(6), { musicOn: false, onMusicChange: (on) => told.push(on) })
     toMenu(game)
+    expect(game.musicOn).toBe(false)
+    press(game, 'music')
+    press(game, 'music')
+    expect(told).toEqual([true, false])
     press(game, 'levels')
     game.update(GUARD)
     const b = levelButton(0)
     game.tap(b.x + 1, b.y + 1)
-    expect(told).toEqual([])
+    expect(game.screen).toBe('cut')
+    expect(told).toEqual([true, false]) // the picker and START report nothing
     expect(LEVEL_LIST.length).toBeGreaterThan(0)
   })
 })
