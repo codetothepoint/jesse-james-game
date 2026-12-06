@@ -1,8 +1,48 @@
 # Game flow
 
-Status: Draft (P01)
+Status: Draft (P01; the whole game's structure added 2026-12-06 from the owner's description)
 
 The screens and how the player moves between them. Every screen is drawn into the game's 180 x 320 framebuffer; the only input is a tap (G-03).
+
+This document has two parts. [The whole game](#the-whole-game) is the structure the owner set out on 2026-12-06: the finished game, built over many passes. [Built so far](#built-so-far) is the flow the game has today. Each rule in the first part names the pass that builds it; until then the game does not meet it, and that is expected. When a pass builds a rule, it moves the matching rows into the second part.
+
+## The whole game
+
+The owner's description (2026-12-06): "The game will be a collection of levels based on scenes from the film. Between each level will be cut scenes that progress the narrative using animation and title cards. The game will start with an intro scene that promises adventure. The intro concludes at the main menu."
+
+```
+Intro --> Main menu --start--> L1 intro > L1 > L1 outro > L2 intro > L2 > ... > Ln outro
+              |                                                                     |
+              +--level picker--> Lk intro > Lk > Lk outro > ...                     v
+                                                              Final cut scenes > Credits
+```
+
+| ID | Rule | Built in |
+|---|---|---|
+| FL-11 | **Intro.** The game opens on an intro scene that promises adventure. It ends at the main menu. | P02 |
+| FL-12 | **Main menu.** One of its options is the level picker. Its other options, and whether it replaces today's title screen, wait on [OQ-08](open-questions.md). | P02 |
+| FL-13 | **Level picker.** Lists the game's levels in game order (FL-15). Choosing one jumps to that level. Whether every level is open from the start waits on [OQ-09](open-questions.md); where a jump starts and where play goes after it, on [OQ-10](open-questions.md). | P02 |
+| FL-14 | **Levels.** Every level is based on a scene from the film. The levels are listed in [Levels](#levels). | One level per pass |
+| FL-15 | **Order.** The levels play in the order their scenes come in the film. A level built later than another may still come before it. | One level per pass |
+| FL-16 | **A level's cut scenes.** Every level has an intro cut scene before it and an outro cut scene after it. A cut scene moves the story on with animation and title cards. The cut scenes between two levels carry the story from one to the next. | With each level |
+| FL-17 | **Ending.** After the last level's outro come a final series of cut scenes, then the credits scroll. | P02 |
+| FL-18 | **Skipping.** Every title card and every cut scene can be skipped with a tap. How soon a tap may skip waits on [OQ-07](open-questions.md); until it is answered, G-04 holds. | P02 |
+| FL-19 | **Runs of cut scenes.** Where several cut scenes come in a row, a tap moves to the next one, never past the whole run. | P02 |
+| FL-20 | **The picker grows.** Each pass that adds a level adds it to the level picker in its place in the order (FL-15). | One level per pass |
+| FL-21 | **Music.** Every level, and the cut scenes around it, has its own original 8-bit music, and one main theme runs through all of it ([04-audio.md](04-audio.md) AU-11, AU-12). | P02 and each level |
+| FL-22 | **The final level.** The picture level ([F02](features/F02-picture-level.md)) is the last level. | P02 |
+
+## Levels
+
+The game's levels, in game order (FL-15). A level gets a row here when the owner picks it; candidates wait in [OQ-06](open-questions.md). `LV-nn` IDs are given in the order levels are picked, not the order they play, and are never reused.
+
+| ID | Level | Scene in the film | Spec | Pass | Status |
+|---|---|---|---|---|---|
+| LV-01 | Straightening the picture | Jesse straightens a picture while Robert Ford, reflected in its glass, aims at his back | [F02](features/F02-picture-level.md) | P01 (its cut scenes: P02) | Built, without its own intro and outro |
+
+## Built so far
+
+The flow the game has today (P01): the picture level on its own, between a title and the credits.
 
 ```
 Title --tap--> Picture level <--> Monologue card

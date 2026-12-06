@@ -1,6 +1,6 @@
 # Audio
 
-Status: Draft (P01)
+Status: Draft (P01; Across the game added 2026-12-06)
 
 ## The brief
 
@@ -26,3 +26,10 @@ Both are the spike's pieces (`docs/prior-art/spike/tools/music.py`), kept note f
 - **AU-08 Ringer switch.** Where the browser lets the game say it plays media, it does, so music plays on an iPhone with the ringer switched off, as it did in the spike.
 - **AU-09 Silence.** No music on the title before the first tap, during the cut, on the win card, or on the title after the credits.
 - **AU-10 Out of sight.** While the game is hidden (another app in front, the screen locked), its music pauses, and it picks up where it was when the game comes back.
+
+## Across the game
+
+The owner (2026-12-06): "Each level also have an original 8-bit soundtrack. There will be a main theme that runs through all the soundtracks." These rules describe the finished game ([02-game-flow.md](02-game-flow.md), The whole game); each names the pass that builds it.
+
+- **AU-11 Main theme.** One main theme, original and in the profile of AU-01, runs through every piece in the game: each piece states it, or a recognisable variation of it. Written in P02. *Dust on the Frame* and *The Picture Hangs True* were written before it, so they do not carry it yet; how they take it up is part of planning P02.
+- **AU-12 A soundtrack per level.** Every level has its own original 8-bit music, and its intro and outro cut scenes have music too. Whether the cut scenes get pieces of their own or share the level's is decided in that level's pass. Every new piece gets a row in [Pieces](#pieces). Built with each level.

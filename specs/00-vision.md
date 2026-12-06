@@ -1,10 +1,10 @@
 # Vision
 
-Status: Draft (P01)
+Status: Draft (P01; updated 2026-12-06 for the whole game)
 
 ## What it is
 
-Jesse James Adventures is an 8-bit cartridge for the wrong film: a hushed, somber phone game set inside *The Assassination of Jesse James by the Coward Robert Ford*. It plays the film's quietest scene as if it were an action game's first level: you straighten a crooked picture of a horse while Robert Ford's reflection, in the picture's glass, aims a revolver at your back.
+Jesse James Adventures is an 8-bit cartridge for the wrong film: a hushed, somber phone game set inside *The Assassination of Jesse James by the Coward Robert Ford*. It plays scenes from the film as if they were the levels of an action game, linked by cut scenes and title cards that tell the story, from an intro that promises adventure to a final credits scroll ([02-game-flow.md](02-game-flow.md), The whole game). The last level is the film's quietest scene: you straighten a crooked picture of a horse while Robert Ford's reflection, in the picture's glass, aims a revolver at your back.
 
 ## The feeling
 
@@ -18,6 +18,6 @@ The owner and the people he shares it with, on Android and iPhone, installed to 
 
 ## Out of scope
 
-- Scores, timers, lives, failure, menus, settings, accounts, sharing.
+- Scores, timers, lives, failure, settings, accounts, sharing. The main menu and its level picker are in scope (FL-12, FL-13).
 - Anything taken from the film: its music, images or dialogue ([01-design-rules.md](01-design-rules.md), G-02).
-- More scenes than the picture level, until a later pass plans them.
+- A level the owner has not picked ([OQ-06](open-questions.md)).
