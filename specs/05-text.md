@@ -6,6 +6,8 @@ Every word the game shows, exactly. A blank line inside an entry is a blank line
 
 Apart from the game's name (TX-01, the owner's), every word below is a **placeholder** ([P02](passes/P02-game-frame.md), Plumbing only): it labels what goes where, so the frame can be played. The frame's real words come in [P03](passes/P03-look-and-sound.md), and each level's in its level pass.
 
+- **TX-35 Capitals on title cards.** The title card font (AR-21) has capitals only, so every title card's words are set in capitals, from the moment P03 puts that font in the game (the placeholders below keep the stock font until then).
+
 ## Withdrawn
 
 - **TX-02** to **TX-14**: Withdrawn (P02). P01's words, all from the spike: the title's "TAP TO BEGIN" and "1 PLAYER", the level's "TAP THE PICTURE", the five monologue cards, the win card, "YOU WIN THE GAME", the credits roll, "The End" and "TAP TO PLAY AGAIN". The owner wants nothing from the POC in the game (2026-12-06). They are in the history and in `docs/prior-art/spike/`.
