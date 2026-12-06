@@ -60,6 +60,28 @@ describe('F02 the arm and the nudge', () => {
     }
   })
 
+  it('F02-R5 the arm reaches in 0.32 s, presses 0.18 s, withdraws 0.5 s, whatever the frame length', () => {
+    expect([REACH, PRESS, WITHDRAW]).toEqual([0.32, 0.18, 0.5])
+    const level = new Level(seeded(3))
+    level.tap(10, 170)
+    const phases: (string | null)[] = []
+    for (let i = 0; i < 8; i += 1) {
+      level.update(0.125) // eighth-second frames overshoot each phase's end
+      phases.push(level.armPhase)
+    }
+    // Ends at 0.32 and 0.5 are carried, not rounded up to the next frame: back at 1.0 s.
+    expect(phases).toEqual([
+      'reach',
+      'reach',
+      'press',
+      'withdraw',
+      'withdraw',
+      'withdraw',
+      'withdraw',
+      null,
+    ])
+  })
+
   it('F02-AC3 a tap off the picture sends the arm but does not nudge', () => {
     const level = new Level(seeded(4))
     level.tap(10, 300)

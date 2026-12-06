@@ -103,13 +103,14 @@ export class Level {
     const arm = this.#arm
     if (arm) {
       const k = this.time - arm.since
+      // Each phase ends exactly on time: the step's overshoot carries into the next (F02-R5).
       if (arm.phase === 'reach' && k >= REACH) {
         arm.phase = 'press'
-        arm.since = this.time
-        if (arm.hit) this.#nudge()
+        arm.since += REACH
+        if (arm.hit) this.#nudge(arm.since)
       } else if (arm.phase === 'press' && k >= PRESS) {
         arm.phase = 'withdraw'
-        arm.since = this.time
+        arm.since += PRESS
       } else if (arm.phase === 'withdraw' && k >= WITHDRAW) {
         this.#arm = null
       }
@@ -129,7 +130,7 @@ export class Level {
   }
 
   // F02-R8, F02-R9: the picture swings toward a target on the other side of level.
-  #nudge(): void {
+  #nudge(at: number): void {
     this.nudges += 1
     const n = this.nudges
     const side = this.tilt >= 0 ? -1 : 1 // tilted right (clockwise) or level: to the left
@@ -140,7 +141,7 @@ export class Level {
     } else {
       to = side * between(this.#random, 1.3, Math.max(2.4, 8.5 - 0.4 * n))
     }
-    this.#swing = { from: this.tilt, to, since: this.time }
+    this.#swing = { from: this.tilt, to, since: at }
   }
 }
 
