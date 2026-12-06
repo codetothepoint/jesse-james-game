@@ -18,7 +18,7 @@ The film's grand opening robbery, played the way this game plays everything: no 
 
 ## Intro cut scene
 
-- **F05-R8** The gang waits at the tracks in the dark until a whistle sounds in the distance ([OQ-11](../open-questions.md), answered). It picks up from the camp level's outro (FL-16); its cards and how the gang is sent for the ties are written in the level's pass.
+- **F05-R8** Jesse blows a whistle and calls for the gang to make the pile of ties (the owner, 2026-12-06: "Blue Cut opens with Jessie blowing a whistle. Yes. And calling for the gang to make the pile of ties." [OQ-11](../open-questions.md), answered). It picks up from the camp level's outro (FL-16); its cards are written in the level's pass, in the game's own words (G-02).
 
 ## The level
 
