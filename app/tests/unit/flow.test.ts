@@ -1,213 +1,357 @@
 import { describe, expect, it } from 'vitest'
 import { Framebuffer } from '../../src/engine/framebuffer.ts'
 import { seeded } from '../../src/engine/random.ts'
-import { placement } from '../../src/game/stand-in.ts'
+import { WHITE } from '../../src/game/colors.ts'
+import { Game, LEVEL_HOLDS } from '../../src/game/flow.ts'
+import { FINAL_SCENES, INTRO, LEVEL_LIST } from '../../src/game/levels.ts'
 import {
-  CARD_STAYS,
-  CARD_TAP_FROM,
-  CREDITS_TAP_FROM,
-  CUT_TO_WIN,
-  Game,
-  WIN_ALONE,
-  WIN_TAP_FROM,
-} from '../../src/game/flow.ts'
-import { CREDITS_SPEED, creditsBottom } from '../../src/game/screens.ts'
+  BACK_BUTTON,
+  type Box,
+  drawButton,
+  levelButton,
+  MENU_BUTTONS,
+  type MenuButton,
+} from '../../src/game/menu.ts'
+import { CREDITS_SPEED, creditsTop } from '../../src/game/screens.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
+import { ANIMATED_TIME, CARD_TIME, GUARD, shotTime } from '../../src/game/shots.ts'
+import { placement } from '../../src/game/stand-in.ts'
+import { CREDITS_ROLL, MUSIC_OFF, MUSIC_ON } from '../../src/game/text.ts'
 
-// P01-W5: the flow from title to The End (specs/02-game-flow.md, F01, F03, F04).
+// P02-W2: the frame (specs/02-game-flow.md, F02, F04, F12, F13).
 
 const STEP = 1 / 60
 const run = (game: Game, seconds: number): void => {
   for (let t = 0; t < seconds - 1e-9; t += STEP) game.update(STEP)
 }
-// Runs until the game has been on its screen for `seconds`, so timings are checked exactly.
-const runTo = (game: Game, seconds: number): void => {
-  while (game.since < seconds) game.update(STEP)
-}
-// Runs until the game moves on to `screen`.
-const runUntil = (game: Game, screen: string): void => {
-  for (let guard = 0; guard < 60 * 120 && game.screen !== screen; guard += 1) game.update(STEP)
-}
-const tapPicture = (game: Game): void => {
-  const p = placement(game.level.tilt)
-  game.tap(p.cx, p.cy)
-}
-// Plays the level until the first card is up.
-function toFirstCard(game: Game): void {
-  game.tap(1, 1)
-  tapPicture(game)
-  run(game, 1.1)
-  expect(game.screen).toBe('card')
-}
-// Plays the level through to the cut, closing cards as they come.
 // The screen now (a call, so TypeScript does not narrow it across updates).
 const screenOf = (game: Game): string => game.screen
-function toCut(game: Game): void {
-  if (screenOf(game) === 'title') game.tap(1, 1)
-  for (let guard = 0; guard < 40 && screenOf(game) !== 'cut'; guard += 1) {
-    if (screenOf(game) === 'card') {
-      run(game, CARD_TAP_FROM + 0.1)
-      game.tap(1, 1)
-    }
-    tapPicture(game)
-    for (let t = 0; t < 3 && screenOf(game) !== 'cut'; t += STEP) game.update(STEP)
+const runUntil = (game: Game, screen: string): void => {
+  for (let i = 0; i < 60 * 300 && screenOf(game) !== screen; i += 1) game.update(STEP)
+  expect(screenOf(game)).toBe(screen)
+}
+const tapBox = (game: Game, box: Box): void => {
+  game.tap(box.x + box.w / 2, box.y + box.h / 2)
+}
+const press = (game: Game, button: MenuButton): void => {
+  tapBox(game, MENU_BUTTONS[button])
+}
+// Opens the game and taps through the intro to the menu, past its guard.
+function toMenu(game: Game): void {
+  for (let i = 0; i < INTRO.length; i += 1) {
+    game.update(GUARD)
+    game.tap(1, 1)
   }
+  expect(game.screen).toBe('menu')
+  game.update(GUARD)
+}
+// Taps through a run of cut scenes, one shot at a time.
+function skipRun(game: Game): void {
   expect(game.screen).toBe('cut')
+  const shots = game.run.shots.length
+  for (let i = 0; i < shots; i += 1) {
+    game.update(GUARD)
+    game.tap(1, 1)
+  }
+}
+// Plays the level until the winning swing has settled.
+function winLevel(game: Game): void {
+  expect(game.screen).toBe('level')
+  for (let i = 0; i < 30 && !game.level.won; i += 1) {
+    const p = placement(game.level.tilt)
+    game.tap(p.cx, p.cy)
+    // Until the swing settles, or only until the winning nudge lands.
+    for (let t = 0; t < 3 && !game.level.won; t += STEP) game.update(STEP)
+  }
+  expect(game.level.won).toBe(true)
+}
+const region = (fb: Framebuffer, b: Box): string => {
+  const out: string[] = []
+  for (let y = b.y; y < b.y + b.h; y += 1)
+    for (let x = b.x; x < b.x + b.w; x += 1) out.push(fb.get(x, y).join())
+  return out.join(';')
+}
+const whiteIn = (fb: Framebuffer, y0: number, y1: number): number => {
+  let n = 0
+  for (let y = y0; y < y1; y += 1)
+    for (let x = 0; x < WIDTH; x += 1) if (fb.get(x, y).join() === WHITE.join()) n += 1
+  return n
 }
 
-describe('F01 title', () => {
-  it('F01-AC1 the game opens on the title with its band, and no music', () => {
+describe('F12 the intro', () => {
+  it('F12-AC1 the game opens on the intro, not the menu', () => {
     const game = new Game(seeded(1))
-    expect(game.screen).toBe('title')
-    expect(game.music().piece).toBeNull()
-    const fb = new Framebuffer(WIDTH, HEIGHT)
+    expect(game.screen).toBe('cut')
+    expect(game.runKind).toBe('intro')
+    expect(game.run.shots).toBe(INTRO)
+    expect(INTRO.map((s) => s.kind)).toEqual(['animated', 'card'])
+  })
+
+  it('F12-AC2 with no taps the menu opens after 4 s then 5 s', () => {
+    const game = new Game(seeded(1))
+    run(game, ANIMATED_TIME)
+    expect(game.run.index).toBe(1)
+    run(game, CARD_TIME - 0.05)
+    expect(game.screen).toBe('cut')
     run(game, 0.1)
-    game.draw(fb)
-    // The band below y = 186 is darker than the room above it.
-    const lum = (x: number, y: number): number => fb.get(x, y).reduce((a, b) => a + b, 0)
-    expect(lum(170, 300)).toBeLessThan(40)
+    expect(game.screen).toBe('menu')
   })
 
-  it('F01-AC2 FL-02 a tap starts the level and asks for the level music', () => {
+  it('F12-AC3 two taps past each guard reach the menu, one shot at a time', () => {
     const game = new Game(seeded(1))
-    game.tap(150, 20)
-    expect(game.screen).toBe('level')
-    expect(game.music()).toMatchObject({ piece: 'level', loop: true, volume: 0.9 })
+    game.update(GUARD)
+    game.tap(1, 1)
+    expect(game.run.index).toBe(1)
+    game.tap(1, 1) // inside the next shot's guard
+    expect(game.screen).toBe('cut')
+    game.update(GUARD)
+    game.tap(1, 1)
+    expect(game.screen).toBe('menu')
   })
 })
 
-describe('F03 cards', () => {
-  it('F03-AC1 a tap just before 2.4 s leaves the card; at 2.4 s it closes', () => {
-    const game = new Game(seeded(2))
-    toFirstCard(game)
-    runTo(game, CARD_TAP_FROM - STEP)
-    game.tap(1, 1)
-    expect(game.screen).toBe('card')
-    runTo(game, CARD_TAP_FROM)
-    game.tap(1, 1)
-    expect(game.screen).toBe('level')
+describe('F13 the main menu and the level picker', () => {
+  it('F13-AC1 F13-R1 F13-R2 the name and four buttons; the music button reads its state', () => {
+    for (const on of [true, false]) {
+      const game = new Game(seeded(2), { musicOn: on })
+      toMenu(game)
+      const fb = new Framebuffer(WIDTH, HEIGHT)
+      game.draw(fb)
+      expect(whiteIn(fb, 12, 32)).toBeGreaterThan(20) // the name
+      expect(whiteIn(fb, 0, 12)).toBe(0)
+      const ref = new Framebuffer(WIDTH, HEIGHT)
+      drawButton(ref, MENU_BUTTONS.music, on ? MUSIC_ON : MUSIC_OFF)
+      expect(region(fb, MENU_BUTTONS.music)).toBe(region(ref, MENU_BUTTONS.music))
+    }
+    expect(Object.values(MENU_BUTTONS).map((b) => [b.x, b.y, b.w, b.h])).toEqual([
+      [100, 48, 120, 20],
+      [100, 76, 120, 20],
+      [100, 104, 120, 20],
+      [100, 132, 120, 20],
+    ])
   })
 
-  it('F03-AC2 F03-R5 with no taps the card is gone at 10.8 s; the music is at half under it', () => {
+  it('F13-AC2 FL-27 START at 0.4 s does nothing; at 0.5 s the first level intro starts', () => {
     const game = new Game(seeded(3))
-    toFirstCard(game)
-    expect(game.music()).toMatchObject({ piece: 'level', volume: 0.45 })
-    runTo(game, CARD_STAYS - STEP)
-    expect(game.screen).toBe('card')
-    game.update(STEP)
-    expect(game.screen).toBe('level')
-    expect(game.music().volume).toBe(0.9)
+    for (let i = 0; i < INTRO.length; i += 1) {
+      game.update(GUARD)
+      game.tap(1, 1)
+    }
+    game.update(0.4)
+    press(game, 'start')
+    expect(game.screen).toBe('menu')
+    game.update(0.1)
+    press(game, 'start')
+    expect(game.screen).toBe('cut')
+    expect(game.runKind).toBe('level-intro')
+    expect(game.levelIndex).toBe(0)
   })
 
-  it('F02-R15 the picture keeps settling under a card', () => {
-    const game = new Game(seeded(2))
-    toFirstCard(game)
-    const target = game.level.target
-    run(game, 3)
-    expect(game.level.tilt).toBe(target)
+  it('F13-AC3 a tap between buttons does nothing', () => {
+    const game = new Game(seeded(3))
+    toMenu(game)
+    for (const y of [40, 70, 98, 126, 160]) {
+      game.tap(160, y)
+      expect(game.screen).toBe('menu')
+    }
+    game.tap(60, 58) // beside START
+    expect(game.screen).toBe('menu')
+    expect(game.musicOn).toBe(true)
+  })
+
+  it('F13-AC4 F13-R5 the music button flips at once and reports the choice', () => {
+    const told: boolean[] = []
+    const game = new Game(seeded(4), { onMusicChange: (on) => told.push(on) })
+    toMenu(game)
+    expect(game.musicOn).toBe(true) // F13-R6: on the first time
+    press(game, 'music')
+    expect(game.musicOn).toBe(false)
+    press(game, 'music')
+    expect(game.musicOn).toBe(true)
+    expect(told).toEqual([false, true])
+    expect(game.screen).toBe('menu')
+  })
+
+  it('F13-AC6 F13-R8 F13-R9 the picker lists the built levels; one starts its intro; BACK returns', () => {
+    const game = new Game(seeded(5))
+    toMenu(game)
+    press(game, 'levels')
+    expect(game.screen).toBe('picker')
+    tapBox(game, BACK_BUTTON) // inside the guard
+    expect(game.screen).toBe('picker')
+    game.update(GUARD)
+    tapBox(game, BACK_BUTTON)
+    expect(game.screen).toBe('menu') // FL-26
+    game.update(GUARD)
+    press(game, 'levels')
+    game.update(GUARD)
+    game.tap(160, 30) // between BACK and the first level
+    expect(game.screen).toBe('picker')
+    expect(LEVEL_LIST).toHaveLength(1)
+    expect(levelButton(0)).toEqual({ x: 60, y: 40, w: 200, h: 20 })
+    tapBox(game, levelButton(0))
+    expect(game.screen).toBe('cut')
+    expect(game.runKind).toBe('level-intro')
+    expect(game.run.shots).toBe(LEVEL_LIST[0]?.intro)
   })
 })
 
-describe('the cut and the ending', () => {
-  it('F02-AC9 FL-05 when the winning swing settles the cut starts, taps do nothing and the music stops', () => {
-    const game = new Game(seeded(4))
-    toCut(game)
-    expect(game.level.nudges).toBe(game.level.winningNudge)
-    expect(game.music().piece).toBeNull()
-    game.tap(90, 150)
-    expect(game.screen).toBe('cut')
-  })
-
-  it('F04-AC1 the win card shows 2.6 s after the cut starts', () => {
-    const game = new Game(seeded(5))
-    toCut(game)
-    runTo(game, CUT_TO_WIN - STEP)
-    expect(game.screen).toBe('cut')
-    game.update(STEP)
-    expect(game.screen).toBe('win')
-    expect(game.music().piece).toBeNull()
-  })
-
-  it('F04-AC2 a tap before 7.5 s leaves the win card; from 7.5 s it opens the credits', () => {
+describe('F02 the stand-in level and its cut scenes', () => {
+  it('F02-AC10 F02-R16 its intro plays first: a card then an animated shot; each start is fresh', () => {
     const game = new Game(seeded(6))
-    toCut(game)
-    runUntil(game, 'win')
-    runTo(game, WIN_TAP_FROM - STEP)
-    game.tap(1, 1)
-    expect(game.screen).toBe('win')
-    runTo(game, WIN_TAP_FROM)
-    game.tap(1, 1)
-    expect(game.screen).toBe('credits')
-    expect(game.music()).toMatchObject({ piece: 'credits', loop: false, volume: 0.95 })
-  })
-
-  it('F04-AC2 with no tap the credits open at 27 s', () => {
-    const game = new Game(seeded(7))
-    toCut(game)
-    runUntil(game, 'win')
-    runTo(game, WIN_ALONE - STEP)
-    expect(game.screen).toBe('win')
-    game.update(STEP)
-    expect(game.screen).toBe('credits')
-  })
-
-  it('F04-AC3 the roll rises 15 px a second and ends held on The End', () => {
-    expect(creditsBottom(0) - creditsBottom(1)).toBe(CREDITS_SPEED)
-    expect(creditsBottom(0)).toBeGreaterThan(HEIGHT)
-    const game = new Game(seeded(8))
-    toCut(game)
-    run(game, CUT_TO_WIN + 0.05)
-    run(game, WIN_ALONE)
-    expect(game.creditsHeld).toBe(false)
-    run(game, 60)
-    expect(game.creditsHeld).toBe(true)
-  })
-
-  it('F04-AC4 FL-08 FL-09 a tap before 3 s does nothing; from 3 s it returns to a fresh title and level', () => {
-    const game = new Game(seeded(9))
-    toCut(game)
-    const old = game.level
-    runUntil(game, 'win')
-    runUntil(game, 'credits')
-    expect(game.screen).toBe('credits')
-    runTo(game, CREDITS_TAP_FROM - STEP)
-    game.tap(1, 1)
-    expect(game.screen).toBe('credits')
-    runTo(game, CREDITS_TAP_FROM)
-    game.tap(1, 1)
-    expect(game.screen).toBe('title')
-    expect(game.music().piece).toBeNull()
-    game.tap(1, 1)
-    expect(game.level).not.toBe(old)
+    toMenu(game)
+    press(game, 'start')
+    expect(game.run.shots.map((s) => s.kind)).toEqual(['card', 'animated'])
+    const before = game.level
+    runUntil(game, 'level')
+    expect(game.level).not.toBe(before)
     expect(game.level.nudges).toBe(0)
     expect(Math.abs(game.level.tilt)).toBeGreaterThanOrEqual(7)
   })
 
-  it('FL-10 each new level asks for the level piece from its start', () => {
-    const game = new Game(seeded(10))
-    game.tap(1, 1)
-    const first = game.music().take
-    toCut(game)
-    run(game, CUT_TO_WIN + WIN_ALONE + 0.2)
-    run(game, CREDITS_TAP_FROM)
-    game.tap(1, 1)
-    game.tap(1, 1)
-    expect(game.music().take).not.toBe(first)
+  it('F02-R4 the hint shows until the first tap', () => {
+    const game = new Game(seeded(7))
+    toMenu(game)
+    press(game, 'start')
+    skipRun(game)
+    const fb = new Framebuffer(WIDTH, HEIGHT)
+    game.draw(fb)
+    expect(whiteIn(fb, 152, 172)).toBeGreaterThan(20)
+    game.tap(10, 10) // off the picture
+    run(game, 1.2)
+    game.draw(fb)
+    expect(whiteIn(fb, 152, 172)).toBe(0)
   })
 
-  it('draws every screen without throwing', () => {
+  it('F02-AC9 F02-R14 F02-R17 after the swing settles, taps do nothing, and 1.4 s later the outro', () => {
+    const game = new Game(seeded(8))
+    toMenu(game)
+    press(game, 'start')
+    skipRun(game)
+    winLevel(game)
+    // Wait for the settle: the screen stays the level for 1.4 s after it.
+    let settledFor = 0
+    for (let i = 0; i < 600 && screenOf(game) === 'level'; i += 1) {
+      const tilt = game.level.tilt
+      game.update(STEP)
+      if (tilt === 0 && game.level.tilt === 0 && !game.level.swinging) settledFor += STEP
+      game.tap(10, 10)
+      expect(game.level.armPhase).not.toBe('reach') // the tap sent no arm
+      expect(game.level.nudges).toBe(game.level.winningNudge)
+    }
+    expect(game.screen).toBe('cut')
+    expect(game.runKind).toBe('level-outro')
+    expect(settledFor).toBeGreaterThanOrEqual(LEVEL_HOLDS - 2 * STEP)
+    expect(settledFor).toBeLessThanOrEqual(LEVEL_HOLDS + 2 * STEP)
+    expect(game.run.shots.map((s) => s.kind)).toEqual(['animated', 'card'])
+  })
+
+  it('F02-AC11 F04-AC5 after the outro, the four final shots in order, then the credits', () => {
+    const game = new Game(seeded(9))
+    toMenu(game)
+    press(game, 'levels')
+    game.update(GUARD)
+    tapBox(game, levelButton(0)) // F13-R9: from the picker, play goes straight on just the same
+    skipRun(game)
+    winLevel(game)
+    runUntil(game, 'cut')
+    skipRun(game)
+    expect(game.screen).toBe('cut')
+    expect(game.runKind).toBe('final')
+    expect(game.run.shots).toBe(FINAL_SCENES)
+    expect(FINAL_SCENES.map((s) => s.kind)).toEqual(['animated', 'card', 'animated', 'card'])
+    // With no taps, each shot runs its time, then the credits.
+    let t = 0
+    for (const shot of FINAL_SCENES) t += shotTime(shot)
+    run(game, t - 0.05)
+    expect(game.screen).toBe('cut')
+    run(game, 0.1)
+    expect(game.screen).toBe('credits')
+  })
+})
+
+describe('F04 the credits', () => {
+  it('F04-AC6 F04-R10 F04-R11 the roll rises 20 px a second from y = 180 and holds at y = 80', () => {
+    expect(CREDITS_SPEED).toBe(20)
+    expect(creditsTop(0)).toBe(180)
+    expect(creditsTop(1)).toBe(160)
+    const last = CREDITS_ROLL.length - 1
+    const holdAt = (180 - 80 + 20 * last) / 20
+    expect(creditsTop(holdAt) + 20 * last).toBe(80)
+    expect(creditsTop(holdAt + 10)).toBe(creditsTop(holdAt))
+    const game = new Game(seeded(10))
+    toMenu(game)
+    press(game, 'credits')
+    run(game, holdAt - 0.1)
+    expect(game.creditsHeld).toBe(false)
     const fb = new Framebuffer(WIDTH, HEIGHT)
-    const game = new Game(seeded(11))
-    const screens = new Set<string>()
     game.draw(fb)
+    run(game, 0.2)
+    expect(game.creditsHeld).toBe(true)
+    const held = new Framebuffer(WIDTH, HEIGHT)
+    game.draw(held)
+    expect(whiteIn(held, 80, 100)).toBeGreaterThan(10) // the last line, held
+    // TX-34 under it, grey, from the hold on.
+    const grey = (f: Framebuffer): number => {
+      let n = 0
+      for (let y = 150; y < 170; y += 1)
+        for (let x = 0; x < WIDTH; x += 1) if (f.get(x, y).join() === '128,128,128') n += 1
+      return n
+    }
+    expect(grey(fb)).toBe(0)
+    expect(grey(held)).toBeGreaterThan(10)
+  })
+
+  it('F04-AC7 FL-25 a tap at 0.4 s does nothing; at 0.5 s the menu opens, not the intro', () => {
+    const game = new Game(seeded(11))
+    toMenu(game)
+    press(game, 'credits')
+    game.update(0.4)
     game.tap(1, 1)
-    for (let i = 0; i < 4000 && screens.size < 6; i += 1) {
-      if (game.screen === 'level' && i % 30 === 0) tapPicture(game)
-      if (game.screen === 'win' && game.since > WIN_TAP_FROM) game.tap(1, 1)
-      game.update(1 / 20)
-      if (i % 25 === 0 || !screens.has(game.screen)) game.draw(fb)
+    expect(game.screen).toBe('credits')
+    game.update(0.1)
+    game.tap(1, 1)
+    expect(game.screen).toBe('menu')
+  })
+
+  it('F04-AC8 FL-24 CREDITS on the menu opens the credits with no final cut scenes', () => {
+    const game = new Game(seeded(12))
+    toMenu(game)
+    press(game, 'credits')
+    expect(game.screen).toBe('credits')
+    expect(game.since).toBe(0)
+  })
+})
+
+describe('the whole frame', () => {
+  it('FL-11 to FL-27 plays from the intro through the credits and back to the menu', () => {
+    const fb = new Framebuffer(WIDTH, HEIGHT)
+    const game = new Game(seeded(13))
+    const screens = new Set<string>()
+    const look = (): void => {
+      game.draw(fb)
       screens.add(game.screen)
     }
-    expect([...screens].sort()).toEqual(['card', 'credits', 'cut', 'level', 'win'])
+    look()
+    toMenu(game)
+    look()
+    press(game, 'levels')
+    look()
+    game.update(GUARD)
+    tapBox(game, levelButton(0))
+    look()
+    skipRun(game)
+    look()
+    winLevel(game)
+    look()
+    runUntil(game, 'cut')
+    look()
+    runUntil(game, 'credits')
+    look()
+    run(game, 15)
+    look()
+    game.tap(1, 1) // FL-25: back to the menu, not the intro
+    expect(game.screen).toBe('menu')
+    expect([...screens].sort()).toEqual(['credits', 'cut', 'level', 'menu', 'picker'])
   })
 })

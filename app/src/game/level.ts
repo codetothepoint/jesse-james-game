@@ -1,6 +1,5 @@
 import { between, type Random } from '../engine/random.ts'
 import { ARM_REST, hitsPicture } from './stand-in.ts'
-import { MONOLOGUE } from './text.ts'
 
 // specs/features/F02-picture-level.md: the picture level's rules, with no drawing, so tests can
 // play it. Time is in seconds since the level started.
@@ -28,9 +27,8 @@ interface Swing {
   readonly since: number
 }
 
-// What a step of the level asks the flow to do.
-export type LevelEvent =
-  { readonly kind: 'card'; readonly nudge: number } | { readonly kind: 'settled' }
+// What a step of the level tells the flow: the winning swing has settled (F02-R14).
+export type LevelEvent = { readonly kind: 'settled' }
 
 const easeOut = (u: number): number => 1 - (1 - u) ** 3
 
@@ -44,8 +42,6 @@ export class Level {
   readonly #random: Random
   #arm: Arm | null = null
   #swing: Swing | null = null
-  readonly #owed: number[] = [] // cards earned but not shown yet
-  readonly #shown = new Set<number>()
 
   constructor(random: Random) {
     this.#random = random
@@ -116,9 +112,6 @@ export class Level {
         arm.since = this.time
       } else if (arm.phase === 'withdraw' && k >= WITHDRAW) {
         this.#arm = null
-        // F02-R13: a card earned by a nudge opens once the arm has withdrawn.
-        const nudge = this.#owed.shift()
-        if (nudge !== undefined && !this.won) event = { kind: 'card', nudge }
       }
     }
     const swing = this.#swing
@@ -144,13 +137,8 @@ export class Level {
     if (n === this.winningNudge) {
       to = 0
       this.won = true
-      this.#owed.length = 0
     } else {
       to = side * between(this.#random, 1.3, Math.max(2.4, 8.5 - 0.4 * n))
-      if (MONOLOGUE[n] && !this.#shown.has(n)) {
-        this.#shown.add(n)
-        this.#owed.push(n)
-      }
     }
     this.#swing = { from: this.tilt, to, since: this.time }
   }

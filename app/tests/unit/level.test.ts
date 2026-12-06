@@ -3,7 +3,7 @@ import { seeded } from '../../src/engine/random.ts'
 import { hitsPicture, placement } from '../../src/game/stand-in.ts'
 import { Level, PRESS, REACH, SWING_SETTLES, swingAt, WITHDRAW } from '../../src/game/level.ts'
 
-// P01-W5: the picture level's rules (specs/features/F02-picture-level.md).
+// P01-W5, P02-W2: the stand-in picture level's rules (specs/features/F02-picture-level.md).
 
 const STEP = 1 / 60
 
@@ -11,7 +11,7 @@ function run(level: Level, seconds: number): string[] {
   const events: string[] = []
   for (let t = 0; t < seconds - 1e-9; t += STEP) {
     const e = level.update(STEP)
-    if (e) events.push(e.kind === 'card' ? `card ${String(e.nudge)}` : e.kind)
+    if (e) events.push(e.kind)
   }
   return events
 }
@@ -123,19 +123,6 @@ describe('F02 the arm and the nudge', () => {
     expect(swingAt(5, -2, 0)).toBe(5)
   })
 
-  it('F02-AC8 nudges 1, 4, 7, 10 and 13 each open their card once, after the arm withdraws', () => {
-    const level = new Level(seeded(9))
-    const cards: string[] = []
-    for (let n = 1; n <= 13; n += 1) {
-      const p = placement(level.tilt)
-      level.tap(p.cx, p.cy)
-      const before = run(level, REACH + PRESS + WITHDRAW - 0.05)
-      expect(before.filter((e) => e.startsWith('card'))).toEqual([]) // not before the arm is back
-      cards.push(...run(level, SWING_SETTLES))
-    }
-    expect(cards).toEqual(['card 1', 'card 4', 'card 7', 'card 10', 'card 13'])
-  })
-
   it('F02-R7 the hit is judged when the tap lands, not when the finger arrives', () => {
     const on = new Level(seeded(12))
     const p = placement(on.tilt)
@@ -151,31 +138,6 @@ describe('F02 the arm and the nudge', () => {
     off.tilt = 0 // by the press it is on the picture
     run(off, REACH + STEP)
     expect(off.nudges).toBe(0)
-  })
-
-  it('F02-R13 a card earned while the arm is called back waits for it to withdraw', () => {
-    const level = new Level(seeded(10))
-    const p = placement(level.tilt)
-    level.tap(p.cx, p.cy)
-    run(level, REACH + PRESS + 0.1) // withdrawing after nudge 1
-    level.tap(10, 300) // a new reach, off the picture
-    const events = run(level, REACH + PRESS + WITHDRAW + 0.1)
-    expect(events).toEqual(['card 1'])
-  })
-
-  it('F02-R13 a card still waiting when the winning nudge lands is not shown', () => {
-    let seed = 1
-    while (new Level(seeded(seed)).winningNudge !== 14) seed += 1
-    const level = new Level(seeded(seed))
-    while (level.nudges < 12) nudge(level)
-    let p = placement(level.tilt)
-    level.tap(p.cx, p.cy) // nudge 13 earns its card
-    const events = run(level, REACH + PRESS + 0.1)
-    p = placement(level.tilt)
-    level.tap(p.cx, p.cy) // called back before it withdrew: the winning nudge
-    events.push(...run(level, REACH + PRESS + WITHDRAW + SWING_SETTLES + 1))
-    expect(level.nudges).toBe(14)
-    expect(events).toEqual(['settled'])
   })
 
   it('F02-AC9 F02-R14 after the winning nudge, taps do nothing', () => {

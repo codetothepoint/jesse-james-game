@@ -1,19 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import {
-  CREDITS,
-  MONOLOGUE,
-  NAME,
-  ONE_PLAYER,
-  TAP_THE_PICTURE,
-  TAP_TO_BEGIN,
-  TAP_TO_PLAY_AGAIN,
-  THE_END,
-  WIN_CARD,
-  YOU_WIN,
-} from '../../src/game/text.ts'
+import * as TEXT from '../../src/game/text.ts'
 
-// TX-01 to TX-14: every word the game shows is the spec's, read from specs/05-text.md itself.
+// TX-01, TX-15 to TX-34: every word the game shows is the spec's, read from specs/05-text.md itself.
 
 const SPEC = readFileSync(new URL('../../../specs/05-text.md', import.meta.url), 'utf8')
 
@@ -36,47 +25,41 @@ function block(id: string): string[] {
   return (match?.[1] ?? '').split('\n').map((line) => line.trim())
 }
 
-// P02-W1 keeps P01's words on screen until W2 replaces them with TX-15 to TX-34, so the check
-// against the rewritten spec waits for W2 (specs/passes/P02-game-frame.md, W1).
-describe.skip('TX the text matches specs/05-text.md', () => {
-  it('TX-01 to TX-04, TX-11, TX-13, TX-14 single lines', () => {
-    expect(quoted('TX-01')).toEqual([...NAME])
-    expect(quoted('TX-02')).toEqual([TAP_TO_BEGIN])
-    expect(quoted('TX-03')).toEqual([ONE_PLAYER])
-    expect(quoted('TX-04')).toEqual([TAP_THE_PICTURE])
-    expect(quoted('TX-11')).toEqual([YOU_WIN])
-    expect(quoted('TX-13')).toEqual([THE_END])
-    expect(quoted('TX-14')).toEqual([TAP_TO_PLAY_AGAIN])
-  })
-
-  it('TX-05 to TX-09 the monologue cards, by nudge', () => {
-    const ids: Record<number, string> = {
-      1: 'TX-05',
-      4: 'TX-06',
-      7: 'TX-07',
-      10: 'TX-08',
-      13: 'TX-09',
+describe('TX the text matches specs/05-text.md', () => {
+  it('TX-01, TX-15, TX-17 to TX-22, TX-24, TX-25, TX-27 to TX-29, TX-31, TX-34 single lines', () => {
+    const lines: Record<string, string> = {
+      'TX-01': TEXT.NAME,
+      'TX-15': TEXT.INTRO_SHOT,
+      'TX-17': TEXT.START,
+      'TX-18': TEXT.LEVELS,
+      'TX-19': TEXT.CREDITS,
+      'TX-20': TEXT.MUSIC_ON,
+      'TX-21': TEXT.MUSIC_OFF,
+      'TX-22': TEXT.PICTURE_HINT,
+      'TX-24': TEXT.PICTURE_INTRO_SHOT,
+      'TX-25': TEXT.PICTURE_OUTRO_SHOT,
+      'TX-27': TEXT.PICTURE_NAME,
+      'TX-28': TEXT.BACK,
+      'TX-29': TEXT.FINAL_1_SHOT,
+      'TX-31': TEXT.FINAL_2_SHOT,
+      'TX-34': TEXT.CREDITS_HINT,
     }
-    expect(Object.keys(MONOLOGUE).map(Number)).toEqual([1, 4, 7, 10, 13])
-    for (const [nudge, id] of Object.entries(ids)) {
-      expect(entry(id)).toContain(`(nudge ${nudge})`)
-      expect(MONOLOGUE[Number(nudge)], id).toEqual(block(id))
+    for (const [id, text] of Object.entries(lines)) expect(quoted(id), id).toEqual([text])
+  })
+
+  it('TX-16, TX-23, TX-26, TX-30, TX-32 title cards, TX-33 the credits roll', () => {
+    const blocks: Record<string, readonly string[]> = {
+      'TX-16': TEXT.INTRO_CARD,
+      'TX-23': TEXT.PICTURE_INTRO_CARD,
+      'TX-26': TEXT.PICTURE_OUTRO_CARD,
+      'TX-30': TEXT.FINAL_1_CARD,
+      'TX-32': TEXT.FINAL_2_CARD,
+      'TX-33': TEXT.CREDITS_ROLL,
     }
+    for (const [id, text] of Object.entries(blocks)) expect([...text], id).toEqual(block(id))
   })
 
-  it('TX-10 the win card', () => {
-    expect([...WIN_CARD]).toEqual(block('TX-10'))
-  })
-
-  it('TX-12 the credits roll, line by line and kind by kind', () => {
-    const rows = entry('TX-12')
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(
-        (line) => line.startsWith('|') && !line.startsWith('|---') && !line.startsWith('| Line'),
-      )
-      .map((line) => line.split('|').map((cell) => cell.trim()))
-      .map(([, text, kind]) => (text === '–' ? { kind: 'blank', text: '' } : { kind, text }))
-    expect(CREDITS.map((line) => ({ kind: line.kind, text: line.text }))).toEqual(rows)
+  it('TX-02 to TX-14 are withdrawn', () => {
+    expect(SPEC).toContain('- **TX-02** to **TX-14**: Withdrawn')
   })
 })

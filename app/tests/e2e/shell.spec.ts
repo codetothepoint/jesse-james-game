@@ -4,8 +4,8 @@ import { BLACK, GREY, WHITE } from '../../src/game/colors.ts'
 
 // Pass 0 (specs/passes/P00-scaffold.md): the production build loads under the base path, draws into
 // the canvas at a whole-number scale, maps taps to the right game pixel, and is installable.
-// Pass 1 (specs/passes/P01-walking-skeleton.md): from the title into the level and through a card.
-// Pass 2, W1 (specs/passes/P02-game-frame.md): the same, held sideways, in placeholder shapes.
+// Pass 2 (specs/passes/P02-game-frame.md): held sideways, through the intro and the menu into a
+// level's cut scene and the level, in placeholder shapes.
 
 const pixelAt = (page: Page, x: number, y: number) =>
   page
@@ -78,38 +78,51 @@ const blockAt = (page: Page, x: number, y: number, r: number) =>
     { x, y, r },
   )
 
+// The fingertip dips a pixel or two as it presses (F02-R5), so look for white near the tap.
 const isWhite = (c: number[]): boolean => c.every((v, i) => v === WHITE[i])
 
-test('F01-AC2 a tap on the title starts the level; the next tap lands under the finger', async ({
+// Taps once past the guard of the screen or shot now showing (F03-R9, FL-27).
+async function tapPastGuard(page: Page, x: number, y: number): Promise<void> {
+  await page.clock.runFor(600)
+  await tapAt(page, x, y)
+}
+
+// From the intro to the main menu, then START into the stand-in level's intro.
+async function startLevel(page: Page): Promise<void> {
+  await tapPastGuard(page, 1, 1) // the intro's animated shot
+  await tapPastGuard(page, 1, 1) // the intro's title card: the main menu opens (F12-R2)
+  await tapPastGuard(page, 160, 58) // START (F13-R2)
+}
+
+test('F12-AC3 F13-AC2 F02-R5 through the intro and menu; a tap lands under the finger', async ({
   page,
 }) => {
   await openPaused(page)
-  await tapAt(page, 150, 40) // the title: starts the level
+  await startLevel(page)
+  await tapPastGuard(page, 1, 1) // the level's intro card
+  await tapPastGuard(page, 1, 1) // its animated shot: the level starts
   await page.clock.runFor(200)
-  // AR-15 F02-R5: the arm's white fingertip reaches the tapped game pixel in 0.32 s and holds it for the press.
+  // AR-15 F02-R5: the arm's white fingertip reaches the tapped game pixel in 0.32 s and holds it.
   const target = { x: 20, y: 40 }
   await tapAt(page, target.x, target.y)
   await page.clock.runFor(340)
-  expect((await blockAt(page, target.x, target.y, 1)).every(isWhite)).toBe(true)
+  expect((await blockAt(page, target.x, target.y, 1)).some(isWhite)).toBe(true)
 })
 
-test('F02-AC8 F03-AC1 the first nudge opens the first monologue card; a tap closes it', async ({
+test('F02-R16 F03-AC4 the level intro card shows; a tap past the guard moves on one shot', async ({
   page,
 }) => {
   await openPaused(page)
-  await tapAt(page, 150, 40) // the title
-  await page.clock.runFor(200)
-  await tapAt(page, 160, 74) // the middle of the picture, whichever way it tilts
-  await page.clock.runFor(1200) // reach, press, withdraw: the card opens
-  await page.clock.runFor(1200)
+  await startLevel(page)
+  await page.clock.runFor(100)
   // AR-16: the card's grey rule, 8 px in, on black.
   expect(await pixelAt(page, 8, 90)).toEqual([...GREY])
   expect(await pixelAt(page, 4, 4)).toEqual([...BLACK])
-  // F03-R4: from 2.4 s a tap closes it and the level is back.
-  await page.clock.runFor(1200)
-  await tapAt(page, 1, 1)
+  await tapPastGuard(page, 1, 1)
   await page.clock.runFor(100)
-  expect(await pixelAt(page, 8, 90)).not.toEqual([...GREY])
+  // AR-17: the animated shot, with its grey line at y = 130 and no rule.
+  expect(await pixelAt(page, 8, 90)).toEqual([...BLACK])
+  expect(await pixelAt(page, 4, 130)).toEqual([...GREY])
 })
 
 test('the manifest and icons resolve under the base path', async ({ page, request }) => {

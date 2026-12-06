@@ -1,22 +1,29 @@
-import type { Framebuffer } from '../engine/framebuffer.ts'
 import { drawText } from '../engine/font.ts'
+import type { Framebuffer } from '../engine/framebuffer.ts'
 import type { Random } from '../engine/random.ts'
-import { drawCard } from './card.ts'
-import { BLACK, WHITE } from './colors.ts'
+import { WHITE } from './colors.ts'
 import { FONT } from './fonts.ts'
 import { Level } from './level.ts'
+import { FINAL_SCENES, INTRO, LEVEL_LIST } from './levels.ts'
+import { drawMenu, drawPicker, menuButtonAt, pickerButtonAt } from './menu.ts'
 import type { PieceName } from './music/index.ts'
 import type { Scene } from './scene.ts'
-import { creditsBottom, CREDITS_HOLD, drawCredits, drawTitle, drawWinCard } from './screens.ts'
-import { drawStandIn } from './stand-in.ts'
+import { creditsHeldAt, drawCredits } from './screens.ts'
 import { WIDTH } from './screen.ts'
-import { MONOLOGUE, TAP_THE_PICTURE } from './text.ts'
+import { EPSILON, GUARD, Run } from './shots.ts'
+import { drawStandIn } from './stand-in.ts'
+import { PICTURE_HINT } from './text.ts'
 
-// specs/02-game-flow.md: the screens and the moves between them, and the music each one asks for.
+// specs/02-game-flow.md: the frame. The intro, the main menu, the level picker, each level with
+// its cut scenes, the final cut scenes and the credits, the moves between them, and the music
+// each one asks for.
 
-export type Screen = 'title' | 'level' | 'card' | 'cut' | 'win' | 'credits'
+export type Screen = 'cut' | 'menu' | 'picker' | 'level' | 'credits'
+// Which cut scene run is playing: the intro (F12), a level's intro or outro (F02-R16, F02-R17),
+// or the final cut scenes (F04-R8).
+export type RunKind = 'intro' | 'level-intro' | 'level-outro' | 'final'
 
-// What should be playing (FL-10, specs/04-audio.md). `take` changes when a piece must start over.
+// What should be playing (specs/04-audio.md). `take` changes when a piece must start over.
 export interface MusicCue {
   readonly piece: PieceName | null
   readonly volume: number
@@ -24,34 +31,37 @@ export interface MusicCue {
   readonly take: number
 }
 
-// F03-R3, F03-R4
-export const CARD_STAYS = 10.8
-export const CARD_TAP_FROM = 2.4
-// F02-R14, FL-06
-export const CUT_SHOWS_LEVEL = 1.4
-export const CUT_TO_WIN = 2.6
-// F04-R3, F04-R7
-export const WIN_TAP_FROM = 7.5
-export const WIN_ALONE = 27
-export const CREDITS_TAP_FROM = 3
+export const LEVEL_HOLDS = 1.4 // F02-R14: the level stays on screen, level, before its outro
 // AU-05
 const LEVEL_VOLUME = 0.9
-const CARD_VOLUME = 0.45
 const CREDITS_VOLUME = 0.95
 
+export interface GameOptions {
+  // F13-R6: whether music is on when the game opens (the remembered choice, A-01).
+  readonly musicOn?: boolean
+  // Told each time the music button is pressed, so the choice can be remembered (A-01).
+  readonly onMusicChange?: (on: boolean) => void
+}
+
 export class Game implements Scene {
-  screen: Screen = 'title' // FL-01
+  screen: Screen = 'cut'
   since = 0 // seconds on this screen
+  run: Run = new Run(INTRO) // F12-R1: the game opens on the intro
+  runKind: RunKind = 'intro'
+  levelIndex = 0 // the level in game order being played, or about to be
   level: Level
-  card: { readonly nudge: number } | null = null
+  musicOn: boolean
   readonly #random: Random
+  readonly #onMusicChange: ((on: boolean) => void) | undefined
+  #settledAt: number | null = null // when the winning swing settled, in seconds on the level
   #levelTakes = 0
   #creditsTakes = 0
-  #titleTime = 0
 
-  constructor(random: Random) {
+  constructor(random: Random, options: GameOptions = {}) {
     this.#random = random
     this.level = new Level(random)
+    this.musicOn = options.musicOn ?? true
+    this.#onMusicChange = options.onMusicChange
   }
 
   #go(screen: Screen): void {
@@ -59,30 +69,90 @@ export class Game implements Scene {
     this.since = 0
   }
 
-  tap(x: number, y: number): void {
-    switch (this.screen) {
-      case 'title':
-        // FL-02, FL-09: a fresh level each time.
+  #play(kind: RunKind, run: Run): void {
+    this.run = run
+    this.runKind = kind
+    this.#go('cut')
+  }
+
+  // F02-R16, F13-R4, F13-R9: a level's intro cut scene, then the level.
+  #playLevel(index: number): void {
+    const entry = LEVEL_LIST[index]
+    if (!entry) return
+    this.levelIndex = index
+    this.#play('level-intro', new Run(entry.intro))
+  }
+
+  // F04-R9, F04-R13
+  #toCredits(): void {
+    this.#creditsTakes += 1
+    this.#go('credits')
+  }
+
+  // Where play goes when a run of cut scenes ends.
+  #afterRun(): void {
+    switch (this.runKind) {
+      case 'intro':
+        this.#go('menu') // F12-R2
+        return
+      case 'level-intro':
+        // F02-R16: the level starts fresh, with a new starting tilt and winning nudge.
         this.level = new Level(this.#random)
+        this.#settledAt = null
         this.#levelTakes += 1
         this.#go('level')
         return
+      case 'level-outro': {
+        // FL-23, F02-R18: straight on to the next level's intro; after the last, the final scenes.
+        const next = this.levelIndex + 1
+        if (next < LEVEL_LIST.length) this.#playLevel(next)
+        else this.#play('final', new Run(FINAL_SCENES))
+        return
+      }
+      case 'final':
+        this.#toCredits()
+        return
+    }
+  }
+
+  tap(x: number, y: number): void {
+    switch (this.screen) {
+      case 'cut':
+        if (this.run.tap()) this.#afterRun() // F03-R9
+        return
+      case 'menu':
+        if (this.since < GUARD - EPSILON) return // FL-27
+        switch (menuButtonAt(x, y)) {
+          case 'start':
+            this.#playLevel(0) // F13-R4
+            return
+          case 'levels':
+            this.#go('picker') // F13-R7
+            return
+          case 'credits':
+            this.#toCredits() // FL-24
+            return
+          case 'music':
+            this.musicOn = !this.musicOn // F13-R5
+            this.#onMusicChange?.(this.musicOn)
+            return
+          case null:
+            return
+        }
+        return
+      case 'picker': {
+        if (this.since < GUARD - EPSILON) return // FL-27
+        const button = pickerButtonAt(x, y)
+        if (button === 'back')
+          this.#go('menu') // FL-26
+        else if (button !== null) this.#playLevel(button) // F13-R9
+        return
+      }
       case 'level':
         this.level.tap(x, y)
         return
-      case 'card':
-        if (this.since >= CARD_TAP_FROM) this.#closeCard()
-        return
-      case 'cut':
-        return
-      case 'win':
-        if (this.since >= WIN_TAP_FROM) this.#toCredits()
-        return
       case 'credits':
-        if (this.since >= CREDITS_TAP_FROM) {
-          this.#titleTime = 0
-          this.#go('title')
-        }
+        if (this.since >= GUARD - EPSILON) this.#go('menu') // F04-R12, FL-25
         return
     }
   }
@@ -90,89 +160,64 @@ export class Game implements Scene {
   update(dt: number): void {
     this.since += dt
     switch (this.screen) {
-      case 'title':
-        this.#titleTime += dt
+      case 'cut':
+        if (this.run.update(dt)) this.#afterRun()
         return
-      case 'level':
-      case 'card': {
-        // F02-R15: the picture keeps settling under a card.
+      case 'level': {
         const event = this.level.update(dt)
-        if (this.screen === 'card' && this.since >= CARD_STAYS) this.#closeCard()
-        if (event?.kind === 'card') {
-          this.card = { nudge: event.nudge }
-          this.#go('card')
-        } else if (event?.kind === 'settled') {
-          this.#go('cut') // FL-05
-        }
+        if (event?.kind === 'settled') this.#settledAt = this.since
+        // F02-R14: 1.4 s after the winning swing settles, the outro starts.
+        const entry = LEVEL_LIST[this.levelIndex]
+        if (
+          entry &&
+          this.#settledAt !== null &&
+          this.since - this.#settledAt >= LEVEL_HOLDS - EPSILON
+        )
+          this.#play('level-outro', new Run(entry.outro))
         return
       }
-      case 'cut':
-        if (this.since >= CUT_TO_WIN) this.#go('win') // FL-06
-        return
-      case 'win':
-        if (this.since >= WIN_ALONE) this.#toCredits() // FL-07
-        return
+      case 'menu':
+      case 'picker':
       case 'credits':
         return
     }
   }
 
-  #closeCard(): void {
-    this.card = null
-    this.#go('level') // FL-04
-  }
-
-  #toCredits(): void {
-    this.#creditsTakes += 1
-    this.#go('credits')
+  // F04-R11: the roll has stopped with its last line at y = 80.
+  get creditsHeld(): boolean {
+    return this.screen === 'credits' && creditsHeldAt(this.since)
   }
 
   music(): MusicCue {
-    switch (this.screen) {
-      case 'level':
-        return { piece: 'level', volume: LEVEL_VOLUME, loop: true, take: this.#levelTakes }
-      case 'card':
-        return { piece: 'level', volume: CARD_VOLUME, loop: true, take: this.#levelTakes }
-      case 'credits':
-        return { piece: 'credits', volume: CREDITS_VOLUME, loop: false, take: this.#creditsTakes }
-      default:
-        return { piece: null, volume: 0, loop: false, take: 0 } // AU-09
-    }
+    if (this.screen === 'level')
+      return { piece: 'level', volume: LEVEL_VOLUME, loop: true, take: this.#levelTakes }
+    if (this.screen === 'credits')
+      return { piece: 'credits', volume: CREDITS_VOLUME, loop: false, take: this.#creditsTakes }
+    return { piece: null, volume: 0, loop: false, take: 0 }
   }
 
   draw(fb: Framebuffer): void {
     switch (this.screen) {
-      case 'title':
-        drawTitle(fb, this.#titleTime)
-        return
-      case 'level':
-        this.#drawLevel(fb)
-        return
-      case 'card':
-        drawCard(fb, MONOLOGUE[this.card?.nudge ?? 0] ?? [])
-        return
       case 'cut':
-        if (this.since < CUT_SHOWS_LEVEL) this.#drawLevel(fb, true)
-        else fb.clear(BLACK)
+        this.run.draw(fb)
         return
-      case 'win':
-        drawWinCard(fb, this.since)
+      case 'menu':
+        drawMenu(fb, this.musicOn)
         return
+      case 'picker':
+        drawPicker(fb)
+        return
+      case 'level': {
+        const level = this.level
+        drawStandIn(fb, level.tilt, level.fingertip())
+        // F02-R4: the hint shows until the first tap.
+        if (level.firstTap === null)
+          drawText(fb, FONT, PICTURE_HINT, WIDTH / 2, 152, WHITE, 'center')
+        return
+      }
       case 'credits':
         drawCredits(fb, this.since)
         return
     }
-  }
-
-  // F04-R6: the roll has risen past y = 180 and the screen holds on The End.
-  get creditsHeld(): boolean {
-    return this.screen === 'credits' && creditsBottom(this.since) <= CREDITS_HOLD
-  }
-
-  #drawLevel(fb: Framebuffer, settled = false): void {
-    const level = this.level
-    drawStandIn(fb, level.tilt, settled ? null : level.fingertip())
-    if (!settled && level.firstTap === null)
-      drawText(fb, FONT, TAP_THE_PICTURE, WIDTH / 2, 152, WHITE, 'center')
   }
 }

@@ -1,68 +1,41 @@
-// Every word the game shows (specs/05-text.md). A change starts in the spec.
+// Every word the game shows (specs/05-text.md). A change starts in the spec. Apart from the name,
+// every word is a placeholder until P03 and the level passes.
 
-export const NAME = ['Jesse James', 'Adventures'] as const // TX-01
-export const TAP_TO_BEGIN = 'TAP TO BEGIN' // TX-02
-export const ONE_PLAYER = '1 PLAYER' // TX-03
-export const TAP_THE_PICTURE = 'TAP THE PICTURE' // TX-04
+export const NAME = 'Jesse James Adventures' // TX-01
 
-// TX-05 to TX-09: the monologue cards, by the nudge after which each appears. '' is a blank line.
-export const MONOLOGUE: Readonly<Record<number, readonly string[]>> = {
-  1: ['It has been crooked', 'as long as I have', 'lived in this house.'],
-  4: ['The horse does not know it is crooked.', '', 'I have known it', 'for some time.'],
-  7: ['A man takes off his guns', 'and the room feels larger.', '', 'Or smaller.'],
-  10: ['Someone is in the glass.', '', 'Someone is always', 'in the glass.'],
-  13: ['If I can fix this one thing,', 'I can rest.'],
-}
+// The intro (F12)
+export const INTRO_SHOT = 'Intro: animation (placeholder)' // TX-15
+export const INTRO_CARD = ['Intro', '', 'A title card (placeholder)'] as const // TX-16
 
-export const WIN_CARD = ['It hangs true.', '', 'Everything is', 'where it should be.'] as const // TX-10
-export const YOU_WIN = 'YOU WIN THE GAME' // TX-11
+// The main menu and the level picker (F13)
+export const START = 'START' // TX-17
+export const LEVELS = 'LEVELS' // TX-18
+export const CREDITS = 'CREDITS' // TX-19
+export const MUSIC_ON = 'MUSIC: ON' // TX-20
+export const MUSIC_OFF = 'MUSIC: OFF' // TX-21
+export const PICTURE_NAME = 'The picture (stand-in)' // TX-27
+export const BACK = 'BACK' // TX-28
 
-export type CreditKind = 'gilt' | 'heading' | 'name' | 'blank'
-export interface CreditLine {
-  readonly kind: CreditKind
-  readonly text: string
-}
+// The stand-in picture level and its cut scenes (F02)
+export const PICTURE_HINT = 'Tap the picture to level it' // TX-22
+export const PICTURE_INTRO_CARD = ['The picture', '', 'Intro card (placeholder)'] as const // TX-23
+export const PICTURE_INTRO_SHOT = 'Picture intro: animation (placeholder)' // TX-24
+export const PICTURE_OUTRO_SHOT = 'Picture outro: animation (placeholder)' // TX-25
+export const PICTURE_OUTRO_CARD = ['The picture', '', 'Outro card (placeholder)'] as const // TX-26
 
-const gilt = (text: string): CreditLine => ({ kind: 'gilt', text })
-const heading = (text: string): CreditLine => ({ kind: 'heading', text })
-const name = (text: string): CreditLine => ({ kind: 'name', text })
-const blank: CreditLine = { kind: 'blank', text: '' }
-
-// TX-12
-export const THE_END = 'The End' // TX-13, the roll's last line
-
-export const CREDITS: readonly CreditLine[] = [
-  gilt('Thank you for playing.'),
-  blank,
-  heading('PICTURE STRAIGHTENING'),
-  name('Jesse'),
-  blank,
-  heading('STANDING BEHIND YOU'),
-  name('Robert Ford'),
-  blank,
-  heading('SITTING DOWN, BRIEFLY'),
-  name('Robert Ford'),
-  blank,
-  heading('THE HORSE'),
-  name('The Horse'),
-  blank,
-  heading('THE SOFA'),
-  name('Itself'),
-  blank,
-  heading('NAIL'),
-  name('One (1) Nail'),
-  blank,
-  heading('DUST'),
-  name('Courtesy of Missouri'),
-  blank,
-  heading('LEVEL DESIGN'),
-  name('Gravity'),
-  blank,
-  blank,
-  gilt('No pictures were harmed.'),
-  blank,
-  blank,
-  gilt(THE_END),
-]
-
-export const TAP_TO_PLAY_AGAIN = 'TAP TO PLAY AGAIN' // TX-14
+// The final cut scenes and the credits (F04)
+export const FINAL_1_SHOT = 'Final scene 1: animation (placeholder)' // TX-29
+export const FINAL_1_CARD = ['Final scene 1', '', 'A title card (placeholder)'] as const // TX-30
+export const FINAL_2_SHOT = 'Final scene 2: animation (placeholder)' // TX-31
+export const FINAL_2_CARD = ['Final scene 2', '', 'A title card (placeholder)'] as const // TX-32
+// TX-33: the credits roll, one line each; '' is a blank line.
+export const CREDITS_ROLL = [
+  'Credits (placeholder)',
+  '',
+  'Jesse James Adventures',
+  '',
+  'The real credits come later.',
+  '',
+  'The end',
+] as const
+export const CREDITS_HINT = 'Tap to go back to the menu' // TX-34
