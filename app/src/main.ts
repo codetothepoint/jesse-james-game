@@ -8,6 +8,7 @@ import { HEIGHT, WIDTH } from './game/screen.ts'
 import { MusicPlayer } from './platform/audio.ts'
 import { fitToWindow, onGestureEnd, onTap } from './platform/input.ts'
 import { registerServiceWorker } from './platform/service-worker.ts'
+import { loadMusicOn, saveMusicOn } from './platform/storage.ts'
 
 // Wires engine, game and platform together. Holds no game rules.
 const canvas = document.querySelector<HTMLCanvasElement>('#screen')
@@ -22,7 +23,8 @@ document.body.style.backgroundColor = APP.backgroundColor
 
 const fb = new Framebuffer(SCREEN.width, SCREEN.height)
 const presenter = new Presenter(canvas, fb)
-const game = new Game(Math.random)
+// F13-R6, A-01: the music as it was left, remembered on the phone.
+const game = new Game(Math.random, { musicOn: loadMusicOn(), onMusicChange: saveMusicOn })
 const music = new MusicPlayer(SAMPLE_RATE)
 
 // ADR-0003: the pieces render a few notes per frame, after the first frame, so the title keeps
@@ -41,7 +43,7 @@ function renderSomeMusic(): void {
   while (performance.now() < stop) {
     const step = rendering.next()
     if (step.done) {
-      music.add('level', step.value.level)
+      music.add('frame', step.value.frame)
       music.add('credits', step.value.credits)
       rendered = true
       return

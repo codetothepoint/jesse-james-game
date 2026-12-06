@@ -33,8 +33,8 @@ export interface MusicCue {
 
 export const LEVEL_HOLDS = 1.4 // F02-R14: the level stays on screen, level, before its outro
 // AU-05
-const LEVEL_VOLUME = 0.9
-const CREDITS_VOLUME = 0.95
+export const FRAME_VOLUME = 0.9
+export const ENDING_VOLUME = 0.95
 
 export interface GameOptions {
   // F13-R6: whether music is on when the game opens (the remembered choice, A-01).
@@ -54,8 +54,10 @@ export class Game implements Scene {
   readonly #random: Random
   readonly #onMusicChange: ((on: boolean) => void) | undefined
   #settledAt: number | null = null // when the winning swing settled, in seconds on the level
-  #levelTakes = 0
-  #creditsTakes = 0
+  // Each take is one start of a piece from its beginning (AU-14).
+  #frameTakes = 0
+  #endingTakes = 0
+  #ending = false // The Picture Hangs True has the music: the final cut scenes or the credits
 
   constructor(random: Random, options: GameOptions = {}) {
     this.#random = random
@@ -83,10 +85,25 @@ export class Game implements Scene {
     this.#play('level-intro', new Run(entry.intro))
   }
 
-  // F04-R9, F04-R13
+  // F04-R9, F04-R13. AU-06: The Picture Hangs True starts with the final cut scenes, or with the
+  // credits when they are opened from the menu.
   #toCredits(): void {
-    this.#creditsTakes += 1
+    if (!this.#ending) this.#startEnding()
     this.#go('credits')
+  }
+
+  #startEnding(): void {
+    this.#ending = true
+    this.#endingTakes += 1
+  }
+
+  // Back to the menu from the credits. AU-14: Dust on the Frame starts again from its beginning.
+  #backToMenu(): void {
+    if (this.#ending) {
+      this.#ending = false
+      this.#frameTakes += 1
+    }
+    this.#go('menu')
   }
 
   // Where play goes when a run of cut scenes ends.
@@ -99,14 +116,16 @@ export class Game implements Scene {
         // F02-R16: the level starts fresh, with a new starting tilt and winning nudge.
         this.level = new Level(this.#random)
         this.#settledAt = null
-        this.#levelTakes += 1
         this.#go('level')
         return
       case 'level-outro': {
         // FL-23, F02-R18: straight on to the next level's intro; after the last, the final scenes.
         const next = this.levelIndex + 1
         if (next < LEVEL_LIST.length) this.#playLevel(next)
-        else this.#play('final', new Run(FINAL_SCENES))
+        else {
+          this.#startEnding()
+          this.#play('final', new Run(FINAL_SCENES))
+        }
         return
       }
       case 'final':
@@ -133,7 +152,8 @@ export class Game implements Scene {
             this.#toCredits() // FL-24
             return
           case 'music':
-            this.musicOn = !this.musicOn // F13-R5
+            this.musicOn = !this.musicOn // F13-R5, AU-13
+            if (this.musicOn) this.#frameTakes += 1 // AU-14: back on, from its beginning
             this.#onMusicChange?.(this.musicOn)
             return
           case null:
@@ -152,7 +172,7 @@ export class Game implements Scene {
         this.level.tap(x, y)
         return
       case 'credits':
-        if (this.since >= GUARD - EPSILON) this.#go('menu') // F04-R12, FL-25
+        if (this.since >= GUARD - EPSILON) this.#backToMenu() // F04-R12, FL-25
         return
     }
   }
@@ -188,12 +208,14 @@ export class Game implements Scene {
     return this.screen === 'credits' && creditsHeldAt(this.since)
   }
 
+  // What should be playing now. The platform holds it back until the first tap (AU-07).
   music(): MusicCue {
-    if (this.screen === 'level')
-      return { piece: 'level', volume: LEVEL_VOLUME, loop: true, take: this.#levelTakes }
-    if (this.screen === 'credits')
-      return { piece: 'credits', volume: CREDITS_VOLUME, loop: false, take: this.#creditsTakes }
-    return { piece: null, volume: 0, loop: false, take: 0 }
+    if (!this.musicOn) return { piece: null, volume: 0, loop: false, take: 0 } // AU-09, AU-13
+    // AU-06, AU-09: once, from the final cut scenes through the credits; after its end, silence.
+    if (this.#ending)
+      return { piece: 'credits', volume: ENDING_VOLUME, loop: false, take: this.#endingTakes }
+    // AU-04, AU-14: one loop through the intro, menu, picker, levels and their cut scenes.
+    return { piece: 'frame', volume: FRAME_VOLUME, loop: true, take: this.#frameTakes }
   }
 
   draw(fb: Framebuffer): void {

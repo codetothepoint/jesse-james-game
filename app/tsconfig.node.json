@@ -15,6 +15,7 @@
     "src/generated",
     "src/game",
     "src/platform/input.ts",
-    "src/platform/audio.ts"
+    "src/platform/audio.ts",
+    "src/platform/storage.ts"
   ]
 }

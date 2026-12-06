@@ -78,13 +78,13 @@ describe('the pieces', () => {
 
   it('AU-03 ADR-0003 both pieces render at the game rate to their full length', () => {
     expect(SAMPLE_RATE).toBe(32000)
-    expect(SCORES.level.length).toBeGreaterThan(40)
+    expect(SCORES.frame.length).toBeGreaterThan(40)
     expect(SCORES.credits.length).toBeGreaterThan(35)
-    expect(pieces.level.length).toBe(Math.floor(SCORES.level.length * RATE))
+    expect(pieces.frame.length).toBe(Math.floor(SCORES.frame.length * RATE))
     expect(pieces.credits.length).toBe(Math.floor(SCORES.credits.length * RATE))
   })
 
-  for (const name of ['level', 'credits'] as const) {
+  for (const name of ['frame', 'credits'] as const) {
     it(`AU-04 AU-06 ${name}: peak is ${PEAK}, it ends in silence`, () => {
       const out = pieces[name]
       expect(peak(out)).toBeCloseTo(PEAK, 5)
@@ -92,7 +92,7 @@ describe('the pieces', () => {
     })
   }
 
-  for (const name of ['level', 'credits'] as const) {
+  for (const name of ['frame', 'credits'] as const) {
     it(`AU-04 AU-06 ${name}: fades in from silence over 0.4 s`, () => {
       const out = pieces[name]
       expect(Math.abs(out[0] ?? 1)).toBeLessThan(0.001)
@@ -101,16 +101,16 @@ describe('the pieces', () => {
     })
   }
 
-  it('AU-04 the level piece: music box, bass and a tick on every beat; the lead from bar 9', () => {
+  it('AU-04 the frame loop: music box, bass and a tick on every beat; the lead from bar 9', () => {
     const beat = 60 / 64
     const bar = 3 * beat
-    const ticks = SCORES.level.events.filter((e) => e.voice === 'tick')
+    const ticks = SCORES.frame.events.filter((e) => e.voice === 'tick')
     expect(ticks.length).toBe(16 * 3)
-    const leads = SCORES.level.events.filter((e) => e.voice === 'lead')
+    const leads = SCORES.frame.events.filter((e) => e.voice === 'lead')
     expect(leads.length).toBeGreaterThan(0)
     expect(Math.min(...leads.map((e) => e.start))).toBeGreaterThanOrEqual(8 * bar - 0.001)
-    expect(SCORES.level.events.some((e) => e.voice === 'arp')).toBe(true)
-    expect(SCORES.level.events.some((e) => e.voice === 'bass')).toBe(true)
+    expect(SCORES.frame.events.some((e) => e.voice === 'arp')).toBe(true)
+    expect(SCORES.frame.events.some((e) => e.voice === 'bass')).toBe(true)
   })
 
   it('AU-06 the credits end on D major', () => {
