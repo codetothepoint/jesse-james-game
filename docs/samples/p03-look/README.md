@@ -10,10 +10,14 @@ Round 3 (2026-12-06): the owner found round 2 still cartoonish and asked for a r
 
 Round 3b (2026-12-06): the owner approved the stakeout and Bob's hat but found the faces still cartoons, and asked for faces "realistic like they are out of an old western". The portraits were redrawn as one close-up each, which he called "uncanny corpses". So faces stay small in their scenes, with no close-up portraits (AR-23); both rounds of portraits are folded away on the page as rejected.
 
-- `make.py` draws everything and writes `out/index.html` (one self-contained page) and the PNGs. Run `python3 make.py` here (Python 3, Pillow, numpy). `out/` is not committed.
+Main theme (2026-12-06): three sketches for the main theme (AU-11) open the page, to hear on the phone. P03 covers sound as well as look, so they live here.
+
+- `make.py` draws everything and writes `out/index.html` (one self-contained page) and the PNGs. Run `python3 make.py` here (Python 3, Pillow, numpy, ffmpeg). `out/` is not committed.
 - `scene.py` draws round 2: shading by material ramps with a restrained ordered dither, the vignette, the stakeout and the two portraits.
 - `scene3.py` draws round 3 on `scene.py`'s ramps: forms as small height fields lit by a key light and the sky, drawn three times finer than the screen and averaged down; Frank as a hand-placed sprite.
 - `closeup.py` draws round 3b's rejected close-ups of Jesse and Bob, kept as a record: each head a solid in 3D made of smoothly joined simple shapes, ray-marched three times finer than the screen, lit by one hard side light with cast shadows, a rim light and occlusion, then set on the same ramps.
+- `sound.py` is the game's synthesiser (`app/src/engine/synth.ts`) redone in Python, so a sample sounds as it will in the game; it writes MP3 through ffmpeg.
+- `themes.py` holds three sketches for the main theme (AU-11), each original in the profile of AU-01.
 - `woodtype.py` is font D, a slab-serif face drawn for this sample, capitals only.
 - `page.html` is the page's frame.
 - [fonts/](fonts/README.md) holds fonts A to C (Handjet, Silkscreen, Press Start 2P), each under the SIL Open Font License 1.1.

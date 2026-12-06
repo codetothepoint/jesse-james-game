@@ -14,6 +14,8 @@ from PIL import Image, ImageDraw, ImageFont
 import scene
 import scene3
 import closeup
+import sound
+import themes
 import woodtype
 
 HERE = Path(__file__).resolve().parent
@@ -380,11 +382,27 @@ def round_three():
     return body
 
 
+def main_theme():
+    """The main theme (AU-11): three sketches to hear on the phone."""
+    body = ['<h2>Main theme: three sketches</h2>',
+            '<p>One main theme runs through every piece in the game (AU-11). Each sketch is original, in the score\'s '
+            'profile (AU-01): a music box, a lone fiddle, a low bass, a soft clock tick; slow and minor. Each states its '
+            'theme and then varies it, the way a level would take it up. Made with the game\'s own synthesiser, so this '
+            'is how it would sound in the game. Pick one, or say what to change.</p>']
+    for key, name, note, samples in themes.render_all():
+        b = sound.mp3(samples)
+        (OUT / f"theme-{key}.mp3").write_bytes(b)
+        uri = "data:audio/mpeg;base64," + base64.b64encode(b).decode()
+        body.append(f'<div class="opt"><h3>Theme {key}: {name}</h3><p>{note}</p>'
+                    f'<audio controls preload="none" src="{uri}" style="width:100%"></audio></div>')
+    return body
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     lines = ["Blue Cut, Missouri.", "1881."]
     scene_map = stakeout()
-    body = round_three()
+    body = main_theme() + round_three()
     body.append("<details><summary>Round 2: the first redraw</summary>")
     body += round_two()
     body.append("</details>")
