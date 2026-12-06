@@ -6,8 +6,11 @@ Fresh work: nothing comes from the [spike](../../prior-art/README.md).
 
 Round 2 (2026-12-06): the owner picked 2D with the Tintype vignette (AR-19 to AR-21) and found the round 1 art far too simple, so the page now opens with the stakeout redrawn to the drawing standard (AR-22) and portraits of Jesse and Bob with original faces (AR-23). Round 1 stays below it, folded.
 
+Round 3 (2026-12-06): the owner found round 2 still cartoonish and asked for a realistic look, 8-bit-ified, a dense wood with Frank kneeling half hidden in the brush, and period-accurate hats (AR-22, AR-24). The page now opens with round 3 and lists the period references; rounds 2 and 1 are folded below it.
+
 - `make.py` draws everything and writes `out/index.html` (one self-contained page) and the PNGs. Run `python3 make.py` here (Python 3, Pillow, numpy). `out/` is not committed.
 - `scene.py` draws round 2: shading by material ramps with a restrained ordered dither, the vignette, the stakeout and the two portraits.
+- `scene3.py` draws round 3 on `scene.py`'s ramps: forms as small height fields lit by a key light and the sky, drawn three times finer than the screen and averaged down; Frank as a hand-placed sprite.
 - `woodtype.py` is font D, a slab-serif face drawn for this sample, capitals only.
 - `page.html` is the page's frame.
 - [fonts/](fonts/README.md) holds fonts A to C (Handjet, Silkscreen, Press Start 2P), each under the SIL Open Font License 1.1.

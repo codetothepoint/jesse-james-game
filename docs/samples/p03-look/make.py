@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import scene
+import scene3
 import woodtype
 
 HERE = Path(__file__).resolve().parent
@@ -322,11 +323,61 @@ def round_two():
     return body
 
 
+def round_three():
+    """Round 3: a realistic look, 8-bit-ified; a dense wood; period hats and clothes (AR-22, AR-23)."""
+    body = ['<h2>Round 3: realistic, and period-correct</h2>',
+            '<p>Same palette, font and vignette. Forms are now modelled and lit rather than outlined, so the pictures read '
+            'like photographs reduced to 8-bit rather than like cartoons. The stakeout is a dense wood with Frank kneeling '
+            'in the brush at the lip of the cut, and the hats and clothes follow the references listed below.</p>']
+    st = scene3.stakeout().render(solid=scene3.SOLID_STAKEOUT)
+    b = rgb_png(st)
+    (OUT / "r3-stakeout.png").write_bytes(b)
+    body.append(f'<figure><img src="{data_uri(b)}" alt="The stakeout, round 3"><figcaption>The stakeout. Bob from behind in a '
+                'ragged top hat of about 1880; Frank kneeling in the brush at the lip of the Blue Cut, looking down at the track, '
+                'lit from the gap.</figcaption></figure>')
+    cv = scene3.cast()
+    for name, x0 in (("JESSE JAMES", 24), ("ROBERT FORD", 176)):
+        k = text_mask(FONTS[3], name)
+        x = x0 + (120 - k.shape[1]) // 2
+        cv.fixed[164:164 + k.shape[0], x:x + k.shape[1]][k] = "W"
+    b = rgb_png(cv.render(vignette=False, solid=scene3.SOLID_CAST))
+    (OUT / "r3-cast.png").write_bytes(b)
+    body.append(f'<figure><img src="{data_uri(b)}" alt="Jesse and Bob, portraits, round 3"><figcaption>Original faces, modelled '
+                'and lit like a studio portrait. Jesse in a creased black felt hat, wing collar, black silk tie, waistcoat and '
+                'frock coat. Bob in his ragged top hat, a coat a size too big.</figcaption></figure>')
+    refs = [
+        ("TV Tropes, the film's page", "https://tvtropes.org/pmwiki/pmwiki.php/Film/TheAssassinationOfJesseJamesByTheCowardRobertFord",
+         "in the film Bob wears a ragged top hat, so he keeps one."),
+        ("FIDM Museum, silk plush top hat, c. 1855-60", "https://fidmmuseum.org/learn/articles/silk-plush-top-hat-c-1855-60",
+         "the tallest, straight-sided top hats are of the 1850s: round 2's hat was that shape."),
+        ("Concord Museum, top hat, ca. 1880", "https://concord.emuseum.com/objects/27605/top-hat",
+         "about 7 in tall and 10.5 in across; the crown widens at the top; the brim is turned up at the sides. "
+         "Bob's hat now has these proportions."),
+        ("Concord Museum, top hat, ca. 1890", "https://concord.emuseum.com/objects/29136/top-hat",
+         "a black grosgrain band and an upturned brim."),
+        ("BAMF Style, Brad Pitt as Jesse James", "https://bamfstyle.com/2022/04/03/brad-pitt-as-jesse-james/",
+         "the film's Jesse: black felt hat with a grosgrain band and a bound, curled brim; white shirt, worn with a wing "
+         "collar or none; black silk tie; waistcoat; black frock coat with peak lapels."),
+        ("BAMF Style, Paul Schneider as Dick Liddil", "https://bamfstyle.com/2025/01/22/schneider-liddil/",
+         "the film's costume designer chose city hats (derbies and the like) for the gang over cowboy hats."),
+        ("V&A, top hat", "https://collections.vam.ac.uk/item/O78788",
+         "soft felt hats came in during the second half of the century; Frank's soft hat is one."),
+    ]
+    items = "".join(f'<li><a href="{u}">{t}</a>: {n}</li>' for t, u, n in refs)
+    body.append(f'<h3>Period references</h3><ul>{items}</ul>'
+                '<p>Not found anywhere I could read: a description of Bob\'s coat or Frank\'s hat in the film. '
+                'Those two are drawn in period dress of our own choosing.</p>')
+    return body
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     lines = ["Blue Cut, Missouri.", "1881."]
     scene_map = stakeout()
-    body = round_two()
+    body = round_three()
+    body.append("<details><summary>Round 2: the first redraw</summary>")
+    body += round_two()
+    body.append("</details>")
     body.append("<details><summary>Round 1: all the options</summary>")
     body.append("<h2>Fonts</h2>")
     for f in FONTS:

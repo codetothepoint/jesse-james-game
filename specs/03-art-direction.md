@@ -1,6 +1,6 @@
 # Art direction
 
-Status: Draft (P01; the POC's look withdrawn and placeholders added in P02; palette, vignette, card font and drawing standard chosen in P03, AR-19 to AR-23). The owner (2026-12-06): "I don't want anything from the POC in the game." So P02 draws everything in plain placeholders ([Placeholders](#placeholders)); [P03](passes/P03-look-and-sound.md) sets the game's own look with him and rewrites this document.
+Status: Draft (P01; the POC's look withdrawn and placeholders added in P02; palette, vignette, card font and drawing standard chosen in P03, AR-19 to AR-24). The owner (2026-12-06): "I don't want anything from the POC in the game." So P02 draws everything in plain placeholders ([Placeholders](#placeholders)); [P03](passes/P03-look-and-sound.md) sets the game's own look with him and rewrites this document.
 
 Every pixel is drawn from code (G-02). The P01 rules below (AR-02 to AR-11), the [spike](../docs/prior-art/spike/README.md)'s look, are withdrawn and kept only as the record of P01; nothing in the game follows them.
 
@@ -51,12 +51,27 @@ Chosen by the owner on 2026-12-06 from the [P03 look samples](../docs/samples/p0
 - **AR-20 Vignette.** Every scene darkens toward its edges, as in an old photograph: past about 0.9 of the way from the centre to the edge (measured as an ellipse on the screen), pixels are replaced by black with a 4 x 4 ordered dither, denser toward the edge. Title cards have no vignette.
 - **AR-21 Title card font: Wood type.** A condensed slab-serif face in the style of 1880s wanted posters, drawn for the game (no outside font, no licence), 12 px tall, capitals, figures and `. , ' - : ! ?` only. Its glyphs are in [docs/samples/p03-look/woodtype.py](../docs/samples/p03-look/woodtype.py) until P03 moves them into the app. A title card: ground dark teal, a 1 px grey rule inset 8 px from every edge, words in white, centred.
 - **AR-22 Drawing standard.** The owner (2026-12-06): "The simple geometric shapes are way too simple for this game. It should look like the game studio really tried to make this game looks good." Scenes are detailed, carefully shaded pixel art in the manner of the best late 8-bit and 16-bit games, within AR-19: textured bark, leaves and ground, depth by fading toward the sky, figures with readable costume, posture and light. Characters are recognisable by the film's costume and staging (Bob Ford's beat-up top hat; Jesse's dark coat and beard), never by an actor's likeness: no portraits of real people (G-02).
+  The owner again (2026-12-06), on round 2: "everything still looks pretty cartoonish. I was hoping for a more "realistic" look (8-bit-ified of course)". So the look is realistic, reduced to 8-bit: true proportions, forms modelled and lit by one key light and the sky rather than outlined, and set on AR-19's colours; small far figures are placed by hand as clean silhouettes. Scenes are as dense as the place they show (the stakeout is "a dense forest", Frank "nestled in the thick brush that fills the woods").
+- **AR-24 Period accuracy.** The owner (2026-12-06): "as a hat person, you know I'm looking for period accuracy." Hats, coats, collars and the rest are what was worn in Missouri about 1881, checked against museum records and descriptions of the film's costumes ([Period references](#period-references)), and the film's choice of city hats over cowboy hats is kept. Where no reference shows what the film used, a character wears period dress of our own choosing, said so here.
 - **AR-23 Faces.** The owner (2026-12-06): "We shouldn't match their real faces, but let's design faces that have similar qualities." Each character's face is designed from scratch to fit the role, never traced from or modelled on a photo of an actor:
-  - **Jesse James:** lean and weathered, a trimmed dark beard and moustache, low level brows, narrow eyes with a hard, steady stare; a dark slouch hat with a pinched crown, a dark coat, a white collar and a dark cravat.
-  - **Robert (Bob) Ford:** young and boyish, soft round features, clean-shaven, wide eager eyes under raised brows, lips a little parted, a little nervous; untidy hair under a tall, beat-up top hat with a dented crown and a curled, wavy brim; a coat a size too big.
-  - **Frank James:** seen only far off so far: a long dark coat and a wide-brimmed hat. His face is designed when a level shows it close.
+  - **Jesse James:** lean and weathered, a trimmed dark beard and moustache, low level brows, narrow eyes with a hard, steady stare. Dress as in the film's costumes (BAMF Style): a black felt hat with a lengthwise crease in the crown, a black grosgrain band and a bound, curled brim; a white shirt with a stiff wing collar, or none; a black silk tie; a black waistcoat; a black frock coat with peak lapels.
+  - **Robert (Bob) Ford:** young and boyish, soft round features, clean-shaven, eyes a little wide under raised brows, a little nervous; thick, untidy hair. In the film he wears a ragged top hat (TV Tropes), drawn as one of about 1880 (Concord Museum): about 7 in tall overall and 10.5 in across the brim on a head about 6 in wide, the crown a little wider at the top than at the band, a flat top, a black grosgrain band, the brim turned up at the sides; black silk plush, rubbed dull in patches, dented, the band frayed. Not the tall, straight-sided stovepipe of the 1850s (FIDM Museum). Our choice, as no reference showed the film's: a black sack coat a size too big, a checked waistcoat, a white stand collar and a narrow knotted tie.
+  - **Frank James:** seen only far off so far: a long dark coat with the collar up and a soft felt hat with a pinched crown and a wide brim (soft felt hats came in during the second half of the century: V&A). Our choice, as no reference showed the film's. His face is designed when a level shows it close.
 
-  The first drawings of Jesse and Bob are in the [P03 look samples](../docs/samples/p03-look/README.md) (round 2).
+  The drawings are in the [P03 look samples](../docs/samples/p03-look/README.md) (round 3).
+
+### Period references
+
+Read 2026-12-06. Each says what it was used for.
+
+- TV Tropes, [The Assassination of Jesse James by the Coward Robert Ford](https://tvtropes.org/pmwiki/pmwiki.php/Film/TheAssassinationOfJesseJamesByTheCowardRobertFord) (Signature Headgear): in the film Bob has a ragged top hat.
+- BAMF Style, [Brad Pitt as Jesse James](https://bamfstyle.com/2022/04/03/brad-pitt-as-jesse-james/): Jesse's hat, shirts, collar, tie, waistcoats and frock coats in the film (costume designer Patricia Norris).
+- BAMF Style, [Paul Schneider as Dick Liddil](https://bamfstyle.com/2025/01/22/schneider-liddil/): the film dresses the gang in city hats, derbies and the like, not cowboy hats.
+- FIDM Museum, [Silk plush top hat, c. 1855-60](https://fidmmuseum.org/learn/articles/silk-plush-top-hat-c-1855-60): the tallest, straight-sided top hats are of the 1850s; later in the century the derby rose.
+- Concord Museum, [top hat, ca. 1880](https://concord.emuseum.com/objects/27605/top-hat): 10 1/2 x 7 x 13 in; the crown widens at the top; the brim is upturned on two sides.
+- Concord Museum, [top hat, ca. 1890](https://concord.emuseum.com/objects/29136/top-hat): a cylindrical crown with a flat top, a black grosgrain band, an upturned brim.
+- V&A, [top hat](https://collections.vam.ac.uk/item/O78788): top hats were kept for formal wear by the 1880s, and soft felt hats came in during the second half of the century.
+- The Met, [top hat, ca. 1875](https://www.metmuseum.org/art/collection/search/156249): silk plush, which needed frequent brushing (so it shows wear).
 
 
 What P02 draws, until [P03](passes/P03-look-and-sound.md) sets the game's look. Deliberately plain: none of it is a chosen look.

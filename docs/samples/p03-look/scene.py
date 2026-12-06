@@ -28,6 +28,13 @@ RAMPS = {
     "hair": "KBG",
     "skin": "BSW",
     "line": "K",
+    # round 3 (scene3.py)
+    "skinr": "KBSW",
+    "foliage": "KDT",
+    "plush": "KDGL",
+    "linen": "DGLW",
+    "rail": "KGLW",
+    "glint": "DGLW",
 }
 MATS = list(RAMPS)
 M = {m: i for i, m in enumerate(MATS)}
@@ -48,7 +55,8 @@ class Canvas:
         self.val[mask] = (val[mask] if np.ndim(val) else val)
         self.fixed[mask] = ""
 
-    def render(self, vignette=True):
+    def render(self, vignette=True, solid=()):
+        """solid: materials shaded with only a 50 % step between colours, in solid clusters (round 3 skin and hair)."""
         ys, xs = np.mgrid[0:H, 0:W]
         out = np.zeros((H, W, 3), np.uint8)
         thr = BAYER[ys % 4, xs % 4]
@@ -62,6 +70,8 @@ class Canvas:
             f = v - base
             # restrained dither, as pixel artists use it: solid, a 25 / 50 / 75 % pattern, solid
             f = np.select([f < 0.2, f < 0.4, f < 0.6, f < 0.8], [0.0, 0.25, 0.5, 0.75], 1.0)
+            if name in solid:
+                f = np.select([f < 0.3, f < 0.7], [0.0, 0.5], 1.0)
             pick = np.clip(np.where(f > thr, base + 1, base), 0, len(ramp) - 1)
             out[sel] = cols[pick[sel]]
         for key, h in C.items():
