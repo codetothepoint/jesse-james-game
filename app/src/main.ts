@@ -62,7 +62,8 @@ function withSound(action: () => void): void {
 }
 
 // A-03: a new version takes over only at a quiet moment, so the service worker hears every tap.
-const noteTap = registerServiceWorker(() => game.screen === 'menu')
+// It registers last, after the loop starts, as before.
+let noteTap = (): void => undefined
 
 fitToWindow(presenter, SCREEN, integerScale)
 onTap(canvas, SCREEN, (x, y) => {
@@ -92,3 +93,4 @@ startLoop({
     renderSomeMusic()
   },
 })
+noteTap = registerServiceWorker(() => game.screen === 'menu')
