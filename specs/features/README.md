@@ -2,6 +2,8 @@
 
 One file per scene or mechanic, named `Fnn-short-name.md`, made from the [feature template](../templates/feature.md). Each holds the requirements (`Fnn-Rn`) and acceptance criteria (`Fnn-ACn`) that tests cite.
 
+Each level from P02 on has one file, `Fnn-level-short-name.md`, made from the [level template](../templates/level.md): the level with its intro and outro cut scenes ([a level pass](../passes/README.md#a-level-pass)). The levels' order is in [02-game-flow.md](../02-game-flow.md), Levels.
+
 | ID | Feature | Pass | Status |
 |---|---|---|---|
 | [F01](F01-title.md) | Title screen | P01 | Draft |

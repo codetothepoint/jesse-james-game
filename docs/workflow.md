@@ -20,6 +20,10 @@ Each pass has a file in [specs/passes/](../specs/passes/README.md).
 5. **Deploy and check.** The owner starts the deploy ([deploy.md](deploy.md)) and runs the [phone check](phone-check.md) on Android and iPhone. Results go in the pass file.
 6. **Close.** Mark the pass Done, and plan the next one from what the owner saw.
 
+## A level at a time
+
+After the frame ([P02](../specs/passes/P02-game-frame.md)), the game grows one level per pass. Each level pass delivers the level whole, with its intro and outro cut scenes, their title cards, and the music for the level and its cut scenes, and adds the level to the main menu's level picker. The steps are in [specs/passes/README.md](../specs/passes/README.md#a-level-pass); the game's structure is in [specs/02-game-flow.md](../specs/02-game-flow.md#the-whole-game).
+
 ## Commits and branches
 
 - Work happens on `main`. **A commit is the unit of work**: one work item, one spec change, or one review fix, small enough to read in one sitting.
