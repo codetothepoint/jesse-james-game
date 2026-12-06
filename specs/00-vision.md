@@ -18,6 +18,6 @@ The owner and the people he shares it with, on Android and iPhone, installed to 
 
 ## Out of scope
 
-- Scores, timers, lives, failure, settings, accounts, sharing. The main menu and its level picker are in scope (FL-12, FL-13).
+- Scores, timers, lives, failure, a settings screen, accounts, sharing. The main menu, its level picker and its music toggle are in scope (FL-12, FL-13).
 - Anything taken from the film: its music, images or dialogue ([01-design-rules.md](01-design-rules.md), G-02).
 - A level the owner has not picked ([OQ-06](open-questions.md)).

@@ -33,3 +33,4 @@ The owner (2026-12-06): "Each level also have an original 8-bit soundtrack. Ther
 
 - **AU-11 Main theme.** One main theme, original and in the profile of AU-01, runs through every piece in the game: each piece states it, or a recognisable variation of it. Written in P02. *Dust on the Frame* and *The Picture Hangs True* were written before it, so they do not carry it yet; how they take it up is part of planning P02.
 - **AU-12 A soundtrack per level.** Every level has its own original 8-bit music, and its intro and outro cut scenes have music too. Whether the cut scenes get pieces of their own or share the level's is decided in that level's pass. Every new piece gets a row in [Pieces](#pieces). Built with each level.
+- **AU-13 Music toggle.** The main menu's music toggle (FL-12) turns all music off or back on. Proposed for P02: the game remembers the choice on the phone, under a `jjg-` name (G-07). Built in P02.

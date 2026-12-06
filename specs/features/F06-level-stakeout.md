@@ -46,4 +46,4 @@ The level's pass adds criteria for the mechanics it designs (F06-R6).
 
 ## Not in this feature
 
-The game's own intro and the main menu (P02). Where play goes after the outro ([OQ-10](../open-questions.md)).
+The game's own intro and the main menu (P02). After the outro, play goes straight on to the next level's intro (FL-23).

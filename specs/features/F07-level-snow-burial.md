@@ -47,4 +47,4 @@ The level's pass adds criteria for the mechanics it designs (F07-R5).
 
 ## Not in this feature
 
-The shooting at the Bolton house as a level (the owner: "that's not the level"). Where play goes after the outro ([OQ-10](../open-questions.md)).
+The shooting at the Bolton house as a level (the owner: "that's not the level"). After the outro, play goes straight on to the next level's intro (FL-23).

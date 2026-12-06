@@ -20,17 +20,18 @@ Intro --> Main menu --start--> L1 intro > L1 > L1 outro > L2 intro > L2 > ... > 
 | ID | Rule | Built in |
 |---|---|---|
 | FL-11 | **Intro.** The game opens on an intro scene that promises adventure. It ends at the main menu. | P02 |
-| FL-12 | **Main menu.** One of its options is the level picker. Its other options, and whether it replaces today's title screen, wait on [OQ-08](open-questions.md). | P02 |
-| FL-13 | **Level picker.** Lists the game's levels in game order (FL-15). Choosing one jumps to that level. Whether every level is open from the start waits on [OQ-09](open-questions.md); where a jump starts and where play goes after it, on [OQ-10](open-questions.md). | P02 |
+| FL-12 | **Main menu.** It replaces today's title screen, and the intro plays before it. Its options: Start (from the first level), Levels (the level picker), Credits (the credits scroll), and a music on/off toggle ([OQ-08](open-questions.md), answered). | P02 |
+| FL-13 | **Level picker.** Lists the game's levels in game order (FL-15), every one open from the start: it is a way to jump into the game at any point. Choosing a level plays its intro cut scene, then the level, and play goes on from there (FL-23) ([OQ-09](open-questions.md), [OQ-10](open-questions.md), answered). | P02 |
 | FL-14 | **Levels.** Every level is based on a scene from the film. The levels are listed in [Levels](#levels). | One level per pass |
 | FL-15 | **Order.** The levels play in the order their scenes come in the film. A level built later than another may still come before it. | One level per pass |
 | FL-16 | **A level's cut scenes.** Every level has an intro cut scene before it and an outro cut scene after it. A cut scene moves the story on with animation and title cards. The cut scenes between two levels carry the story from one to the next. | With each level |
 | FL-17 | **Ending.** After the last level's outro come a final series of cut scenes, then the credits scroll. | P02 |
-| FL-18 | **Skipping.** Every title card and every cut scene can be skipped with a tap. How soon a tap may skip waits on [OQ-07](open-questions.md); until it is answered, G-04 holds. | P02 |
+| FL-18 | **Skipping.** Every title card and every cut scene can be skipped with a tap. A tap in its first 0.5 s is ignored, as a guard against a stray tap from the screen before; after that a tap skips at once ([OQ-07](open-questions.md), answered; G-04). | P02 |
 | FL-19 | **Runs of cut scenes.** Where several cut scenes come in a row, a tap moves to the next one, never past the whole run. | P02 |
 | FL-20 | **The picker grows.** Each pass that adds a level adds it to the level picker in its place in the order (FL-15). | One level per pass |
 | FL-21 | **Music.** Every level, and the cut scenes around it, has its own original 8-bit music, and one main theme runs through all of it ([04-audio.md](04-audio.md) AU-11, AU-12). | P02 and each level |
 | FL-22 | **The final level.** The picture level ([F02](features/F02-picture-level.md)) is the last level. Now in question: the telegraph comes after it in the film ([OQ-16](open-questions.md)). | P02 |
+| FL-23 | **Straight on.** Finishing a level goes on to its outro and then straight into the next level's intro, wherever play started; after the last level come the final cut scenes (FL-17) ([OQ-10](open-questions.md), answered). | P02 |
 
 ## Levels
 

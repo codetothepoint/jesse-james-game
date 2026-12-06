@@ -46,4 +46,4 @@ The level's pass adds criteria for the mechanics it designs (F08-R5).
 
 ## Not in this feature
 
-The ride with Ed and what follows it (never shown). Where play goes after the outro ([OQ-10](../open-questions.md)).
+The ride with Ed and what follows it (never shown). After the outro, play goes straight on to the next level's intro (FL-23).

@@ -40,4 +40,4 @@ Written in the level's pass, once its mechanics are designed (F09-R3).
 
 ## Not in this feature
 
-Where play goes after the outro ([OQ-10](../open-questions.md)).
+After the outro, play goes straight on to the next level's intro (FL-23).
