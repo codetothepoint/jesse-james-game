@@ -6,7 +6,7 @@ The look is the [spike](../docs/prior-art/spike/README.md)'s, which the owner ap
 
 ## Pixels and light
 
-- **AR-01 Screen.** 180 x 320 game pixels (G-06).
+- **AR-01 Screen.** 180 x 320 game pixels in P01. The game is moving to a 320 x 180 landscape screen (G-06, [ADR-0005](adr/0005-landscape.md)); P02 rewrites this document's positions for it.
 - **AR-02 Ramps and dither.** Surfaces are shaded from a light level 0 to 1 by picking a colour from a ramp (below), with a 4 x 4 ordered (Bayer) dither between neighbouring colours. No smooth gradients.
 - **AR-03 Window light.** Light falls from a window at the upper left as a soft diagonal shaft across the wall, brightest along the line x = 0.42 y + 16, dimmer lower down.
 

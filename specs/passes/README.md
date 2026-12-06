@@ -8,7 +8,7 @@ A pass file (from the [pass template](../templates/pass.md)) holds the goal, the
 |---|---|---|
 | [P00](P00-scaffold.md) | Scaffold: layout, tooling, workflow; an installable placeholder | Done |
 | [P01](P01-walking-skeleton.md) | Walking skeleton: every piece of the spike, specified and built fresh in the app, playing end to end | In progress |
-| [P02](P02-game-frame.md) | The game's frame: intro, main menu and level picker, the main theme, skipping, the final cut scenes and credits, with the picture level as the one (and last) level, now between its own cut scenes | Proposed |
+| [P02](P02-game-frame.md) | Landscape first ([ADR-0005](../adr/0005-landscape.md)), then the game's frame: intro, main menu and level picker, the main theme, skipping, the final cut scenes and credits, with the picture level as the one (and last) level, now between its own cut scenes | Proposed |
 | P03 and on | One level each, in the order the owner picks them ([OQ-06](../open-questions.md)), as [a level pass](#a-level-pass) | – |
 
 ## The plan from P02

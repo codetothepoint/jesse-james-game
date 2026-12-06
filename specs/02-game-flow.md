@@ -2,7 +2,7 @@
 
 Status: Draft (P01; the whole game's structure added 2026-12-06 from the owner's description)
 
-The screens and how the player moves between them. Every screen is drawn into the game's 180 x 320 framebuffer; the only input is a tap (G-03).
+The screens and how the player moves between them. Every screen is drawn into the game's framebuffer: landscape from P02 on (G-06, [ADR-0005](adr/0005-landscape.md)), 180 x 320 portrait in the P01 build. The only input is a tap (G-03).
 
 This document has two parts. [The whole game](#the-whole-game) is the structure the owner set out on 2026-12-06: the finished game, built over many passes. [Built so far](#built-so-far) is the flow the game has today. Each rule in the first part names the pass that builds it; until then the game does not meet it, and that is expected. When a pass builds a rule, it moves the matching rows into the second part.
 

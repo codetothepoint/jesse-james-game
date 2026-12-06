@@ -1,6 +1,6 @@
 # ADR-0001 App stack
 
-Status: Proposed (2026-12-05). The Pass 0 scaffold is built on it.
+Status: Proposed (2026-12-05). The Pass 0 scaffold is built on it. Its portrait screen and portrait orientation are replaced by [ADR-0005](0005-landscape.md) (landscape, 2026-12-06); the rest stands.
 
 ## Context
 
