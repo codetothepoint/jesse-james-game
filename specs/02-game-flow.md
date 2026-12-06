@@ -30,7 +30,7 @@ Intro --> Main menu --start--> L1 intro > L1 > L1 outro > L2 intro > L2 > ... > 
 | FL-19 | **Runs of cut scenes.** Where several cut scenes come in a row, a tap moves to the next one, never past the whole run. | P02 |
 | FL-20 | **The picker grows.** Each pass that adds a level adds it to the level picker in its place in the order (FL-15). | One level per pass |
 | FL-21 | **Music.** Every level, and the cut scenes around it, has its own original 8-bit music, and one main theme runs through all of it ([04-audio.md](04-audio.md) AU-11, AU-12). | P02 and each level |
-| FL-22 | **The final level.** The picture level ([F02](features/F02-picture-level.md)) is the last level. | P02 |
+| FL-22 | **The final level.** The picture level ([F02](features/F02-picture-level.md)) is the last level. Now in question: the telegraph comes after it in the film ([OQ-16](open-questions.md)). | P02 |
 
 ## Levels
 
@@ -46,6 +46,7 @@ The game's levels, in game order (FL-15). A level gets a row here when the owner
 | LV-07 | The frozen lake (the sixth level; order to confirm) | Jesse fires into a frozen lake; the player is the fish beneath | [F09](features/F09-level-frozen-lake.md) | Its own level pass, after P02 | Picked 2026-12-06; intro and outro undecided ([OQ-14](open-questions.md)) |
 | LV-08 | The shoe box (the seventh level; order to confirm) | Bob Ford's box of Jesse James keepsakes, hidden under his bed | [F10](features/F10-level-shoe-box.md) | Its own level pass, after P02 | Picked 2026-12-06; intro and outro undecided ([OQ-14](open-questions.md)) |
 | LV-01 | Straightening the picture | Jesse straightens a picture while Robert Ford, reflected in its glass, aims at his back | [F02](features/F02-picture-level.md) | P01 (its cut scenes: P02) | Built, without its own intro and outro |
+| LV-09 | The telegraph (after the picture level; order to confirm) | After the assassination, the news that Jesse is dead goes out by telegraph; the player is the operator | [F11](features/F11-level-telegraph.md) | Its own level pass, after P02 | Picked 2026-12-06; place and cut scenes undecided ([OQ-16](open-questions.md)) |
 
 ## Built so far
 
