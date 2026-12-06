@@ -1,26 +1,28 @@
 # F02 Picture level
 
-Status: Draft (P01)
+Status: Draft (P01; a stand-in from P02)
 
 ## Purpose
 
-The game's one level: a crooked picture of a horse in a gilt frame. The player taps it to straighten it; it overshoots, again and again, while Robert Ford's reflection moves about in the glass behind them. In the end it hangs true.
+The last level (FL-22): a crooked picture. The player taps it to straighten it; it overshoots, again and again; in the end it hangs true.
+
+**A stand-in from P02.** The owner (2026-12-06): "For now, the reference level (leveling the painting) is just a placeholder." P02 keeps the level's rules so the frame has a level to play through, and draws it in placeholder shapes (AR-15). Its real look, Robert Ford in the glass, its cards and its cut scenes come in its own [level pass](../passes/README.md#a-level-pass).
 
 ## Requirements
 
 ### The room
 
-- **F02-R1** The scene is drawn as [03-art-direction.md](../03-art-direction.md) describes: the papered wall in a shaft of window light, the picture hanging from a nail on a wire, its drop shadow, the glass with the room's reflection, and dust drifting in the light.
-- **F02-R2** The picture hangs from the nail at (90, 92) and turns about it. Its tilt is an angle in degrees; positive turns it clockwise.
+- **F02-R1** The scene is drawn as the stand-in of [03-art-direction.md](../03-art-direction.md) AR-15: the picture as a flat frame hanging from a nail on a wire, on black. (P01's room, glass and dust were withdrawn in P02.)
+- **F02-R2** The picture is 96 x 64 px and hangs with its top edge 12 px below a nail at (160, 30), turning about the nail. Its tilt is an angle in degrees; positive turns it clockwise.
 
 ### Starting tilt and the hint
 
 - **F02-R3** The level starts with the picture tilted by a random angle of 7° to 11°, to the left or right at random.
-- **F02-R4** Until the first tap, "TAP THE PICTURE" (TX-04) pulses in the body font, centred at y = 286. After the first tap it fades out over 0.5 s and does not come back.
+- **F02-R4** Until the first tap, the hint TX-22 shows, centred, with its top at y = 152. From the first tap it is gone. (P01's pulsing "TAP THE PICTURE", TX-04, was withdrawn in P02.)
 
 ### Your arm
 
-- **F02-R5** A tap anywhere sends your arm (white shirt sleeve, hand with the index finger out) from off-screen at the bottom right to the tapped point: it reaches over 0.32 s, easing out; presses for 0.18 s; then withdraws over 0.5 s.
+- **F02-R5** A tap anywhere sends your arm (AR-15: a line from off-screen at (340, 200), the bottom right, ending in a fingertip) to the tapped point: it reaches over 0.32 s, easing out; presses for 0.18 s; then withdraws over 0.5 s.
 - **F02-R6** A tap while the arm is reaching or pressing is ignored. A tap while it withdraws starts a new reach from where the fingertip is.
 - **F02-R7** The press nudges the picture only if the tapped point was on the picture at the moment of the tap, as in the spike: inside its frame, turned with it, or within 4 px of the frame's edge.
 
@@ -32,7 +34,9 @@ The game's one level: a crooked picture of a horse in a gilt frame. The player t
 
 ### Robert Ford in the glass
 
-- **F02-R11** The glass shows the room behind the player ([03-art-direction.md](../03-art-direction.md), AR-07), with Robert Ford in it as a dark backlit silhouette with a thin rim of light. He follows a 34 s loop, then starts it again. His position x is in pixels from the picture's centre; between rows it moves in a straight line, and his pose is the earlier row's:
+Withdrawn in P02, with the POC's art: Robert Ford comes back in the level's own pass. F02-R11, F02-R12 and F02-AC7 below are kept as the record of P01's design and are not built.
+
+- **F02-R11** Withdrawn (P02). The glass shows the room behind the player ([03-art-direction.md](../03-art-direction.md), AR-07), with Robert Ford in it as a dark backlit silhouette with a thin rim of light. He follows a 34 s loop, then starts it again. His position x is in pixels from the picture's centre; between rows it moves in a straight line, and his pose is the earlier row's:
 
 | Time (s) | x | Pose |
 |---|---|---|
@@ -49,13 +53,22 @@ The game's one level: a crooked picture of a horse in a gilt frame. The player t
 | 34 | 34 | aim |
 
   "aim" holds the revolver out level toward the player's back; "lower" lets it hang; "sit" sits him on the sofa with the revolver in his lap.
-- **F02-R12** The reflection is seen only through the glass, inside the frame; it moves with the picture's centre but does not turn with it.
+- **F02-R12** Withdrawn (P02). The reflection is seen only through the glass, inside the frame; it moves with the picture's centre but does not turn with it.
 
 ### Monologue and winning
 
-- **F02-R13** When the arm has withdrawn after nudge 1, 4, 7, 10 or 13, the matching monologue card ([F03](F03-cards.md), TX-05 to TX-09) is shown, each once per level, never after the winning nudge. If a tap calls the arm back before it has withdrawn, the card waits until the arm next withdraws; a card still waiting when the winning nudge lands is not shown. (The spike skipped such a card; the owner decides in OQ-04.)
-- **F02-R14** From the winning nudge on, taps are ignored, so nothing can knock the picture off level again. When the winning swing has settled, the cut begins (FL-05): the level music stops, and the level stays on screen for 1.4 s with Robert Ford aiming wherever he stands; then the screen is black until the win card at 2.6 s ([F04](F04-ending.md)).
-- **F02-R15** While a card is shown, the picture keeps settling, so it rests on its target when the level comes back.
+- **F02-R13** Withdrawn (P02), with the monologue cards' words (TX-05 to TX-09). When the arm had withdrawn after nudge 1, 4, 7, 10 or 13, the matching monologue card ([F03](F03-cards.md), TX-05 to TX-09) is shown, each once per level, never after the winning nudge. If a tap calls the arm back before it has withdrawn, the card waits until the arm next withdraws; a card still waiting when the winning nudge lands is not shown. (The spike skipped such a card; the owner decides in OQ-04.)
+- **F02-R14** From the winning nudge on, taps are ignored, so nothing can knock the picture off level again. When the winning swing has settled, the level stays on screen, level, for 1.4 s, then the level's outro cut scene starts (F02-R17).
+- **F02-R15** Withdrawn (P02), with the cards: the picture kept settling under a card.
+
+## Intro cut scene
+
+- **F02-R16** Before the level, every time it starts (from START, from the level picker, or straight on from the level before it), its intro cut scene plays ([F03](F03-cards.md)): a title card with TX-23, then an animated shot labelled TX-24. Then the level starts, fresh: a new starting tilt and a new winning nudge.
+
+## Outro cut scene
+
+- **F02-R17** After the level (F02-R14), its outro cut scene plays: an animated shot labelled TX-25, then a title card with TX-26.
+- **F02-R18** After the outro, play goes straight on to the next level's intro (FL-23). The picture level is the last level (FL-22), so the final cut scenes follow it ([F04](F04-ending.md)).
 
 ## Acceptance criteria
 
@@ -65,10 +78,12 @@ The game's one level: a crooked picture of a horse in a gilt frame. The player t
 - **F02-AC4** Given the arm is reaching or pressing, when the player taps, then nothing changes.
 - **F02-AC5** Given the winning nudge is k (14 to 19), then nudges before k never rest level and nudge k rests exactly level.
 - **F02-AC6** Given a nudge, then 2.4 s later the tilt equals its target.
-- **F02-AC7** Given the Ford loop, then at each table time he is at that row's x and pose, and the loop repeats every 34 s.
-- **F02-AC8** Given nudges 1, 4, 7, 10 and 13, then each opens its card once, after the arm has withdrawn.
-- **F02-AC9** Given the winning swing has settled, then the cut starts, taps are ignored, and the level music stops.
+- **F02-AC7** Withdrawn (P02). Given the Ford loop, then at each table time he is at that row's x and pose, and the loop repeats every 34 s.
+- **F02-AC8** Withdrawn (P02), with F02-R13.
+- **F02-AC9** Given the winning swing has settled, then taps are ignored, and 1.4 s later the outro cut scene starts.
+- **F02-AC10** Given the level picked in the picker or started from START, then its intro plays before it, and each start is a fresh level.
+- **F02-AC11** Given the outro has ended, then the final cut scenes start.
 
 ## Not in this feature
 
-The cards' look and timing ([F03](F03-cards.md)); what follows the cut ([F04](F04-ending.md)); the exact pixels ([03-art-direction.md](../03-art-direction.md)).
+How cut scenes look and are skipped ([F03](F03-cards.md)); the final cut scenes and the credits ([F04](F04-ending.md)); the exact pixels ([03-art-direction.md](../03-art-direction.md)); the level's real look, cards and music (its own level pass).

@@ -1,6 +1,6 @@
 # ADR-0005 Landscape screen
 
-Status: Accepted (2026-12-06, by the owner): the game is landscape. The screen size below is proposed with it; the owner may change it.
+Status: Accepted (2026-12-06, by the owner): the game is landscape. The screen size below is proposed with it; the owner may change it. Built in P02 ([P02-W1](../passes/P02-game-frame.md)); the upright view is [06-architecture.md](../06-architecture.md) A-02.
 
 ## Context
 

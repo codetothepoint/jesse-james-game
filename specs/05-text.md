@@ -1,101 +1,81 @@
 # Text
 
-Status: Draft (P01). The P01 entries leave the game in P02 (nothing from the POC ships, the owner, 2026-12-06); the frame's own words come in [P03](passes/P03-look-and-sound.md) and each level's in its level pass.
+Status: Draft (P01; P01's words withdrawn and the frame's placeholder words added in P02)
 
 Every word the game shows, exactly. A blank line inside an entry is a blank line on screen. Code reads these from one place (`app/src/game/text.ts`); a change starts here.
 
-## Title ([F01](features/F01-title.md))
+Apart from the game's name (TX-01, the owner's), every word below is a **placeholder** ([P02](passes/P02-game-frame.md), Plumbing only): it labels what goes where, so the frame can be played. The frame's real words come in [P03](passes/P03-look-and-sound.md), and each level's in its level pass.
 
-- **TX-01** Name, two lines: `Jesse James` / `Adventures` (OQ-02).
-- **TX-02** `TAP TO BEGIN`
-- **TX-03** `1 PLAYER`
+## Withdrawn
 
-## Picture level ([F02](features/F02-picture-level.md))
+- **TX-02** to **TX-14**: Withdrawn (P02). P01's words, all from the spike: the title's "TAP TO BEGIN" and "1 PLAYER", the level's "TAP THE PICTURE", the five monologue cards, the win card, "YOU WIN THE GAME", the credits roll, "The End" and "TAP TO PLAY AGAIN". The owner wants nothing from the POC in the game (2026-12-06). They are in the history and in `docs/prior-art/spike/`.
 
-- **TX-04** `TAP THE PICTURE`
+## The game's name
 
-Monologue cards ([F03](features/F03-cards.md)), by the nudge after which each appears:
+- **TX-01** Name: `Jesse James Adventures` (OQ-02). On the main menu, on one line ([F13](features/F13-main-menu.md)).
 
-- **TX-05** (nudge 1)
-  ```
-  It has been crooked
-  as long as I have
-  lived in this house.
-  ```
-- **TX-06** (nudge 4)
-  ```
-  The horse does not know it is crooked.
+## Intro ([F12](features/F12-intro.md))
 
-  I have known it
-  for some time.
+- **TX-15** Animated shot: `Intro: animation (placeholder)`
+- **TX-16** Title card:
   ```
-- **TX-07** (nudge 7)
-  ```
-  A man takes off his guns
-  and the room feels larger.
+  Intro
 
-  Or smaller.
+  A title card (placeholder)
   ```
-- **TX-08** (nudge 10)
-  ```
-  Someone is in the glass.
 
-  Someone is always
-  in the glass.
+## Main menu and level picker ([F13](features/F13-main-menu.md))
+
+- **TX-17** `START`
+- **TX-18** `LEVELS` (the menu button and the picker's heading)
+- **TX-19** `CREDITS`
+- **TX-20** `MUSIC: ON`
+- **TX-21** `MUSIC: OFF`
+- **TX-27** The stand-in picture level's button: `The picture (stand-in)`
+- **TX-28** `BACK`
+
+## The stand-in picture level ([F02](features/F02-picture-level.md))
+
+- **TX-22** Hint: `Tap the picture to level it`
+- **TX-23** Intro title card:
   ```
-- **TX-09** (nudge 13)
+  The picture
+
+  Intro card (placeholder)
   ```
-  If I can fix this one thing,
-  I can rest.
+- **TX-24** Intro animated shot: `Picture intro: animation (placeholder)`
+- **TX-25** Outro animated shot: `Picture outro: animation (placeholder)`
+- **TX-26** Outro title card:
+  ```
+  The picture
+
+  Outro card (placeholder)
   ```
 
 ## Ending ([F04](features/F04-ending.md))
 
-- **TX-10** Win card:
+- **TX-29** First final cut scene, animated shot: `Final scene 1: animation (placeholder)`
+- **TX-30** First final cut scene, title card:
   ```
-  It hangs true.
+  Final scene 1
 
-  Everything is
-  where it should be.
+  A title card (placeholder)
   ```
-- **TX-11** `YOU WIN THE GAME`
-- **TX-12** Credits roll, one line each. *(gilt)* lines are in gilt, *(heading)* lines are headings, others are names; `–` is a blank line.
+- **TX-31** Second final cut scene, animated shot: `Final scene 2: animation (placeholder)`
+- **TX-32** Second final cut scene, title card:
+  ```
+  Final scene 2
 
-  | Line | Kind |
-  |---|---|
-  | Thank you for playing. | gilt |
-  | – | |
-  | PICTURE STRAIGHTENING | heading |
-  | Jesse | name |
-  | – | |
-  | STANDING BEHIND YOU | heading |
-  | Robert Ford | name |
-  | – | |
-  | SITTING DOWN, BRIEFLY | heading |
-  | Robert Ford | name |
-  | – | |
-  | THE HORSE | heading |
-  | The Horse | name |
-  | – | |
-  | THE SOFA | heading |
-  | Itself | name |
-  | – | |
-  | NAIL | heading |
-  | One (1) Nail | name |
-  | – | |
-  | DUST | heading |
-  | Courtesy of Missouri | name |
-  | – | |
-  | LEVEL DESIGN | heading |
-  | Gravity | name |
-  | – | |
-  | – | |
-  | No pictures were harmed. | gilt |
-  | – | |
-  | – | |
-  | The End | gilt |
+  A title card (placeholder)
+  ```
+- **TX-33** Credits roll, one line each:
+  ```
+  Credits (placeholder)
 
-- **TX-13** `The End`
-- **TX-14** `TAP TO PLAY AGAIN`
+  Jesse James Adventures
 
-All of this text is from the spike, which the owner approved, except TX-01, his chosen name, which replaces the film's title and the line "THE VIDEO GAME" on the spike's title screen.
+  The real credits come later.
+
+  The end
+  ```
+- **TX-34** Under the held roll: `Tap to go back to the menu`

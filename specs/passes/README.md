@@ -8,7 +8,7 @@ A pass file (from the [pass template](../templates/pass.md)) holds the goal, the
 |---|---|---|
 | [P00](P00-scaffold.md) | Scaffold: layout, tooling, workflow; an installable placeholder | Done |
 | [P01](P01-walking-skeleton.md) | Walking skeleton: every piece of the spike, specified and built fresh in the app, playing end to end | In progress |
-| [P02](P02-game-frame.md) | Landscape first ([ADR-0005](../adr/0005-landscape.md)), then the game's frame as plumbing with placeholders: intro, main menu with music toggle, level picker, cut scenes and title cards, skipping, play-through, final cut scenes and credits. The picture level is a stand-in; nothing from the POC ships | Proposed |
+| [P02](P02-game-frame.md) | Landscape first ([ADR-0005](../adr/0005-landscape.md)), then the game's frame as plumbing with placeholders: intro, main menu with music toggle, level picker, cut scenes and title cards, skipping, play-through, final cut scenes and credits. The picture level is a stand-in; nothing from the POC ships but its two pieces of music | In progress |
 | [P03](P03-look-and-sound.md) | The game's look and sound, decided with the owner: title card fonts, palette, art style, the main theme and how each level's music takes it up. Its result is the style spec every level pass follows | Proposed; needs the owner ([OQ-17](../open-questions.md)) |
 | P04 and on | One level each, the stakeout first, in the order the owner picks them ([OQ-06](../open-questions.md)), as [a level pass](#a-level-pass) | – |
 
@@ -20,7 +20,7 @@ Then (2026-12-06): "I don't want anything from the POC in the game. For now, the
 
 So the game is built in three kinds of pass:
 
-1. **The frame (P02), once.** Everything around the levels that every level relies on, as working plumbing with placeholders: the intro, the main menu and its music toggle, the level picker, cut scenes and title cards, tap-to-skip, play going straight on, the final cut scenes and the credits ([02-game-flow.md](../02-game-flow.md), The whole game). The picture level is a stand-in, so the frame can be played end to end on the phone. Nothing from the POC ships.
+1. **The frame (P02), once.** Everything around the levels that every level relies on, as working plumbing with placeholders: the intro, the main menu and its music toggle, the level picker, cut scenes and title cards, tap-to-skip, play going straight on, the final cut scenes and the credits ([02-game-flow.md](../02-game-flow.md), The whole game). The picture level is a stand-in, so the frame can be played end to end on the phone. Nothing from the POC ships except its two pieces of music, which the owner kept ("Those are good", 2026-12-06).
 2. **Look and sound (P03), once.** Decided with the owner: title card fonts, palette, art style, the main theme, and how each level's music takes it up. It becomes the style spec, and the frame's placeholders are replaced.
 3. **A level pass, once per level, from P04.** One new level, whole, with everything that comes with it, built to the style spec. The stakeout comes first. Each one ends with the new level playable from the level picker on the phone. The picture level gets its real version in its own level pass, like any other.
 

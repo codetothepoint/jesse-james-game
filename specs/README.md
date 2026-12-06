@@ -12,14 +12,14 @@ Read top to bottom. Lower rows build on higher ones.
 |---|---|---|---|
 | 0 | [00-vision.md](00-vision.md) | What the game is, the feeling it aims for, what is out of scope | Draft (P01) |
 | 0 | [01-design-rules.md](01-design-rules.md) | What the game must never do; tone and pillars. Overrides everything below | Draft (P01) |
-| 1 | [02-game-flow.md](02-game-flow.md) | The whole game's structure (intro, main menu, levels, cut scenes, ending), the levels in order, and how the player moves between screens | Draft (P01; whole game added) |
-| 2 | [features/](features/README.md) | One file per scene or mechanic: requirements and acceptance criteria | Draft (P01) |
-| 2 | [03-art-direction.md](03-art-direction.md) | Palette, pixel rules, type, motion | Draft (P01) |
-| 2 | [04-audio.md](04-audio.md) | Music and sound: pieces, moods, when each plays | Draft (P01) |
-| 2 | [05-text.md](05-text.md) | Every word the game shows | Draft (P01) |
-| 3 | `06-architecture.md` | Stack-neutral constraints: loop, input, storage, offline, performance | Planned |
+| 1 | [02-game-flow.md](02-game-flow.md) | The whole game's structure (intro, main menu, levels, cut scenes, ending), the levels in order, and how the player moves between screens | Draft (P01; whole game added; frame built in P02) |
+| 2 | [features/](features/README.md) | One file per scene or mechanic: requirements and acceptance criteria | Draft (P01, P02) |
+| 2 | [03-art-direction.md](03-art-direction.md) | Palette, pixel rules, type, motion; in P02, the placeholders | Draft (P02) |
+| 2 | [04-audio.md](04-audio.md) | Music and sound: pieces, moods, when each plays | Draft (P02) |
+| 2 | [05-text.md](05-text.md) | Every word the game shows; in P02, placeholders | Draft (P02) |
+| 3 | [06-architecture.md](06-architecture.md) | Stack-neutral constraints: storage, the screen on the phone; later loop, input, offline, performance | Draft (P02) |
 | 3 | [adr/](adr/README.md) | Decisions and their status | 2 proposed, 2 accepted, 1 superseded |
-| 4 | [passes/](passes/README.md) | The build plan: what each pass delivers and its work items; how a level is added | P01 in progress, P02 and P03 proposed |
+| 4 | [passes/](passes/README.md) | The build plan: what each pass delivers and its work items; how a level is added | P01 in progress, P02 in progress, P03 proposed |
 | – | [open-questions.md](open-questions.md) | Questions that need the owner's answer | Open |
 | – | [templates/](templates/README.md) | Skeletons for new spec documents | Ready |
 
@@ -29,7 +29,7 @@ Read top to bottom. Lower rows build on higher ones.
 - **Keywords.** "Must" is required. "Should" is expected unless a stated reason prevents it. "May" is optional.
 - **Acceptance criteria** use Given / When / Then and are written to become automated tests. Tests are named with the ID they cover.
 - **Status line.** Every document starts with `Status:` and one word from the list for its kind:
-  - spec documents (vision, design rules, flow, features, art, audio, text, architecture): Draft, Reviewed (by the owner), or Accepted. Only Reviewed or Accepted text may be built; a pass may build Draft text the owner has approved in its pass file.
+  - spec documents (vision, design rules, flow, features, art, audio, text, architecture): Draft, Reviewed (by the owner), Accepted, or Withdrawn (a feature replaced by others; its IDs are kept). Only Reviewed or Accepted text may be built; a pass may build Draft text the owner has approved in its pass file.
   - passes: Proposed (an outline), Planned (work items written and approved), In progress, or Done.
   - ADRs: Proposed, Accepted (with the date and who accepted it), or Superseded by a later ADR.
   - open questions: each entry is Open until answered, then Answered with the answer and where it landed.

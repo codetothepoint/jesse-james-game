@@ -1,8 +1,8 @@
 # Game flow
 
-Status: Draft (P01; the whole game's structure added 2026-12-06 from the owner's description)
+Status: Draft (P01; the whole game's structure added 2026-12-06 from the owner's description; Built so far rewritten for the frame in P02)
 
-The screens and how the player moves between them. Every screen is drawn into the game's framebuffer: landscape from P02 on (G-06, [ADR-0005](adr/0005-landscape.md)), 180 x 320 portrait in the P01 build. The only input is a tap (G-03).
+The screens and how the player moves between them. Every screen is drawn into the game's 320 x 180 landscape framebuffer (G-06, [ADR-0005](adr/0005-landscape.md)). The only input is a tap (G-03).
 
 This document has two parts. [The whole game](#the-whole-game) is the structure the owner set out on 2026-12-06: the finished game, built over many passes. [Built so far](#built-so-far) is the flow the game has today. Each rule in the first part names the pass that builds it; until then the game does not meet it, and that is expected. When a pass builds a rule, it moves the matching rows into the second part.
 
@@ -46,31 +46,28 @@ The game's levels, in game order (FL-15). A level gets a row here when the owner
 | LV-06 | Ed Miller's shack (the fifth level) | Jesse looks around Ed Miller's cluttered shack while Ed, pale with fear, tidies; Jesse offers to take him to town for dinner | [F08](features/F08-level-ed-miller.md) | Its own level pass, after P03 | Picked 2026-12-06; intro undecided ([OQ-13](open-questions.md)) |
 | LV-07 | The frozen lake (the sixth level; order to confirm) | Jesse fires into a frozen lake; the player is the fish beneath | [F09](features/F09-level-frozen-lake.md) | Its own level pass, after P03 | Picked 2026-12-06; intro and outro undecided ([OQ-14](open-questions.md)) |
 | LV-08 | The shoe box (the seventh level; order to confirm) | Bob Ford's box of Jesse James keepsakes, hidden under his bed | [F10](features/F10-level-shoe-box.md) | Its own level pass, after P03 | Picked 2026-12-06; intro and outro undecided ([OQ-14](open-questions.md)) |
-| LV-01 | Straightening the picture | Jesse straightens a picture while Robert Ford, reflected in its glass, aims at his back | [F02](features/F02-picture-level.md) | P01; a stand-in from P02; its real version in its own level pass | Built, without its own intro and outro; a placeholder (the owner, 2026-12-06) |
+| LV-01 | Straightening the picture | Jesse straightens a picture while Robert Ford, reflected in its glass, aims at his back | [F02](features/F02-picture-level.md) | P01; a stand-in from P02; its real version in its own level pass | Built as a stand-in, with placeholder intro and outro (the owner, 2026-12-06: "just a placeholder"). The only level in the picker until the level passes |
 | LV-09 | The telegraph (after the picture level; order to confirm) | After the assassination, the news that Jesse is dead goes out by telegraph; the player is the operator | [F11](features/F11-level-telegraph.md) | Its own level pass, after P03 | Picked 2026-12-06; place and cut scenes undecided ([OQ-16](open-questions.md)) |
 
 ## Built so far
 
-The flow the game has today (P01): the picture level on its own, between a title and the credits.
+The flow the game has from P02: the frame, with the stand-in picture level as its one level. FL-11 to FL-13, FL-17 to FL-19, FL-22 and FL-23 above are built; the moves below fill in the rest. Every screen is a placeholder ([P02](passes/P02-game-frame.md), Plumbing only).
 
 ```
-Title --tap--> Picture level <--> Monologue card
-                    |
-             winning nudge settles
-                    v
-                 The cut --> Win card --> Credits (ending on The End) --tap--> Title
+Intro --> Main menu --START--> Picture intro > Picture level > Picture outro > Final cut scenes > Credits --tap--> Main menu
+            |  ^  |                 ^
+            |  |  +--LEVELS--> Level picker --pick--+
+            |  |                    |
+            |  +-------BACK---------+
+            +--CREDITS--> Credits --tap--> Main menu
 ```
 
 | ID | From | To | When | Spec |
 |---|---|---|---|---|
-| FL-01 | Start | Title | The game opens | [F01](features/F01-title.md) |
-| FL-02 | Title | Picture level | Any tap | [F01](features/F01-title.md) |
-| FL-03 | Picture level | Monologue card | After certain nudges | [F02](features/F02-picture-level.md), [F03](features/F03-cards.md) |
-| FL-04 | Monologue card | Picture level | Its time is up, or a tap once it can be dismissed | [F03](features/F03-cards.md) |
-| FL-05 | Picture level | The cut | The winning nudge's swing settles | [F02](features/F02-picture-level.md) |
-| FL-06 | The cut | Win card | 2.6 s after the cut starts | [F04](features/F04-ending.md) |
-| FL-07 | Win card | Credits | A tap once allowed, or on its own | [F04](features/F04-ending.md) |
-| FL-08 | Credits | Title | A tap once allowed | [F04](features/F04-ending.md) |
+| FL-24 | Main menu | Credits | CREDITS is tapped. The final cut scenes do not play first | [F13](features/F13-main-menu.md), [F04](features/F04-ending.md) |
+| FL-25 | Credits | Main menu | A tap once the guard is over, however the credits were reached. The intro does not play again | [F04](features/F04-ending.md) |
+| FL-26 | Level picker | Main menu | BACK is tapped | [F13](features/F13-main-menu.md) |
+| FL-27 | Main menu, level picker | – | A tap in a screen's first 0.5 s is ignored, as on a card (FL-18), so the tap that ended the screen before cannot press a button | [F13](features/F13-main-menu.md) |
 
-- **FL-09** Going back to the title starts a fresh level: a new starting tilt, a new winning nudge, no cards shown yet.
-- **FL-10** Music follows the screen ([04-audio.md](04-audio.md)): the level piece from the first tap on the title until the cut, the credits piece through the credits, silence elsewhere.
+- **FL-01 to FL-10** Withdrawn in P02: the P01 flow (title, picture level, monologue cards, the cut, win card, credits, title).
+- Every start of a level, from START or the picker, is a fresh level: a new starting tilt and a new winning nudge ([F02](features/F02-picture-level.md)).
