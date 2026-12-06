@@ -61,8 +61,12 @@ function withSound(action: () => void): void {
   }
 }
 
+// A-03: a new version takes over only at a quiet moment, so the service worker hears every tap.
+const noteTap = registerServiceWorker(() => game.screen === 'menu')
+
 fitToWindow(presenter, SCREEN, integerScale)
 onTap(canvas, SCREEN, (x, y) => {
+  noteTap()
   game.tap(x, y)
   withSound(() => {
     music.unlock() // AU-07: the tap is the gesture that lets sound play
@@ -88,4 +92,3 @@ startLoop({
     renderSomeMusic()
   },
 })
-registerServiceWorker()
