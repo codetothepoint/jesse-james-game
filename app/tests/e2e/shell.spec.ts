@@ -46,7 +46,7 @@ test('F12-AC3 F13-AC2 F02-R5 through the intro and menu; a tap lands under the f
   await startLevel(page)
   await tapPastGuard(page, 1, 1) // the level's intro card
   await tapPastGuard(page, 1, 1) // its animated shot: the level starts
-  await page.clock.runFor(200)
+  await page.clock.runFor(600) // past the level's own guard (FL-27)
   // AR-15 F02-R5: the arm's white fingertip reaches the tapped game pixel in 0.32 s and holds it.
   const target = { x: 20, y: 40 }
   await tapAt(page, target.x, target.y)

@@ -22,7 +22,7 @@ The last level (FL-22): a crooked picture. The player taps it to straighten it; 
 
 ### Your arm
 
-- **F02-R5** A tap anywhere sends your arm (AR-15: a line from off-screen at (340, 200), the bottom right, ending in a fingertip) to the tapped point: it reaches over 0.32 s, easing out; presses for 0.18 s; then withdraws over 0.5 s.
+- **F02-R5** A tap anywhere sends your arm (AR-15: a line from off-screen at (340, 200), the bottom right, ending in a fingertip) to the tapped point: it reaches over 0.32 s, easing out; presses for 0.18 s; then withdraws over 0.5 s. A tap in the level's first 0.5 s sends nothing (FL-27), so a quick second tap that ended the intro's last shot does not also send the arm.
 - **F02-R6** A tap while the arm is reaching or pressing is ignored. A tap while it withdraws starts a new reach from where the fingertip is.
 - **F02-R7** The press nudges the picture only if the tapped point was on the picture at the moment of the tap, as in the spike: inside its frame, turned with it, or within 4 px of the frame's edge.
 

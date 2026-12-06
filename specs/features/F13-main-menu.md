@@ -18,7 +18,7 @@ The main menu replaces P01's title screen and follows the intro (FL-12). From it
 
 ## Level picker
 
-- **F13-R8** The picker shows LEVELS (TX-18) centred with its top at y = 8, a BACK button (TX-28) 64 x 20 px with its top-left corner at (8, 8), and one button for each built level, in game order (FL-13, FL-15), every one open. Level buttons are 200 x 20 px, centred across the screen, with their tops at y = 40, 66, 92, 118 and 144, room for five. In P02 there is one: the stand-in picture level (TX-27).
+- **F13-R8** The picker shows LEVELS (TX-18) centred with its top at y = 8, a BACK button (TX-28) 64 x 20 px with its top-left corner at (8, 8), and one button for each built level, in game order (FL-13, FL-15), every one open. Level buttons are 200 x 20 px, centred across the screen, with their tops at y = 40, 66, 92, 118 and 144, room for five. In P02 there is one: the stand-in picture level (TX-27). A level's name fits its button: at most 24 characters (192 px).
 - **F13-R9** Tapping a level plays its intro cut scene, then the level, and play goes straight on from there, wherever it started (FL-13, FL-23). BACK opens the main menu (FL-26). As on the menu, a tap in the picker's first 0.5 s presses nothing (FL-27).
 
 ## Acceptance criteria

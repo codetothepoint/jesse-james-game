@@ -1,6 +1,6 @@
 // Draws the placeholder app icons with the game's own framebuffer and writes them to public/icons/.
 // Run: npm run icons. The art is drawn on a 64x64 grid and enlarged by whole numbers, so the icons
-// keep hard pixel edges. Placeholder until the icon is specified (specs/open-questions.md).
+// keep hard pixel edges. Placeholder until P03 settles the icon (specs/open-questions.md OQ-17).
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,28 +13,23 @@ const GRID = 64
 const outDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'icons')
 
 function drawArt(): Framebuffer {
+  // AR-14: the placeholder icon in the placeholder colours, a light grey crooked frame on black.
   const fb = new Framebuffer(GRID, GRID)
-  const top = hex('#2b2118')
-  const bottom = hex(APP.backgroundColor)
-  for (let y = 0; y < GRID; y += 1) {
-    for (let x = 0; x < GRID; x += 1) {
-      fb.dither(x, y, top, bottom, y / (GRID - 1))
-    }
-  }
+  fb.clear(hex(APP.backgroundColor))
   // A crooked frame inside the maskable safe zone (the central 80% circle).
-  const gold = hex('#f0d070')
+  const frame = hex('#c0c0c0')
   for (let i = 0; i < 30; i += 1) {
     const tilt = Math.round(i / 10)
-    fb.set(17 + i, 22 + tilt, gold)
-    fb.set(17 + i, 23 + tilt, gold)
-    fb.set(17 + i, 40 + tilt, gold)
-    fb.set(17 + i, 41 + tilt, gold)
+    fb.set(17 + i, 22 + tilt, frame)
+    fb.set(17 + i, 23 + tilt, frame)
+    fb.set(17 + i, 40 + tilt, frame)
+    fb.set(17 + i, 41 + tilt, frame)
   }
   for (let j = 0; j < 20; j += 1) {
-    fb.set(17, 22 + j, gold)
-    fb.set(18, 22 + j, gold)
-    fb.set(45, 24 + j, gold)
-    fb.set(46, 24 + j, gold)
+    fb.set(17, 22 + j, frame)
+    fb.set(18, 22 + j, frame)
+    fb.set(45, 24 + j, frame)
+    fb.set(46, 24 + j, frame)
   }
   return fb
 }

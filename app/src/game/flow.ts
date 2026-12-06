@@ -169,6 +169,7 @@ export class Game implements Scene {
         return
       }
       case 'level':
+        if (this.since < GUARD - EPSILON) return // FL-27, F02-R5
         this.level.tap(x, y)
         return
       case 'credits':

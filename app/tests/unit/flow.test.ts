@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { Framebuffer } from '../../src/engine/framebuffer.ts'
 import { seeded } from '../../src/engine/random.ts'
-import { WHITE } from '../../src/game/colors.ts'
+import { BLACK, DARK, GREY, LIGHT, WHITE } from '../../src/game/colors.ts'
 import { Game, LEVEL_HOLDS } from '../../src/game/flow.ts'
 import { FINAL_SCENES, INTRO, LEVEL_LIST } from '../../src/game/levels.ts'
 import {
@@ -14,8 +14,9 @@ import {
 } from '../../src/game/menu.ts'
 import { CREDITS_SPEED, creditsTop } from '../../src/game/screens.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
-import { ANIMATED_TIME, CARD_TIME, GUARD, shotTime } from '../../src/game/shots.ts'
+import { ANIMATED_TIME, animated, card, CARD_TIME, GUARD, shotTime } from '../../src/game/shots.ts'
 import { placement } from '../../src/game/stand-in.ts'
+import * as TEXT from '../../src/game/text.ts'
 import { CREDITS_ROLL, MUSIC_OFF, MUSIC_ON } from '../../src/game/text.ts'
 
 // P02-W2: the frame (specs/02-game-flow.md, F02, F04, F12, F13).
@@ -77,6 +78,32 @@ const whiteIn = (fb: Framebuffer, y0: number, y1: number): number => {
     for (let x = 0; x < WIDTH; x += 1) if (fb.get(x, y).join() === WHITE.join()) n += 1
   return n
 }
+
+describe('the numbers in the spec', () => {
+  it('FL-18 FL-27 F03-R9 the guard is 0.5 s; F02-R14 the level holds 1.4 s before its outro', () => {
+    expect(GUARD).toBe(0.5)
+    expect(LEVEL_HOLDS).toBe(1.4)
+  })
+
+  it('F12-R1 F02-R16 F02-R17 F04-R8 each cut scene has its own words, in order', () => {
+    expect(INTRO).toEqual([animated(TEXT.INTRO_SHOT), card(TEXT.INTRO_CARD)])
+    expect(LEVEL_LIST[0]?.name).toBe(TEXT.PICTURE_NAME)
+    expect(LEVEL_LIST[0]?.intro).toEqual([
+      card(TEXT.PICTURE_INTRO_CARD),
+      animated(TEXT.PICTURE_INTRO_SHOT),
+    ])
+    expect(LEVEL_LIST[0]?.outro).toEqual([
+      animated(TEXT.PICTURE_OUTRO_SHOT),
+      card(TEXT.PICTURE_OUTRO_CARD),
+    ])
+    expect(FINAL_SCENES).toEqual([
+      animated(TEXT.FINAL_1_SHOT),
+      card(TEXT.FINAL_1_CARD),
+      animated(TEXT.FINAL_2_SHOT),
+      card(TEXT.FINAL_2_CARD),
+    ])
+  })
+})
 
 describe('F12 the intro', () => {
   it('F12-AC1 the game opens on the intro, not the menu', () => {
@@ -207,6 +234,18 @@ describe('F02 the stand-in level and its cut scenes', () => {
     expect(game.level).not.toBe(before)
     expect(game.level.nudges).toBe(0)
     expect(Math.abs(game.level.tilt)).toBeGreaterThanOrEqual(7)
+    // Played through, back to the menu, and started again: another fresh level.
+    winLevel(game)
+    runUntil(game, 'credits')
+    game.update(GUARD)
+    game.tap(1, 1)
+    game.update(GUARD)
+    const played = game.level
+    press(game, 'start')
+    skipRun(game)
+    expect(game.level).not.toBe(played)
+    expect(game.level.nudges).toBe(0)
+    expect(game.level.won).toBe(false)
   })
 
   it('F02-R4 the hint shows until the first tap', () => {
@@ -217,6 +256,9 @@ describe('F02 the stand-in level and its cut scenes', () => {
     const fb = new Framebuffer(WIDTH, HEIGHT)
     game.draw(fb)
     expect(whiteIn(fb, 152, 172)).toBeGreaterThan(20)
+    game.tap(10, 10) // FL-27: in the level's first 0.5 s, nothing
+    expect(game.level.firstTap).toBeNull()
+    game.update(GUARD)
     game.tap(10, 10) // off the picture
     run(game, 1.2)
     game.draw(fb)
@@ -324,6 +366,50 @@ describe('F04 the credits', () => {
 })
 
 describe('the whole frame', () => {
+  it('AR-14 every screen is drawn in the five placeholder colours and nothing else', () => {
+    const allowed = new Set([BLACK, DARK, GREY, LIGHT, WHITE].map((c) => c.join()))
+    const fb = new Framebuffer(WIDTH, HEIGHT)
+    const check = (game: Game, label: string): void => {
+      game.draw(fb)
+      for (let y = 0; y < HEIGHT; y += 1)
+        for (let x = 0; x < WIDTH; x += 1) {
+          const c = fb.get(x, y).join()
+          if (!allowed.has(c)) expect(`${label} (${String(x)}, ${String(y)}) ${c}`).toBe('')
+        }
+    }
+    const game = new Game(seeded(14), { musicOn: false })
+    check(game, 'intro shot')
+    game.update(2)
+    check(game, 'intro shot moving')
+    game.update(GUARD)
+    game.tap(1, 1)
+    check(game, 'intro card')
+    game.update(GUARD)
+    game.tap(1, 1)
+    game.update(GUARD)
+    check(game, 'menu, music off')
+    press(game, 'music')
+    check(game, 'menu, music on')
+    press(game, 'levels')
+    check(game, 'picker')
+    game.update(GUARD)
+    tapBox(game, levelButton(0))
+    skipRun(game)
+    check(game, 'level')
+    game.update(GUARD)
+    const p = placement(game.level.tilt)
+    game.tap(p.cx, p.cy)
+    for (let i = 0; i < 40; i += 1) {
+      game.update(STEP)
+      if (i % 8 === 0) check(game, `level, arm out ${String(i)}`)
+    }
+    winLevel(game)
+    runUntil(game, 'credits')
+    check(game, 'credits rising')
+    run(game, 12)
+    check(game, 'credits held')
+  })
+
   it('FL-11 to FL-27 plays from the intro through the credits and back to the menu', () => {
     const fb = new Framebuffer(WIDTH, HEIGHT)
     const game = new Game(seeded(13))

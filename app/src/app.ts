@@ -9,7 +9,7 @@ export const APP = {
   // ADR-0004: this repository's GitHub Pages path.
   basePath: '/jesse-james-game/',
   // Housing colour around the game screen; also the PWA theme and splash colour.
-  backgroundColor: '#0c0907',
+  backgroundColor: '#000000', // AR-14, A-02: the housing round the screen
 } as const
 
 // ADR-0005, specs/06-architecture.md A-02: the game draws into a fixed 320 x 180 landscape
