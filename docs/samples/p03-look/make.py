@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import scene
 import scene3
+import closeup
 import woodtype
 
 HERE = Path(__file__).resolve().parent
@@ -335,6 +336,21 @@ def round_three():
     body.append(f'<figure><img src="{data_uri(b)}" alt="The stakeout, round 3"><figcaption>The stakeout. Bob from behind in a '
                 'ragged top hat of about 1880; Frank kneeling in the brush at the lip of the Blue Cut, looking down at the track, '
                 'lit from the gap.</figcaption></figure>')
+    body.append('<h3>Jesse and Bob, close up (round 3b)</h3>'
+                '<p>Each head is now built as a solid (skull, jaw, cheekbones, brow, eye sockets, nose, lips, beard) and lit '
+                'by one hard light from the side, with real shadows from the nose, the brow and the hat brim, a rim of light '
+                'from behind and darkness in the hollows: a still from an old western, set on palette 2. Original faces, '
+                'not the actors\'.</p>')
+    for who, alt, cap in (
+            ("jesse", "Jesse James, close up",
+             "Jesse: a long lean face, deep-set heavy-lidded eyes, a short dark beard, the creased black felt hat "
+             "pulled low so the brim shades his brow. Lit hard from the left."),
+            ("bob", "Robert Ford, close up",
+             "Bob: younger and softer, raised brows, a day's stubble, a mop of hair under the ragged 1880 top hat, "
+             "the coat a size too big. Lit hard from the right, so the two face each other.")):
+        b = rgb_png(closeup.still(who).render(solid=closeup.SOLID))
+        (OUT / f"r3b-{who}.png").write_bytes(b)
+        body.append(f'<figure><img src="{data_uri(b)}" alt="{alt}"><figcaption>{cap}</figcaption></figure>')
     cv = scene3.cast()
     for name, x0 in (("JESSE JAMES", 24), ("ROBERT FORD", 176)):
         k = text_mask(FONTS[3], name)
@@ -342,9 +358,9 @@ def round_three():
         cv.fixed[164:164 + k.shape[0], x:x + k.shape[1]][k] = "W"
     b = rgb_png(cv.render(vignette=False, solid=scene3.SOLID_CAST))
     (OUT / "r3-cast.png").write_bytes(b)
-    body.append(f'<figure><img src="{data_uri(b)}" alt="Jesse and Bob, portraits, round 3"><figcaption>Original faces, modelled '
-                'and lit like a studio portrait. Jesse in a creased black felt hat, wing collar, black silk tie, waistcoat and '
-                'frock coat. Bob in his ragged top hat, a coat a size too big.</figcaption></figure>')
+    body.append(f'<details><summary>Round 3\'s portraits, replaced by the close-ups</summary>'
+                f'<figure><img src="{data_uri(b)}" alt="Jesse and Bob, portraits, round 3"><figcaption>Too cartoonish '
+                '(owner, 2026-12-06).</figcaption></figure></details>')
     refs = [
         ("TV Tropes, the film's page", "https://tvtropes.org/pmwiki/pmwiki.php/Film/TheAssassinationOfJesseJamesByTheCowardRobertFord",
          "in the film Bob wears a ragged top hat, so he keeps one."),
