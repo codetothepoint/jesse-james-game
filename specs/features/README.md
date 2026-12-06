@@ -2,7 +2,7 @@
 
 One file per scene or mechanic, named `Fnn-short-name.md`, made from the [feature template](../templates/feature.md). Each holds the requirements (`Fnn-Rn`) and acceptance criteria (`Fnn-ACn`) that tests cite.
 
-Each level from P02 on has one file, `Fnn-level-short-name.md`, made from the [level template](../templates/level.md): the level with its intro and outro cut scenes ([a level pass](../passes/README.md#a-level-pass)). The levels' order is in [02-game-flow.md](../02-game-flow.md), Levels.
+Each level has one file, `Fnn-level-short-name.md`, made from the [level template](../templates/level.md): the level with its intro and outro cut scenes ([a level pass](../passes/README.md#a-level-pass)). The levels' order is in [02-game-flow.md](../02-game-flow.md), Levels.
 
 | ID | Feature | Pass | Status |
 |---|---|---|---|
@@ -10,10 +10,10 @@ Each level from P02 on has one file, `Fnn-level-short-name.md`, made from the [l
 | [F02](F02-picture-level.md) | The picture level: tilt, arm, nudge, Ford in the glass, winning | P01 | Draft |
 | [F03](F03-cards.md) | Title cards: monologue and win card look and timing | P01 | Draft |
 | [F04](F04-ending.md) | Ending: the cut, win card, credits, The End | P01 | Draft |
-| [F05](F05-level-blue-cut.md) | Level LV-02, Blue Cut: stack the ties so Jesse can stop the train; its intro and outro | After P02 | Draft (recorded, not yet specified in full) |
-| [F06](F06-level-stakeout.md) | Level LV-03, the stakeout (first level): Bob steps toward Frank, avoiding twigs; its intro and outro | After P02 | Draft (recorded, not yet specified in full) |
-| [F07](F07-level-snow-burial.md) | Level LV-05, snow burial (fourth level): shovel snow over the body while the wind blows it away | After P02 | Draft (recorded, not yet specified in full) |
-| [F08](F08-level-ed-miller.md) | Level LV-06, Ed Miller's shack (fifth level): tidy up as Jesse looks around; the dinner offer | After P02 | Draft (recorded, not yet specified in full) |
-| [F09](F09-level-frozen-lake.md) | Level LV-07, the frozen lake: the fish slipping past slow bullets | After P02 | Draft (recorded, not yet specified in full) |
-| [F10](F10-level-shoe-box.md) | Level LV-08, the shoe box: fit the keepsakes in so the lid closes, then hide it | After P02 | Draft (recorded, not yet specified in full) |
-| [F11](F11-level-telegraph.md) | Level LV-09, the telegraph: tap out Bob Ford's message in Morse code | After P02 | Draft (recorded, not yet specified in full) |
+| [F05](F05-level-blue-cut.md) | Level LV-02, Blue Cut: stack the ties so Jesse can stop the train; its intro and outro | After P03 | Draft (recorded, not yet specified in full) |
+| [F06](F06-level-stakeout.md) | Level LV-03, the stakeout (first level): Bob steps toward Frank, avoiding twigs; its intro and outro | After P03 | Draft (recorded, not yet specified in full) |
+| [F07](F07-level-snow-burial.md) | Level LV-05, snow burial (fourth level): shovel snow over the body while the wind blows it away | After P03 | Draft (recorded, not yet specified in full) |
+| [F08](F08-level-ed-miller.md) | Level LV-06, Ed Miller's shack (fifth level): tidy up as Jesse looks around; the dinner offer | After P03 | Draft (recorded, not yet specified in full) |
+| [F09](F09-level-frozen-lake.md) | Level LV-07, the frozen lake: the fish slipping past slow bullets | After P03 | Draft (recorded, not yet specified in full) |
+| [F10](F10-level-shoe-box.md) | Level LV-08, the shoe box: fit the keepsakes in so the lid closes, then hide it | After P03 | Draft (recorded, not yet specified in full) |
+| [F11](F11-level-telegraph.md) | Level LV-09, the telegraph: tap out Bob Ford's message in Morse code | After P03 | Draft (recorded, not yet specified in full) |

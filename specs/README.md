@@ -19,7 +19,7 @@ Read top to bottom. Lower rows build on higher ones.
 | 2 | [05-text.md](05-text.md) | Every word the game shows | Draft (P01) |
 | 3 | `06-architecture.md` | Stack-neutral constraints: loop, input, storage, offline, performance | Planned |
 | 3 | [adr/](adr/README.md) | Decisions and their status | 2 proposed, 2 accepted, 1 superseded |
-| 4 | [passes/](passes/README.md) | The build plan: what each pass delivers and its work items; how a level is added | P01 in progress, P02 proposed |
+| 4 | [passes/](passes/README.md) | The build plan: what each pass delivers and its work items; how a level is added | P01 in progress, P02 and P03 proposed |
 | – | [open-questions.md](open-questions.md) | Questions that need the owner's answer | Open |
 | – | [templates/](templates/README.md) | Skeletons for new spec documents | Ready |
 

@@ -22,7 +22,7 @@ Each pass has a file in [specs/passes/](../specs/passes/README.md).
 
 ## A level at a time
 
-After the frame ([P02](../specs/passes/P02-game-frame.md)), the game grows one level per pass. Each level pass delivers the level whole, with its intro and outro cut scenes, their title cards, and the music for the level and its cut scenes, and adds the level to the main menu's level picker. The steps are in [specs/passes/README.md](../specs/passes/README.md#a-level-pass); the game's structure is in [specs/02-game-flow.md](../specs/02-game-flow.md#the-whole-game).
+After the frame ([P02](../specs/passes/P02-game-frame.md)) and the game's look and sound ([P03](../specs/passes/P03-look-and-sound.md)), the game grows one level per pass, built to P03's style spec. Each level pass delivers the level whole, with its intro and outro cut scenes, their title cards, and the music for the level and its cut scenes, and adds the level to the main menu's level picker. The steps are in [specs/passes/README.md](../specs/passes/README.md#a-level-pass); the game's structure is in [specs/02-game-flow.md](../specs/02-game-flow.md#the-whole-game).
 
 ## Commits and branches
 

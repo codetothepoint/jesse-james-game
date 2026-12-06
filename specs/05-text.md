@@ -1,6 +1,6 @@
 # Text
 
-Status: Draft (P01)
+Status: Draft (P01). The P01 entries leave the game in P02 (nothing from the POC ships, the owner, 2026-12-06); the frame's own words come in [P03](passes/P03-look-and-sound.md) and each level's in its level pass.
 
 Every word the game shows, exactly. A blank line inside an entry is a blank line on screen. Code reads these from one place (`app/src/game/text.ts`); a change starts here.
 

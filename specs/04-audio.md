@@ -1,6 +1,6 @@
 # Audio
 
-Status: Draft (P01; Across the game added 2026-12-06)
+Status: Draft (P01; Across the game added 2026-12-06). The P01 pieces below leave the game in P02 ([P02](passes/P02-game-frame.md), Plumbing only).
 
 ## The brief
 
@@ -17,7 +17,7 @@ The owner chose original 8-bit pieces over the film's own music (OQ-01), "as lon
 | AU-04 | *Dust on the Frame* | The picture level, from the first tap on the title until the cut; loops | D minor, 3/4, 64 beats a minute, 16 bars (Dm Bb F C Dm Gm Asus A, then Dm Bb F C Dm Gm A Dm). Music box and bass throughout, a clock tick on every beat; the lead enters for the second eight bars. Fades in over 0.4 s and out over its last 3 s |
 | AU-06 | *The Picture Hangs True* | The credits, once | D minor to D major, 4/4, 74 beats a minute, 12 bars (Dm F C Gm Bb F A Dm Bb C A D). Music box, a walking root-and-fifth bass, and the lead throughout, ending on D major. Fades in over 0.4 s and out over its last 3.5 s |
 
-Both are the spike's pieces (`docs/prior-art/spike/tools/music.py`), kept note for note.
+Both are the spike's pieces (`docs/prior-art/spike/tools/music.py`), kept note for note. They leave the game in P02: the owner wants nothing from the POC in the game (2026-12-06), and P02 plays a neutral placeholder until P03 brings the main theme.
 
 ## Playback
 
@@ -31,6 +31,6 @@ Both are the spike's pieces (`docs/prior-art/spike/tools/music.py`), kept note f
 
 The owner (2026-12-06): "Each level also have an original 8-bit soundtrack. There will be a main theme that runs through all the soundtracks." These rules describe the finished game ([02-game-flow.md](02-game-flow.md), The whole game); each names the pass that builds it.
 
-- **AU-11 Main theme.** One main theme, original and in the profile of AU-01, runs through every piece in the game: each piece states it, or a recognisable variation of it. Written in P02. *Dust on the Frame* and *The Picture Hangs True* were written before it, so they do not carry it yet; how they take it up is part of planning P02.
+- **AU-11 Main theme.** One main theme, original and in the profile of AU-01, runs through every piece in the game: each piece states it, or a recognisable variation of it. Written in [P03](passes/P03-look-and-sound.md), with the owner.
 - **AU-12 A soundtrack per level.** Every level has its own original 8-bit music, and its intro and outro cut scenes have music too. Whether the cut scenes get pieces of their own or share the level's is decided in that level's pass. Every new piece gets a row in [Pieces](#pieces). Built with each level.
 - **AU-13 Music toggle.** The main menu's music toggle (FL-12) turns all music off or back on. Proposed for P02: the game remembers the choice on the phone, under a `jjg-` name (G-07). Built in P02.

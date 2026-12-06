@@ -1,6 +1,6 @@
 # Art direction
 
-Status: Draft (P01). Only what the P01 scenes use.
+Status: Draft (P01). Only what the P01 scenes use. The owner (2026-12-06): "I don't want anything from the POC in the game." P02 takes this look out of the game and uses plain placeholders; [P03](passes/P03-look-and-sound.md) sets the game's own look with him and rewrites this document.
 
 The look is the [spike](../docs/prior-art/spike/README.md)'s, which the owner approved: its stills in `docs/prior-art/spike/stills/` are the visual reference for anything this document does not pin down. Every pixel is drawn from code (G-02).
 
