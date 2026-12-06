@@ -2,7 +2,7 @@
 
 Status: Draft. Recorded 2026-12-06 from the owner's description; the level's pass fills in the rest.
 
-A level and the two cut scenes around it ([02-game-flow.md](../02-game-flow.md), FL-16), from the [level template](../templates/level.md). Its place in the game is LV-02 in [02-game-flow.md](../02-game-flow.md), Levels: the game's first level.
+A level and the two cut scenes around it ([02-game-flow.md](../02-game-flow.md), FL-16), from the [level template](../templates/level.md). Its place in the game is LV-02 in [02-game-flow.md](../02-game-flow.md), Levels: after the stakeout (LV-03), and after the camp level if the owner keeps it ([OQ-06](../open-questions.md)). The owner first picked it as the first level, then moved the stakeout ahead of it (2026-12-06): "Isn't Bob approaching Frank before the train arrives?"
 
 The owner (2026-12-06): "Blue Cut train robbery: this is a perfect setting for the first level. But! Keeping in the spirit of this game, no action takes place. In this level, you stack railroad ties on the tracks. But, they keep tumbling off the pile. Your job is to stack them up so Jesse can stand atop the pile and hold the lantern. In the outro for the level, the train arrives at the pile of ties in the dark. It stops before hitting the pile and a title card declare you a winner because you stopped the train. I don't know what the intro should be."
 
@@ -18,7 +18,7 @@ The film's grand opening robbery, played the way this game plays everything: no 
 
 ## Intro cut scene
 
-Undecided: [OQ-11](../open-questions.md) holds two candidates. It is the first cut scene after the main menu's start, so it picks up from the game's intro (FL-11).
+Undecided ([OQ-11](../open-questions.md)). Bob's arrival is now the stakeout level (F06), so the remaining candidate is the gang waiting at the tracks in the dark until a whistle sounds in the distance. It picks up from the outro of the level before it (FL-16).
 
 ## The level
 
