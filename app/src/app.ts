@@ -12,8 +12,9 @@ export const APP = {
   backgroundColor: '#0c0907',
 } as const
 
-// ADR-0001: the game draws into a fixed portrait framebuffer, scaled up by whole numbers.
-export const SCREEN = { width: 180, height: 320 } as const
+// ADR-0005, specs/06-architecture.md A-02: the game draws into a fixed 320 x 180 landscape
+// framebuffer, scaled up by whole numbers.
+export const SCREEN = { width: 320, height: 180 } as const
 
 // File types the build may contain (ADR-0004 R-1). vite.config.ts precaches exactly these for offline
 // play, and tools/check-build-output.mjs refuses a build holding anything else. Add a type here,

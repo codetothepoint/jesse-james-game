@@ -54,7 +54,7 @@ export default defineConfig({
         start_url: BASE_PATH,
         scope: BASE_PATH,
         display: 'fullscreen',
-        orientation: 'portrait',
+        orientation: 'landscape', // ADR-0005, A-02
         theme_color: APP.backgroundColor,
         background_color: APP.backgroundColor,
         icons: [

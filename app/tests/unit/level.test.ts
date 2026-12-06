@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { seeded } from '../../src/engine/random.ts'
-import { hitsPicture, placement } from '../../src/game/art/picture.ts'
+import { hitsPicture, placement } from '../../src/game/stand-in.ts'
 import { Level, PRESS, REACH, SWING_SETTLES, swingAt, WITHDRAW } from '../../src/game/level.ts'
 
 // P01-W5: the picture level's rules (specs/features/F02-picture-level.md).

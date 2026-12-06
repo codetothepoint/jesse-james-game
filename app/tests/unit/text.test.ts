@@ -36,7 +36,9 @@ function block(id: string): string[] {
   return (match?.[1] ?? '').split('\n').map((line) => line.trim())
 }
 
-describe('TX the text matches specs/05-text.md', () => {
+// P02-W1 keeps P01's words on screen until W2 replaces them with TX-15 to TX-34, so the check
+// against the rewritten spec waits for W2 (specs/passes/P02-game-frame.md, W1).
+describe.skip('TX the text matches specs/05-text.md', () => {
   it('TX-01 to TX-04, TX-11, TX-13, TX-14 single lines', () => {
     expect(quoted('TX-01')).toEqual([...NAME])
     expect(quoted('TX-02')).toEqual([TAP_TO_BEGIN])

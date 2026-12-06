@@ -1,16 +1,14 @@
 import type { Framebuffer } from '../engine/framebuffer.ts'
 import { drawText } from '../engine/font.ts'
 import type { Random } from '../engine/random.ts'
-import { driftDust, makeDust, type Mote } from './art/dust.ts'
-import { fordAt } from './art/ford.ts'
-import { INK, PARCHMENT } from './art/palette.ts'
-import { drawParlour } from './art/parlour.ts'
 import { drawCard } from './card.ts'
-import { FONTS } from './fonts.ts'
+import { BLACK, WHITE } from './colors.ts'
+import { FONT } from './fonts.ts'
 import { Level } from './level.ts'
 import type { PieceName } from './music/index.ts'
 import type { Scene } from './scene.ts'
 import { creditsBottom, CREDITS_HOLD, drawCredits, drawTitle, drawWinCard } from './screens.ts'
+import { drawStandIn } from './stand-in.ts'
 import { WIDTH } from './screen.ts'
 import { MONOLOGUE, TAP_THE_PICTURE } from './text.ts'
 
@@ -27,7 +25,6 @@ export interface MusicCue {
 }
 
 // F03-R3, F03-R4
-export const CARD_FADE = 0.8
 export const CARD_STAYS = 10.8
 export const CARD_TAP_FROM = 2.4
 // F02-R14, FL-06
@@ -41,7 +38,6 @@ export const CREDITS_TAP_FROM = 3
 const LEVEL_VOLUME = 0.9
 const CARD_VOLUME = 0.45
 const CREDITS_VOLUME = 0.95
-const HINT_FADE = 0.5 // F02-R4
 
 export class Game implements Scene {
   screen: Screen = 'title' // FL-01
@@ -49,14 +45,12 @@ export class Game implements Scene {
   level: Level
   card: { readonly nudge: number } | null = null
   readonly #random: Random
-  readonly #dust: Mote[]
   #levelTakes = 0
   #creditsTakes = 0
   #titleTime = 0
 
   constructor(random: Random) {
     this.#random = random
-    this.#dust = makeDust(random)
     this.level = new Level(random)
   }
 
@@ -95,7 +89,6 @@ export class Game implements Scene {
 
   update(dt: number): void {
     this.since += dt
-    driftDust(this.#dust, dt, this.#random)
     switch (this.screen) {
       case 'title':
         this.#titleTime += dt
@@ -150,20 +143,17 @@ export class Game implements Scene {
   draw(fb: Framebuffer): void {
     switch (this.screen) {
       case 'title':
-        drawTitle(fb, this.#titleTime, this.#dust)
+        drawTitle(fb, this.#titleTime)
         return
       case 'level':
         this.#drawLevel(fb)
         return
-      case 'card': {
-        const k = this.since
-        const fade = Math.max(0, Math.min(1, k / CARD_FADE, (CARD_STAYS - k) / CARD_FADE))
-        drawCard(fb, MONOLOGUE[this.card?.nudge ?? 0] ?? [], fade)
+      case 'card':
+        drawCard(fb, MONOLOGUE[this.card?.nudge ?? 0] ?? [])
         return
-      }
       case 'cut':
         if (this.since < CUT_SHOWS_LEVEL) this.#drawLevel(fb, true)
-        else fb.clear(INK)
+        else fb.clear(BLACK)
         return
       case 'win':
         drawWinCard(fb, this.since)
@@ -179,22 +169,10 @@ export class Game implements Scene {
     return this.screen === 'credits' && creditsBottom(this.since) <= CREDITS_HOLD
   }
 
-  #drawLevel(fb: Framebuffer, aiming = false): void {
+  #drawLevel(fb: Framebuffer, settled = false): void {
     const level = this.level
-    const ford = fordAt(level.time)
-    drawParlour(fb, {
-      tilt: level.tilt,
-      ford: aiming ? { x: ford.x, pose: 'aim' } : ford,
-      seconds: level.time,
-      dust: this.#dust,
-      fingertip: aiming ? null : level.fingertip(),
-    })
-    if (aiming) return
-    // F02-R4: the hint pulses until the first tap, then fades out over 0.5 s.
-    const faded = level.firstTap === null ? 1 : 1 - (level.time - level.firstTap) / HINT_FADE
-    if (faded > 0) {
-      const alpha = faded * (0.6 + 0.4 * Math.sin(level.time * 3))
-      drawText(fb, FONTS.body, TAP_THE_PICTURE, WIDTH / 2, 286, PARCHMENT, 'center', alpha)
-    }
+    drawStandIn(fb, level.tilt, settled ? null : level.fingertip())
+    if (!settled && level.firstTap === null)
+      drawText(fb, FONT, TAP_THE_PICTURE, WIDTH / 2, 152, WHITE, 'center')
   }
 }

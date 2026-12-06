@@ -1,34 +1,33 @@
 import { describe, expect, it } from 'vitest'
 import { drawText, missingGlyphs, textWidth, wrapText } from '../../src/engine/font.ts'
 import { Framebuffer } from '../../src/engine/framebuffer.ts'
-import { BODY_FONT, CARD_FONT, SMALL_FONT } from '../../src/generated/fonts.ts'
+import { FONT } from '../../src/game/fonts.ts'
 
-// P01-W2: bitmap fonts (specs/03-art-direction.md AR-10).
+// P02-W1: the one stock face, VT323 at 20 px, 1-bit (specs/03-art-direction.md AR-13).
 
-const FONTS = { card: CARD_FONT, body: BODY_FONT, small: SMALL_FONT }
 const PRINTABLE = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('')
 
-describe('AR-10 bitmap fonts', () => {
-  for (const [name, font] of Object.entries(FONTS)) {
-    it(`AR-10 ${name} has every printable ASCII glyph, each inside its line`, () => {
-      expect(missingGlyphs(font, PRINTABLE)).toEqual([])
-      for (const [ch, [advance, , top, width, rows]] of Object.entries(font.glyphs)) {
-        expect(advance, ch).toBeGreaterThan(0)
-        expect(top + rows.length, ch).toBeLessThanOrEqual(font.height)
-        for (const row of rows) expect(row, ch).toBeLessThan(2 ** width)
-      }
-    })
-  }
-  it('AR-10 the card face is larger than the body face', () => {
-    expect(textWidth(CARD_FONT, 'The horse')).toBeGreaterThan(textWidth(BODY_FONT, 'The horse'))
+describe('AR-13 the stock font', () => {
+  it('AR-13 has every printable ASCII glyph, each inside its 20 px line', () => {
+    expect(FONT.height).toBe(20)
+    expect(missingGlyphs(FONT, PRINTABLE)).toEqual([])
+    for (const [ch, [advance, , top, width, rows]] of Object.entries(FONT.glyphs)) {
+      expect(advance, ch).toBeGreaterThan(0)
+      expect(top + rows.length, ch).toBeLessThanOrEqual(FONT.height)
+      for (const row of rows) expect(row, ch).toBeLessThan(2 ** width)
+    }
+  })
+  it('AR-13 every character is 8 px wide', () => {
+    for (const ch of PRINTABLE) expect(textWidth(FONT, ch), ch).toBe(8)
+    expect(textWidth(FONT, 'START')).toBe(40)
   })
 })
 
 describe('text drawing', () => {
   it('draws ink inside the measured box and centres on x', () => {
     const fb = new Framebuffer(120, 30)
-    const w = textWidth(BODY_FONT, 'Hello')
-    drawText(fb, BODY_FONT, 'Hello', 60, 4, [255, 255, 255], 'center')
+    const w = textWidth(FONT, 'Hello')
+    drawText(fb, FONT, 'Hello', 60, 4, [255, 255, 255], 'center')
     let minX = Infinity
     let maxX = -Infinity
     for (let y = 0; y < fb.height; y += 1) {
@@ -37,7 +36,7 @@ describe('text drawing', () => {
           minX = Math.min(minX, x)
           maxX = Math.max(maxX, x)
           expect(y).toBeGreaterThanOrEqual(4)
-          expect(y).toBeLessThan(4 + BODY_FONT.height)
+          expect(y).toBeLessThan(4 + FONT.height)
         }
       }
     }
@@ -45,9 +44,9 @@ describe('text drawing', () => {
     expect(maxX).toBeLessThan(Math.round(60 + w / 2) + 1)
   })
   it('wraps words greedily within the width', () => {
-    const lines = wrapText(CARD_FONT, 'The horse does not know it is crooked.', 150)
+    const lines = wrapText(FONT, 'The horse does not know it is crooked.', 150)
     expect(lines.length).toBeGreaterThan(1)
-    for (const line of lines) expect(textWidth(CARD_FONT, line)).toBeLessThanOrEqual(150)
+    for (const line of lines) expect(textWidth(FONT, line)).toBeLessThanOrEqual(150)
     expect(lines.join(' ')).toBe('The horse does not know it is crooked.')
   })
 })

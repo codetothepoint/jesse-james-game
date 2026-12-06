@@ -16,6 +16,6 @@ Each layer may import only what this table allows. Lint enforces every row (`esl
 | `app.ts`                          | Name, base path, colours, screen size and shipped file types. Read by the build config, tools, tests and scripts | Nothing                                                   |
 | `style.css`                       | The housing around the canvas                                                                                    | –                                                         |
 
-Binary assets live in [`app/assets/`](../assets/README.md), outside `src/`; only `platform/` loads them, by URL. In P01 the only ones are the font files, which do not ship: their glyph shapes go to `generated/`. The music is not a file: `game/music/` holds the scores and the game synthesises them at start-up (ADR-0003).
+Binary assets live in [`app/assets/`](../assets/README.md), outside `src/`; only `platform/` loads them, by URL. The only ones are the font files, which do not ship: their glyph shapes go to `generated/`. The music is not a file: `game/music/` holds the scores and the game synthesises them at start-up (ADR-0003).
 
 Why: game rules stay testable in Node without a browser, and the engine can be reused by asset scripts (`app/scripts/` draws the icons with it).

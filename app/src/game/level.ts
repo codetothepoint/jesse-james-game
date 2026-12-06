@@ -1,5 +1,5 @@
 import { between, type Random } from '../engine/random.ts'
-import { hitsPicture } from './art/picture.ts'
+import { ARM_REST, hitsPicture } from './stand-in.ts'
 import { MONOLOGUE } from './text.ts'
 
 // specs/features/F02-picture-level.md: the picture level's rules, with no drawing, so tests can
@@ -8,7 +8,7 @@ import { MONOLOGUE } from './text.ts'
 export const REACH = 0.32 // F02-R5
 export const PRESS = 0.18
 export const WITHDRAW = 0.5
-export const REST: readonly [number, number] = [190, 380] // off-screen, bottom right
+export const REST = ARM_REST // off-screen, bottom right (F02-R5)
 export const SWING_SETTLES = 2.4 // F02-R10
 const SWING_DECAY = 0.42
 const SWING_HZ = 1.05

@@ -1,10 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
 import { APP, SCREEN } from '../../src/app.ts'
-import { DIM_PARCHMENT, INK, RAMPS } from '../../src/game/art/palette.ts'
+import { BLACK, GREY, WHITE } from '../../src/game/colors.ts'
 
 // Pass 0 (specs/passes/P00-scaffold.md): the production build loads under the base path, draws into
 // the canvas at a whole-number scale, maps taps to the right game pixel, and is installable.
 // Pass 1 (specs/passes/P01-walking-skeleton.md): from the title into the level and through a card.
+// Pass 2, W1 (specs/passes/P02-game-frame.md): the same, held sideways, in placeholder shapes.
 
 const pixelAt = (page: Page, x: number, y: number) =>
   page
@@ -32,8 +33,15 @@ test('the game screen draws at a whole-number scale', async ({ page }) => {
   expect(Math.abs(devicePixelsPerGamePixel - Math.round(devicePixelsPerGamePixel))).toBeLessThan(
     0.01,
   )
-  // The first frame has been drawn (the canvas starts black).
-  await expect.poll(async () => (await pixelAt(page, 90, 10)).some((v) => v > 0)).toBe(true)
+  // The first frame has been drawn: something on the black screen is lit.
+  const lit = () =>
+    canvas.evaluate((el: HTMLCanvasElement) => {
+      const data = el.getContext('2d')?.getImageData(0, 0, el.width, el.height).data ?? []
+      for (let i = 0; i < data.length; i += 4)
+        if ((data[i] ?? 0) + (data[i + 1] ?? 0) + (data[i + 2] ?? 0) > 0) return true
+      return false
+    })
+  await expect.poll(lit).toBe(true)
 })
 
 // Taps game pixel (x, y) at its centre.
@@ -70,7 +78,7 @@ const blockAt = (page: Page, x: number, y: number, r: number) =>
     { x, y, r },
   )
 
-const isSkin = (c: number[]): boolean => RAMPS.skin.some((s) => s.every((v, i) => v === c[i]))
+const isWhite = (c: number[]): boolean => c.every((v, i) => v === WHITE[i])
 
 test('F01-AC2 a tap on the title starts the level; the next tap lands under the finger', async ({
   page,
@@ -78,11 +86,11 @@ test('F01-AC2 a tap on the title starts the level; the next tap lands under the 
   await openPaused(page)
   await tapAt(page, 150, 40) // the title: starts the level
   await page.clock.runFor(200)
-  // AR-09 F02-R5: the arm reaches the tapped game pixel in 0.32 s and holds it for the press.
+  // AR-15 F02-R5: the arm's white fingertip reaches the tapped game pixel in 0.32 s and holds it for the press.
   const target = { x: 20, y: 40 }
   await tapAt(page, target.x, target.y)
   await page.clock.runFor(340)
-  expect((await blockAt(page, target.x, target.y, 1)).some(isSkin)).toBe(true)
+  expect((await blockAt(page, target.x, target.y, 1)).every(isWhite)).toBe(true)
 })
 
 test('F02-AC8 F03-AC1 the first nudge opens the first monologue card; a tap closes it', async ({
@@ -91,17 +99,17 @@ test('F02-AC8 F03-AC1 the first nudge opens the first monologue card; a tap clos
   await openPaused(page)
   await tapAt(page, 150, 40) // the title
   await page.clock.runFor(200)
-  await tapAt(page, 90, 150) // the middle of the picture, whichever way it tilts
+  await tapAt(page, 160, 74) // the middle of the picture, whichever way it tilts
   await page.clock.runFor(1200) // reach, press, withdraw: the card opens
-  await page.clock.runFor(1200) // and fades in
-  // F03-R1: the card's outer rule, dim parchment on ink.
-  expect(await pixelAt(page, 10, 100)).toEqual([...DIM_PARCHMENT])
+  await page.clock.runFor(1200)
+  // AR-16: the card's grey rule, 8 px in, on black.
+  expect(await pixelAt(page, 8, 90)).toEqual([...GREY])
+  expect(await pixelAt(page, 4, 4)).toEqual([...BLACK])
   // F03-R4: from 2.4 s a tap closes it and the level is back.
   await page.clock.runFor(1200)
   await tapAt(page, 1, 1)
   await page.clock.runFor(100)
-  expect(await pixelAt(page, 10, 100)).not.toEqual([...DIM_PARCHMENT])
-  expect(await pixelAt(page, 5, 5)).not.toEqual([...INK])
+  expect(await pixelAt(page, 8, 90)).not.toEqual([...GREY])
 })
 
 test('the manifest and icons resolve under the base path', async ({ page, request }) => {

@@ -1,12 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { Framebuffer } from '../../src/engine/framebuffer.ts'
 import { seeded } from '../../src/engine/random.ts'
-import { DIM_PARCHMENT, GILT, INK, PARCHMENT } from '../../src/game/art/palette.ts'
-import { wall } from '../../src/game/art/wall.ts'
-import { placement } from '../../src/game/art/picture.ts'
-import { cardLines, cardTop, ORNAMENT_FROM_EDGE } from '../../src/game/card.ts'
-import { FONTS } from '../../src/game/fonts.ts'
-import { textWidth } from '../../src/engine/font.ts'
+import { placement } from '../../src/game/stand-in.ts'
 import {
   CARD_STAYS,
   CARD_TAP_FROM,
@@ -16,15 +11,8 @@ import {
   WIN_ALONE,
   WIN_TAP_FROM,
 } from '../../src/game/flow.ts'
-import {
-  CREDITS_HOLD,
-  CREDITS_SPEED,
-  creditsBottom,
-  drawCredits,
-  drawWinCard,
-} from '../../src/game/screens.ts'
+import { CREDITS_SPEED, creditsBottom } from '../../src/game/screens.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
-import { MONOLOGUE, WIN_CARD } from '../../src/game/text.ts'
 
 // P01-W5: the flow from title to The End (specs/02-game-flow.md, F01, F03, F04).
 
@@ -111,28 +99,6 @@ describe('F03 cards', () => {
     expect(game.music().volume).toBe(0.9)
   })
 
-  it('F03-AC3 every card line fits inside the inner rule and the block between the ornaments', () => {
-    for (const text of [...Object.values(MONOLOGUE), WIN_CARD]) {
-      const lines = cardLines(text)
-      for (const line of lines)
-        expect(textWidth(FONTS.card, line), line).toBeLessThanOrEqual(WIDTH - 2 * 14)
-      const top = cardTop(lines)
-      expect(top).toBeGreaterThan(ORNAMENT_FROM_EDGE)
-      expect(top + lines.length * FONTS.card.height).toBeLessThan(HEIGHT - 1 - ORNAMENT_FROM_EDGE)
-    }
-  })
-
-  it('F03-R1 the card is ink with dim parchment rules', () => {
-    const game = new Game(seeded(2))
-    toFirstCard(game)
-    run(game, 1)
-    const fb = new Framebuffer(WIDTH, HEIGHT)
-    game.draw(fb)
-    expect(fb.get(5, 5)).toEqual([...INK])
-    expect(fb.get(10, 100)).toEqual([...DIM_PARCHMENT])
-    expect(fb.get(13, 100)).toEqual([...DIM_PARCHMENT])
-  })
-
   it('F02-R15 the picture keeps settling under a card', () => {
     const game = new Game(seeded(2))
     toFirstCard(game)
@@ -197,31 +163,6 @@ describe('the cut and the ending', () => {
     expect(game.creditsHeld).toBe(true)
   })
 
-  it('F04-R6 the roll stops with The End at y = 152, with no jump, and TAP TO PLAY AGAIN below', () => {
-    const hold = (creditsBottom(0) - CREDITS_HOLD) / CREDITS_SPEED
-    const before = new Framebuffer(WIDTH, HEIGHT)
-    const after = new Framebuffer(WIDTH, HEIGHT)
-    drawCredits(before, hold - 0.02)
-    drawCredits(after, hold + 5)
-    // Everything down to the gap above y = 180 is the same: the roll stopped where it was.
-    const rows = (fb: Framebuffer): number[] => [...fb.pixels.subarray(0, WIDTH * 176 * 4)]
-    expect(rows(after)).toEqual(rows(before))
-    // The End's glyphs sit between y = 152 and 174; the line below it is empty until 180.
-    const inkRows = (fb: Framebuffer, y0: number, y1: number): number => {
-      let n = 0
-      for (let y = y0; y < y1; y += 1)
-        for (let x = 0; x < WIDTH; x += 1) if (fb.get(x, y).join() !== INK.join()) n += 1
-      return n
-    }
-    expect(inkRows(after, 152, 174)).toBeGreaterThan(0)
-    expect(inkRows(after, 140, 152)).toBe(0)
-    expect(inkRows(before, 180, 200)).toBe(0)
-    // It pulses, so look at two moments half a pulse apart.
-    const later = new Framebuffer(WIDTH, HEIGHT)
-    drawCredits(later, hold + 5 + Math.PI / 3)
-    expect(inkRows(after, 180, 200) + inkRows(later, 180, 200)).toBeGreaterThan(0)
-  })
-
   it('F04-AC4 FL-08 FL-09 a tap before 3 s does nothing; from 3 s it returns to a fresh title and level', () => {
     const game = new Game(seeded(9))
     toCut(game)
@@ -268,53 +209,5 @@ describe('the cut and the ending', () => {
       screens.add(game.screen)
     }
     expect([...screens].sort()).toEqual(['card', 'credits', 'cut', 'level', 'win'])
-  })
-})
-
-// Pixels of exactly `color` in rows y0 (inclusive) to y1 (exclusive).
-function countColor(fb: Framebuffer, color: readonly number[], y0: number, y1: number): number {
-  let n = 0
-  for (let y = y0; y < y1; y += 1)
-    for (let x = 0; x < fb.width; x += 1) if (fb.get(x, y).join() === color.join()) n += 1
-  return n
-}
-const rows = (fb: Framebuffer, y0: number, y1: number): number[] => [
-  ...fb.pixels.subarray(y0 * fb.width * 4, y1 * fb.width * 4),
-]
-
-describe('text on screen', () => {
-  it('F01-R2 F01-R3 the name in gilt and parchment; TAP TO BEGIN blinks', () => {
-    const game = new Game(seeded(12))
-    const fb = new Framebuffer(WIDTH, HEIGHT)
-    run(game, 0.1)
-    game.draw(fb)
-    expect(countColor(fb, GILT, 196, 219)).toBeGreaterThan(20) // "Jesse James"
-    expect(countColor(fb, PARCHMENT, 219, 242)).toBeGreaterThan(20) // "Adventures"
-    expect(countColor(fb, PARCHMENT, 260, 280)).toBeGreaterThan(20) // TAP TO BEGIN, shown
-    run(game, 0.625)
-    game.draw(fb)
-    expect(countColor(fb, PARCHMENT, 260, 280)).toBe(0) // and hidden
-  })
-
-  it('F02-R4 TAP THE PICTURE shows until the first tap, then is gone', () => {
-    const game = new Game(seeded(13))
-    game.tap(1, 1)
-    const fb = new Framebuffer(WIDTH, HEIGHT)
-    run(game, 0.5)
-    game.draw(fb)
-    expect(rows(fb, 286, 302)).not.toEqual(rows(wall(), 286, 302))
-    game.tap(10, 30) // off the picture: no nudge, no card
-    run(game, 2)
-    game.draw(fb)
-    expect(rows(fb, 286, 302)).toEqual(rows(wall(), 286, 302))
-  })
-
-  it('F04-R2 YOU WIN THE GAME appears from 2.5 s, gilt, at y = 236', () => {
-    const fb = new Framebuffer(WIDTH, HEIGHT)
-    drawWinCard(fb, 2.4)
-    expect(countColor(fb, GILT, 236, 252)).toBe(0)
-    drawWinCard(fb, 4)
-    expect(countColor(fb, GILT, 236, 252)).toBeGreaterThan(20)
-    expect(countColor(fb, GILT, 220, 236)).toBe(0)
   })
 })
