@@ -12,7 +12,7 @@ Round 3b (2026-12-06): the owner approved the stakeout and Bob's hat but found t
 
 Round 4 (2026-12-10): the owner gave photos of two of his forebears as face references and asked for "8-bit portraits of these two characters (Bob and Jesse) based on these photos". The photos are private and not in this repository; `photoface.py` reads them from a private folder (`JJG_FACE_REFS`) and the page leaves the round out when they are absent. The owner found them "a simple oval and adding low-res versions of the faces" and asked for portraits that "actually look like human faces"; round 4 is folded away as rejected.
 
-Round 5 (2026-12-10): Bob and Jesse drawn by hand in `drawnface.py`, every pixel placed in code with a dark outline and a few flat tones per area; the photos guided only the shapes and are not read. AR-23 still says no close-up portraits; it changes only if the owner keeps these.
+Round 5 (2026-12-10): Bob and Jesse drawn by hand in `drawnface.py`, every pixel placed in code with a dark outline and a few flat tones per area; the photos guided only the shapes and are not read. The owner locked them in "for now" (AR-23).
 
 Main theme (2026-12-06): three sketches for the main theme (AU-11) open the page, to hear on the phone. P03 covers sound as well as look, so they live here.
 
