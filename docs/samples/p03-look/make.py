@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 import scene
 import scene3
 import closeup
+import drawnface
 import photoface
 import sound
 import themes
@@ -383,21 +384,42 @@ def round_three():
     return body
 
 
+def round_five():
+    """Round 5: Bob and Jesse drawn by hand, the family photos used only for shape (drawnface.py)."""
+    b = rgb_png(drawnface.portraits())
+    (OUT / "r5-portraits.png").write_bytes(b)
+    body = ['<h2>Round 5: portraits drawn by hand</h2>',
+            '<p>Every pixel is placed by hand now, with a dark outline and a few flat tones per area, lit from the upper '
+            'left. Your photos guided only the shapes. Jesse: broad cheekbones, a heavy brow drawn down over deep-set eyes, '
+            'a long nose, a mouth turned down under a moustache, a trimmed dark beard. Bob: a long face, strong jaw, ears '
+            'that stand out, short dark hair, a slight smile. Each sits in a cabinet-card mount.</p>',
+            f'<figure><img src="{data_uri(b)}" alt="Jesse and Bob, drawn portraits, on the game screen"><figcaption>On the '
+            'game screen, at game size.</figcaption></figure>']
+    for who, rgb in zip(("Jesse", "Bob"), drawnface.closeups()):
+        c = Image.fromarray(rgb, "RGB").resize((rgb.shape[1] * 6, rgb.shape[0] * 6), Image.NEAREST)
+        bio = io.BytesIO()
+        c.save(bio, "PNG")
+        (OUT / f"r5-{who.lower()}.png").write_bytes(bio.getvalue())
+        body.append(f'<figure><img src="{data_uri(bio.getvalue())}" alt="{who}, close"><figcaption>{who}, enlarged.'
+                    '</figcaption></figure>')
+    return body
+
+
 def round_four():
-    """Round 4: portraits of Bob and Jesse with faces from the owner's family photos (photoface.py)."""
+    """Round 4, rejected: faces taken from the owner's family photos (photoface.py)."""
     if not photoface.have_photos():
         return []
     b = rgb_png(photoface.portraits())
     (OUT / "r4-portraits.png").write_bytes(b)
-    return ['<h2>Round 4: portraits from your family photos</h2>',
+    return ['<details><summary>Rejected: round 4, portraits from your family photos</summary>',
             '<p>The faces come from your photos: Jesse from the older man\'s photo, drawn younger with dark hair and a trimmed beard, '
             'the brow and eyes deepened for the hard, faraway stare; Bob from the young man\'s, kept as he is. Each face is '
             'scaled down and set on the palette\'s skin colours with a fine dither, so it keeps the photo\'s light '
             'rather than being modelled by hand. Hats, hair, collars and coats are drawn: Jesse\'s creased black felt '
             'and wing collar, Bob\'s 1880 top hat and plain stand collar.</p>',
             f'<figure><img src="{data_uri(b)}" alt="Jesse and Bob, portraits from family photos"><figcaption>Jesse (left) '
-            'and Bob (right), each in a tintype oval. The photos themselves stay private; only this page shows the '
-            'result.</figcaption></figure>']
+            'and Bob (right), each in a tintype oval. Rejected: shrunk photos in an oval did not read as drawn faces.'
+            '</figcaption></figure></details>']
 
 
 def main_theme():
@@ -420,7 +442,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     lines = ["Blue Cut, Missouri.", "1881."]
     scene_map = stakeout()
-    body = round_four() + main_theme() + round_three()
+    body = round_five() + round_four() + main_theme() + round_three()
     body.append("<details><summary>Round 2: the first redraw</summary>")
     body += round_two()
     body.append("</details>")
