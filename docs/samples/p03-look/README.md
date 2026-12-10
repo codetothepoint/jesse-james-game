@@ -10,12 +10,15 @@ Round 3 (2026-12-06): the owner found round 2 still cartoonish and asked for a r
 
 Round 3b (2026-12-06): the owner approved the stakeout and Bob's hat but found the faces still cartoons, and asked for faces "realistic like they are out of an old western". The portraits were redrawn as one close-up each, which he called "uncanny corpses". So faces stay small in their scenes, with no close-up portraits (AR-23); both rounds of portraits are folded away on the page as rejected.
 
+Round 4 (2026-12-10): the owner gave photos of two of his forebears as face references and asked for "8-bit portraits of these two characters (Bob and Jesse) based on these photos". The photos are private and not in this repository; `photoface.py` reads them from a private folder (`JJG_FACE_REFS`) and the page leaves the round out when they are absent. AR-23 still says no close-up portraits; it changes only if the owner keeps these.
+
 Main theme (2026-12-06): three sketches for the main theme (AU-11) open the page, to hear on the phone. P03 covers sound as well as look, so they live here.
 
 - `make.py` draws everything and writes `out/index.html` (one self-contained page) and the PNGs. Run `python3 make.py` here (Python 3, Pillow, numpy, ffmpeg). `out/` is not committed.
 - `scene.py` draws round 2: shading by material ramps with a restrained ordered dither, the vignette, the stakeout and the two portraits.
 - `scene3.py` draws round 3 on `scene.py`'s ramps: forms as small height fields lit by a key light and the sky, drawn three times finer than the screen and averaged down; Frank as a hand-placed sprite.
 - `closeup.py` draws round 3b's rejected close-ups of Jesse and Bob, kept as a record: each head a solid in 3D made of smoothly joined simple shapes, ray-marched three times finer than the screen, lit by one hard side light with cast shadows, a rim light and occlusion, then set on the same ramps.
+- `photoface.py` draws round 4's portraits: each face cropped from its photo, scaled so the eyes land at a fixed point, set on the skin ramp with a fine ordered dither; hats, hair, collars, coats and the studio ground drawn in palette 2, in a tintype oval.
 - `sound.py` is the game's synthesiser (`app/src/engine/synth.ts`) redone in Python, so a sample sounds as it will in the game; it writes MP3 through ffmpeg.
 - `themes.py` holds three sketches for the main theme (AU-11), each original in the profile of AU-01.
 - `woodtype.py` is font D, a slab-serif face drawn for this sample, capitals only.

@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 import scene
 import scene3
 import closeup
+import photoface
 import sound
 import themes
 import woodtype
@@ -382,6 +383,23 @@ def round_three():
     return body
 
 
+def round_four():
+    """Round 4: portraits of Bob and Jesse with faces from the owner's family photos (photoface.py)."""
+    if not photoface.have_photos():
+        return []
+    b = rgb_png(photoface.portraits())
+    (OUT / "r4-portraits.png").write_bytes(b)
+    return ['<h2>Round 4: portraits from your family photos</h2>',
+            '<p>The faces come from your photos: Jesse from the older man\'s photo, drawn younger with dark hair and a trimmed beard, '
+            'the brow and eyes deepened for the hard, faraway stare; Bob from the young man\'s, kept as he is. Each face is '
+            'scaled down and set on the palette\'s skin colours with a fine dither, so it keeps the photo\'s light '
+            'rather than being modelled by hand. Hats, hair, collars and coats are drawn: Jesse\'s creased black felt '
+            'and wing collar, Bob\'s 1880 top hat and plain stand collar.</p>',
+            f'<figure><img src="{data_uri(b)}" alt="Jesse and Bob, portraits from family photos"><figcaption>Jesse (left) '
+            'and Bob (right), each in a tintype oval. The photos themselves stay private; only this page shows the '
+            'result.</figcaption></figure>']
+
+
 def main_theme():
     """The main theme (AU-11): three sketches to hear on the phone."""
     body = ['<h2>Main theme: three sketches</h2>',
@@ -402,7 +420,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     lines = ["Blue Cut, Missouri.", "1881."]
     scene_map = stakeout()
-    body = main_theme() + round_three()
+    body = round_four() + main_theme() + round_three()
     body.append("<details><summary>Round 2: the first redraw</summary>")
     body += round_two()
     body.append("</details>")
