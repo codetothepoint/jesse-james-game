@@ -1,0 +1,17 @@
+{
+  "character": "CH-03",
+  "image": "full-front.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_core__default",
+  "size": [64, 64],
+  "num_images": 2,
+  "kept": "image 1 of 2 (counting from 0); image 0 had a shorter coat and a muddier face",
+  "remove_bg": true,
+  "seed": null,
+  "reference_images": ["portrait.png, reduced to 32 colours (median cut, no dither) to send it"],
+  "prompt": "full-length standing man in his late thirties, tall, spare and long-limbed, facing the viewer, arms relaxed at his sides, same face and hat as the reference: long narrow face, long brown moustache with curled ends, no beard; a slightly worn dark brown felt hat with a pinched crown and wide brim; a creased, worn long black coat to below the knees with the collar up, white collar and dark tie at the throat; worn dark trousers and scuffed brown boots; Missouri 1881; the figure occupying about 85% of canvas height, whole body visible from hat to boots, never cropped; on a plain white background, no ground, no shadow under feet",
+  "request_id": "f8c58152-f5ad-42cd-ae96-59e3073fd5f9",
+  "figure_height_px": 62,
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}

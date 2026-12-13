@@ -6,5 +6,6 @@ Images generated with Retro Diffusion, kept as [AR-26](../../../specs/03-art-dir
 | ------------------------------------- | ------------------------------------------------------------------------------------- |
 | [ch-01-bob/](ch-01-bob/README.md)     | Bob Ford's reference set ([CH-01](../../../specs/characters/CH-01-bob-ford.md))       |
 | [ch-02-jesse/](ch-02-jesse/README.md) | Jesse James's reference set ([CH-02](../../../specs/characters/CH-02-jesse-james.md)) |
+| [ch-03-frank/](ch-03-frank/README.md) | Frank James's reference set ([CH-03](../../../specs/characters/CH-03-frank-james.md)) |
 
 Each character's images are made in the order set in [specs/characters/](../../../specs/characters/README.md): portrait, then full figure and turnaround, then poses per level.

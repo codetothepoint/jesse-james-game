@@ -14,4 +14,5 @@ Back to [the cast](README.md). Photo: [refs/frank-james-1883.jpg](refs/frank-jam
 - **Clothes.** A long dark coat with the collar up (Ours, AR-23). Under it, when seen closer: a white stand collar and a dark tie, as in the photo (Photo).
 - **Colours (AR-19).** Coat and hat dark brown and black; collar white; hair and moustache grey with dark brown; skin #f0d0b0.
 - **Marks.** None known.
+- **Images.** Portrait locked by the owner on 2026-12-13 (test B); full figure and turnaround made from it the same day: [app/assets/art/ch-03-frank/](../../app/assets/art/ch-03-frank/README.md). Trousers dark and boots brown, scuffed (Ours).
 - **Not from.** The film's actor.
