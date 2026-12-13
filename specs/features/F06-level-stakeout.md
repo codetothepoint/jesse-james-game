@@ -45,7 +45,7 @@ The player is Robert Ford, creeping toward the man he wants to impress. Nothing 
 - **F06-R4** **A snap.** When Bob steps onto a whole twig, as the step ends: a snap sounds (AU-15), the twig is drawn broken from then on, Frank shifts (F06-R14), and a thought bubble rises over Bob (F06-R15). A broken twig is quiet: stepping on it again does nothing more. Nothing else happens: there is no way to lose (G-01).
 - **F06-R14** **Frank shifts.** Frank's figure moves 2 px sideways, to the right after the first snap, back to the left after the second, and so on. His square, and so the end of the level, does not change.
 - **F06-R15** **The thought bubble.** A bubble over Bob's head shows one of the eight phrases TX-39 to TX-44, TX-49 and TX-50, in that order: the first snap shows the first phrase, the next snap the next, and after the last the list starts again. The bubble stays 2.5 s and follows Bob as he moves. A new snap replaces it with the next phrase at once, for a new 2.5 s.
-- **F06-R5** **The end.** When a step ends with Bob two squares or fewer from Frank (counting squares across plus squares down), the objective is met. The level ends without fanfare: no words, no sound, nothing more moves. Swipes do nothing from then on. 1.0 s later the outro begins.
+- **F06-R5** **The end.** When a step ends with Bob two squares or fewer from Frank (counting squares across plus squares down), the objective is met. The level ends without fanfare: no words, no sound of its own (the music and the woods go on), nothing more moves. Swipes do nothing from then on. 1.0 s later the outro begins.
 - **F06-R6** Withdrawn (P04): its questions are answered by F06-R2 and F06-R11 to F06-R15.
 - **F06-R17** **The map is data.** The owner (2026-12-13): "The level mechanics should work with any map design, so we should be able to redesign the map easily." The rules and the drawing read the map only from its layout (below, and the same rows in `app/src/game/stakeout-layout.ts`), so a redesign changes the layout and nothing else. Any layout the level can use plays: one character a square from the legend below; rows of equal length, at most 20 squares across and 11 down, the map centred on the screen; exactly one `F` and one `S`, both on open ground; `S` more than two squares from `F`; and some way from `S` to within two squares of `F` through open ground and twigs. A layout that breaks one of these is turned down when the game starts, naming what is wrong, so it never reaches a player. Edge squares (`=`) may be anywhere. F06-R3's quiet way is a rule for a good layout, checked by the tests, not by the game.
 - **F06-R16** Every start of the level, from START, the picker or the run from the level before, is fresh: Bob at his start, every twig whole, Frank in his place, the phrases from the first, and the objective card showing.
@@ -80,7 +80,9 @@ Row 0 is the top. `=` the edge of the cut, `.` open ground, `R` a rock, `B` a bu
 
 ## Music
 
-The owner (2026-12-13): "We can work on the music later." So in P04 the level and its cut scenes play the frame's loop, *Dust on the Frame* (AU-04, AU-14), and the level's own music (AU-12) waits for a later pass. The one sound of the level's own is the snap (AU-15).
+The owner first said (2026-12-13) "We can work on the music later", then the same evening left it to us: "I'll leave it to you to pick a mood appropriate sound track. You also pick the sound effects to go along with the action - twigs snapping, shuffling through the space, and some light ambient sounds. A subtle buzzing when one of the thought bubbles shows indicating we are in Bob's mind."
+
+- **F06-R18** **The level's sound.** From the start of the intro cut scenes to the end of the outro, the stakeout's own piece, *Brush and Rail*, plays and loops (AU-16), from its beginning each time the level is entered, while the music toggle is on. Under it, the woods loop (AU-17), toggle or not. A step begins with a shuffle (AU-18); a snap (AU-15) comes with the buzz of Bob's mind (AU-19). When the outro ends, *Dust on the Frame* comes back from its beginning (AU-14).
 
 ## Acceptance criteria
 
@@ -94,8 +96,10 @@ The owner (2026-12-13): "We can work on the music later." So in P04 the level an
 - **F06-AC8** Given nine snaps, then the bubbles show TX-39 to TX-44, TX-49, TX-50 and then TX-39 again, and Frank's figure has moved right, left, right, left, right, left, right, left, right.
 - **F06-AC9** Given a touch that moves 7 game pixels, then it is a tap; given one that moves 8 or more, it is a swipe in the direction of its larger movement.
 - **F06-AC11** Given another layout that the level can use, such as a 5 x 6 map, then it is centred on the screen and Bob can walk it to its end; given one that breaks a rule of F06-R17, then the game names what is wrong and does not start.
+- **F06-AC12** Given the stakeout is entered, with the music on, then *Brush and Rail* plays from its beginning through the intro, the level and the outro, and the woods loop under it; with the music off, the woods still play and no piece does; after the outro, *Dust on the Frame* plays from its beginning.
+- **F06-AC13** Given Bob begins a step, then a shuffle sounds; given a swipe into a rock, then none does; given a snap, then the buzz sounds with it.
 - **F06-AC10** Given a swipe during a step, then Bob takes it as soon as the step ends; given two, only the second is taken.
 
 ## Not in this feature
 
-The level's music and its cut scenes' music (a later pass, by the owner's word above). Restyling the main menu, the picker and the frame's other cards (P03). Blue Cut, the next level in the game, which is not built yet: after this outro, play goes to the next built level (FL-23).
+Restyling the main menu, the picker and the frame's other cards (P03). Blue Cut, the next level in the game, which is not built yet: after this outro, play goes to the next built level (FL-23).

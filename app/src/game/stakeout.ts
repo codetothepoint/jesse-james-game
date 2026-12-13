@@ -36,6 +36,7 @@ export class Stakeout {
   queued: Direction | null = null // F06-R2: the latest swipe made during a step
   readonly broken = new Set<string>() // twigs snapped, as "col,row"
   snaps = 0
+  steps = 0 // steps begun, so the flow can play a shuffle for each (AU-18)
   bubble: Bubble | null = null
   metAt: number | null = null // when the objective was met, in seconds on the level
 
@@ -85,6 +86,7 @@ export class Stakeout {
     const to = { col: this.bob.col + dc, row: this.bob.row + dr }
     if (!this.map.open(to.col, to.row)) return // F06-R13: he turns and stays
     this.step = { from: this.bob, to, t: 0 }
+    this.steps += 1
   }
 
   // Moves time on. Returns true when a twig snapped in this update (F06-R4, AU-15).

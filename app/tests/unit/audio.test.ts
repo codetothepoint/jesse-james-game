@@ -109,6 +109,8 @@ const music = (rendered = true): MusicPlayer => {
   if (rendered) {
     player.add('frame', new Float32Array(10))
     player.add('credits', new Float32Array(10))
+    player.add('stakeout', new Float32Array(10))
+    player.add('woods', new Float32Array(10))
   }
   return player
 }
@@ -177,6 +179,23 @@ describe('MusicPlayer', () => {
     const count = context().sources.length
     player.update(wish('credits', 3, 0.95, false))
     expect(context().sources).toHaveLength(count)
+  })
+
+  it('AU-17 the woods play on a line of their own, under the music, and stop on their own', () => {
+    const player = music()
+    player.unlock()
+    player.update(wish('stakeout', 1, 0.7))
+    player.updateBed(wish('woods', 1, 0.2))
+    const [piece, woods] = context().sources.slice(-2)
+    expect(piece?.started).toBe(1)
+    expect(woods?.started).toBe(1)
+    expect(woods?.loop).toBe(true)
+    player.update(wish('frame', 2))
+    expect(piece?.stopped).toBe(1)
+    expect(woods?.stopped ?? 0).toBe(0) // a new piece leaves the woods alone
+    player.updateBed(wish(null, 0))
+    expect(woods?.stopped).toBe(1)
+    expect(context().sources.at(-1)?.stopped ?? 0).toBe(0) // the frame plays on
   })
 
   it('AU-10 hidden, the music pauses; back, it resumes', () => {

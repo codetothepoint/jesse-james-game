@@ -9,7 +9,7 @@ import {
 } from '../../src/engine/synth.ts'
 import { renderPieces, SAMPLE_RATE, SCORES } from '../../src/game/music/index.ts'
 
-// P01-W3: the synthesiser and the two pieces (specs/04-audio.md, ADR-0003).
+// P01-W3: the synthesiser and the pieces (P04-W7 added the stakeout's voices; its piece is tested in stakeout-sound.test.ts) (specs/04-audio.md, ADR-0003).
 
 const RATE = 8000 // low rate keeps the tests quick; the shapes are the same
 
@@ -42,8 +42,8 @@ describe('synthesiser', () => {
   })
 
   it('AU-02 every voice makes sound, and notes past the end are cut', () => {
-    for (const voice of ['arp', 'lead', 'bass', 'tick'] as const) {
-      const note = voice === 'tick' ? 11025 : 50
+    for (const voice of ['arp', 'lead', 'bass', 'tick', 'hiss', 'chirp', 'buzz'] as const) {
+      const note = voice === 'tick' || voice === 'hiss' ? 11025 : 50
       const score: Score = {
         events: [{ voice, start: 0.8, duration: 1, note, volume: 0.3 }],
         length: 1,

@@ -21,7 +21,7 @@ Each follows from the owner's design; each is his to change at the phone check.
 - **The map is data** (F06-R17): the owner asked that the mechanics work with any map design, so the layout lives in one file and any layout that follows the rules plays.
 - **The objective card** closes on the player's first tap or swipe after the guard, and that swipe does not move Bob.
 - **"Scram"** is American slang of about 1928, too late for 1881, so Frank's last card says the same thing in period words.
-- **Music waits.** The owner (2026-12-13): "We can work on the music later." Until then the level and its cut scenes play the frame's loop, *Dust on the Frame*, against the level-pass rule that a level ships with its music. The snap is the level's one sound of its own (AU-15).
+- **Music and sound are ours to pick.** The owner first set music aside (2026-12-13, "We can work on the music later"), then left the soundtrack and the effects to us the same evening (quoted in F06's Music). So the level ships with its own piece, *Brush and Rail* (AU-16), one piece through the intro, play and outro; the woods (AU-17); footsteps (AU-18); the snap (AU-15); and the buzz of Bob's mind (AU-19). All are his to change at the phone check.
 
 ## Waiting on the owner
 
@@ -46,7 +46,7 @@ On Android and iPhone, held sideways, at `https://codetothepoint.github.io/jesse
 3. Bob's card: his portrait and his two lines. Tap to move on, or wait.
 4. The map from above, with the objective card over it. Swipe once: the card closes and Bob stays.
 5. Swipe up, down, left and right: Bob steps one square each time. Swipe into a rock, bush or tree: he turns and stays.
-6. Step on a twig: a snap, the twig breaks, Frank shifts, and "My cunning!" rises over Bob. Snap more twigs: the phrases go round in order.
+6. Step on a twig: a snap, the twig breaks, Frank shifts, and Bob's first phrase rises over him, with a low buzz. Snap more twigs: the phrases go round in order. Each step shuffles through leaves; the woods and the level's own piece play throughout.
 7. Come within two squares of Frank: everything stops, and a second later the outro plays: Frank turns, then his card, Bob's card and Frank's last card.
 8. Play goes straight on to the stand-in picture level's intro. Tap START on the menu: the stakeout plays first.
 
@@ -60,11 +60,11 @@ On Android and iPhone, held sideways, at `https://codetothepoint.github.io/jesse
 | [features/F03](../features/F03-cards.md) | F03-R14 the title card standard (proposed), F03-R15 the portrait card |
 | [features/F13](../features/F13-main-menu.md) | The picker lists two levels |
 | [03-art-direction.md](../03-art-direction.md) | AR-28 the stakeout scene, AR-29 portraits on cards, AR-30 the map from above, AR-31 the thought bubble |
-| [04-audio.md](../04-audio.md) | AU-15 the snap |
+| [04-audio.md](../04-audio.md) | AU-15 the snap, AU-16 *Brush and Rail*, AU-17 the woods, AU-18 footsteps, AU-19 Bob's mind |
 | [05-text.md](../05-text.md) | TX-36 to TX-48, the stakeout's words |
 | [open-questions.md](../open-questions.md) | OQ-19 to OQ-21 |
 
-Out of scope: the level's music; restyling the frame (P03); every other level.
+Out of scope: restyling the frame (P03); every other level.
 
 ## Work items
 
@@ -97,6 +97,12 @@ Out of scope: the level's music; restyling the frame (P03); every other level.
 - **Read:** AR-28, AR-30, AR-31, AU-15, F06-R7 to F06-R10.
 - **Deliverables:** the map, the figures, the bubble and the objective card drawn; the intro and outro shots; the snap sound; the stakeout in the level list ahead of the stand-in.
 - **Covers:** AR-28, AR-30, AR-31, AU-15, F06-R7 to F06-R10, F06-AC3, FL-20.
+
+### P04-W7 The level's music and sounds
+
+- **Read:** AU-14 to AU-19, F06-R18.
+- **Deliverables:** *Brush and Rail* in `app/src/game/music/`; the woods, the shuffle and the buzz in `app/src/game/sounds.ts`, with the voices they need in the synthesiser; the flow's cues for the level's piece and the woods; a second channel in the player for the woods. Tests named by ID.
+- **Covers:** AU-14 to AU-19, F06-R18, F06-AC12, F06-AC13.
 
 ### P04-W6 Review fixes
 

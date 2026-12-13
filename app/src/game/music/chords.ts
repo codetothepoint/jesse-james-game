@@ -1,6 +1,6 @@
 import { noteNumber } from '../../engine/synth.ts'
 
-// The chords both pieces share (specs/04-audio.md): the arpeggio's root, the music-box figure
+// The chords the pieces share (specs/04-audio.md): the arpeggio's root, the music-box figure
 // above it in semitones, and the bass note.
 export interface Chord {
   readonly root: number
@@ -27,6 +27,13 @@ export const CHORDS = {
   Gm: chord('G3', MINOR, 'G1'),
   Asus: chord('A3', SUS4, 'A1'),
   A: chord('A3', MAJOR, 'A1'),
+  Am: chord('A3', MINOR, 'A1'),
+  G: chord('G3', MAJOR, 'G1'),
+  Dm3: chord('D3', MINOR, 'D2'),
+  E: chord('E3', MAJOR, 'E1'),
+  Esus: chord('E3', SUS4, 'E1'),
+  F3: chord('F3', MAJOR, 'F1'),
+  C3: chord('C3', MAJOR, 'C2'),
 } as const satisfies Record<string, Chord>
 
 export type ChordName = keyof typeof CHORDS

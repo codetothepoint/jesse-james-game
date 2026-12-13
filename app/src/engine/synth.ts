@@ -6,9 +6,12 @@
 //   lead - bowed string: 25% pulse, slow attack, late vibrato, an echo 0.36 s later
 //   bass - 16-step triangle
 //   tick - a short click of 15-bit LFSR noise; `note` is the noise clock in Hz
+//   hiss - the same noise held for `duration`, swelling in and away (wind, leaves)
+//   chirp - a short, high 12.5% pulse with a quick decay (a far-off bird)
+//   buzz - a 50% pulse with a slow swell in and away and no echo (Bob's mind)
 // Volume envelopes move in 16 steps, and the mix goes through a one-pole low-pass.
 
-export type Voice = 'arp' | 'lead' | 'bass' | 'tick'
+export type Voice = 'arp' | 'lead' | 'bass' | 'tick' | 'hiss' | 'chirp' | 'buzz'
 
 export interface NoteEvent {
   readonly voice: Voice
@@ -16,7 +19,7 @@ export interface NoteEvent {
   readonly start: number
   // Seconds the note is held (the arp rings on 0.6 s past it).
   readonly duration: number
-  // MIDI note number; for `tick`, the noise clock in Hz.
+  // MIDI note number (fractions bend the pitch); for `tick` and `hiss`, the noise clock in Hz.
   readonly note: number
   readonly volume: number
 }
@@ -165,6 +168,8 @@ interface Lfsr {
   clock: number
 }
 
+const TICK_ENVELOPE: Envelope = { attack: 0.005, fade: 0.008, release: 0 }
+
 function addNoise(
   out: Float32Array,
   rate: number,
@@ -172,10 +177,12 @@ function addNoise(
   clockHz: number,
   volume: number,
   lfsr: Lfsr,
+  seconds = NOISE_LENGTH,
+  env: Envelope = TICK_ENVELOPE,
 ): void {
   const first = Math.floor(start * rate)
-  const n = Math.min(Math.floor(NOISE_LENGTH * rate), out.length - first)
-  const levels = envelopeFor(n, rate, { attack: 0.005, fade: 0.008, release: 0 })
+  const n = Math.min(Math.floor(seconds * rate), out.length - first)
+  const levels = envelopeFor(n, rate, env)
   for (let i = 0; i < n; i += 1) {
     lfsr.clock += clockHz / rate
     while (lfsr.clock >= 1) {
@@ -198,6 +205,9 @@ export function renderScore(score: Score, rate: number): Float32Array {
     }
   }
 }
+
+const CHIRP_ENVELOPE: Envelope = { attack: 0.004, fade: 0.05, release: 0.01 }
+const BUZZ_ENVELOPE: Envelope = { attack: 0.4, release: 0.8 }
 
 // The same, one note at a time: each next() renders one note, and the last returns the samples.
 // The game drives it a few milliseconds per frame, so rendering never stalls the screen.
@@ -235,6 +245,17 @@ export function* renderSteps(score: Score, rate: number): Generator<void, Float3
         break
       case 'tick':
         addNoise(out, rate, ev.start, ev.note, ev.volume, lfsr)
+        break
+      case 'hiss': {
+        const env: Envelope = { attack: ev.duration * 0.4, release: ev.duration * 0.55 }
+        addNoise(out, rate, ev.start, ev.note, ev.volume, lfsr, ev.duration, env)
+        break
+      }
+      case 'chirp':
+        addPulse(out, rate, ev.start, ev.duration, hz, 0.125, ev.volume, CHIRP_ENVELOPE)
+        break
+      case 'buzz':
+        addPulse(out, rate, ev.start, ev.duration, hz, 0.5, ev.volume, BUZZ_ENVELOPE, 0.004)
         break
     }
   }

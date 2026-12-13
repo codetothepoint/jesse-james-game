@@ -3,8 +3,9 @@ import { Framebuffer } from './engine/framebuffer.ts'
 import { startLoop } from './engine/loop.ts'
 import { integerScale, Presenter } from './engine/present.ts'
 import { Game } from './game/flow.ts'
-import { renderPiecesInSteps, SAMPLE_RATE } from './game/music/index.ts'
+import { RENDER_ORDER, SAMPLE_RATE } from './game/music/index.ts'
 import { renderSounds, SOUND_VOLUME } from './game/sounds.ts'
+import { renderSteps } from './engine/synth.ts'
 import { HEIGHT, WIDTH } from './game/screen.ts'
 import { MusicPlayer } from './platform/audio.ts'
 import { fitToWindow, onGestureEnd, onRelease, onTap } from './platform/input.ts'
@@ -27,28 +28,31 @@ const presenter = new Presenter(canvas, fb)
 // F13-R6, A-01: the music as it was left, remembered on the phone.
 const game = new Game(Math.random, { musicOn: loadMusicOn(), onMusicChange: saveMusicOn })
 const music = new MusicPlayer(SAMPLE_RATE)
-const sounds = renderSounds(SAMPLE_RATE) // AU-15: short, so made at once
+const sounds = renderSounds(SAMPLE_RATE) // AU-15, AU-18, AU-19: short, so made at once
 
-// ADR-0003: the pieces render a few notes per frame, after the first frame, so the title keeps
-// drawing. Each frame spends at most RENDER_BUDGET_MS on it.
+// ADR-0003: the pieces and the woods render a few notes per frame, after the first frame, so the
+// title keeps drawing, the frame's loop first. Each is handed over as soon as it is done. Each frame
+// spends at most RENDER_BUDGET_MS on it.
 const RENDER_BUDGET_MS = 6
-const rendering = renderPiecesInSteps(SAMPLE_RATE)
-let rendered = false
+let next = 0
+let rendering: Generator<void, Float32Array> | null = null
 let firstFrame = true
 
 function renderSomeMusic(): void {
-  if (rendered || firstFrame) {
+  if (firstFrame) {
     firstFrame = false
     return
   }
   const stop = performance.now() + RENDER_BUDGET_MS
   while (performance.now() < stop) {
+    const entry = RENDER_ORDER[next]
+    if (!entry) return
+    rendering ??= renderSteps(entry.score, SAMPLE_RATE)
     const step = rendering.next()
     if (step.done) {
-      music.add('frame', step.value.frame)
-      music.add('credits', step.value.credits)
-      rendered = true
-      return
+      music.add(entry.name, step.value)
+      rendering = null
+      next += 1
     }
   }
 }
@@ -94,8 +98,9 @@ startLoop({
   frame: () => {
     withSound(() => {
       music.update(game.music())
+      music.updateBed(game.bed()) // AU-17
       for (const sound of game.takeSounds()) {
-        music.playOnce(sound, sounds[sound], SOUND_VOLUME[sound]) // AU-15
+        music.playOnce(sound, sounds[sound], SOUND_VOLUME[sound]) // AU-15, AU-18, AU-19
       }
     })
     renderSomeMusic()

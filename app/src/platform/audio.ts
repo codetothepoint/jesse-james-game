@@ -29,14 +29,77 @@ interface SoundWindow {
   webkitAudioContext?: typeof AudioContext
 }
 
+// One line of sound that plays one piece at a time: the music, or the bed under a level (AU-17).
+class Channel {
+  playing: Playing | null = null
+  // The last take that started, so a finished piece that does not loop is not started again.
+  started: { piece: string; take: number } | null = null
+
+  update(context: AudioContext, wish: MusicWish, buffer: (piece: string) => AudioBuffer | null) {
+    const playing = this.playing
+    const same = playing && playing.piece === wish.piece && playing.take === wish.take
+    if (playing && !same) {
+      this.stop()
+    }
+    if (same) {
+      if (playing.volume !== wish.volume) {
+        playing.volume = wish.volume
+        playing.gain.gain.setTargetAtTime(wish.volume, context.currentTime, 0.08)
+      }
+      return
+    }
+    if (wish.piece === null) {
+      return
+    }
+    if (this.started?.piece === wish.piece && this.started.take === wish.take) {
+      return
+    }
+    const ready = buffer(wish.piece)
+    if (!ready) {
+      return // AU-07: not rendered yet; it starts on a later frame
+    }
+    const source = context.createBufferSource()
+    source.buffer = ready
+    source.loop = wish.loop
+    const gain = context.createGain()
+    gain.gain.value = wish.volume
+    source.connect(gain)
+    gain.connect(context.destination)
+    source.start()
+    const started: Playing = {
+      piece: wish.piece,
+      take: wish.take,
+      source,
+      gain,
+      volume: wish.volume,
+    }
+    source.addEventListener('ended', () => {
+      if (this.playing === started) {
+        this.playing = null
+      }
+    })
+    this.playing = started
+    this.started = { piece: wish.piece, take: wish.take }
+  }
+
+  stop(): void {
+    const playing = this.playing
+    if (playing) {
+      this.playing = null
+      playing.source.stop()
+      playing.source.disconnect()
+      playing.gain.disconnect()
+    }
+  }
+}
+
 export class MusicPlayer {
   readonly #rate: number
   readonly #samples = new Map<string, Float32Array>()
   readonly #buffers = new Map<string, AudioBuffer>()
+  readonly #music = new Channel()
+  readonly #bed = new Channel()
   #context: AudioContext | null = null
-  #playing: Playing | null = null
-  // The last take that started, so a finished piece that does not loop is not started again.
-  #started: { piece: string; take: number } | null = null
 
   constructor(sampleRate: number) {
     this.#rate = sampleRate
@@ -83,55 +146,20 @@ export class MusicPlayer {
     return this.#samples.has(piece) || this.#buffers.has(piece)
   }
 
+  // The music the game wants now (AU-04 to AU-16).
   update(wish: MusicWish): void {
     const context = this.#context
-    if (!context) {
-      return
+    if (context) {
+      this.#music.update(context, wish, (piece) => this.#buffer(context, piece))
     }
-    const playing = this.#playing
-    const same = playing && playing.piece === wish.piece && playing.take === wish.take
-    if (playing && !same) {
-      this.#stop()
+  }
+
+  // The bed of sound under a level (AU-17), on a line of its own so it plays under the music.
+  updateBed(wish: MusicWish): void {
+    const context = this.#context
+    if (context) {
+      this.#bed.update(context, wish, (piece) => this.#buffer(context, piece))
     }
-    if (same) {
-      if (playing.volume !== wish.volume) {
-        playing.volume = wish.volume
-        playing.gain.gain.setTargetAtTime(wish.volume, context.currentTime, 0.08)
-      }
-      return
-    }
-    if (wish.piece === null) {
-      return
-    }
-    if (this.#started?.piece === wish.piece && this.#started.take === wish.take) {
-      return
-    }
-    const buffer = this.#buffer(context, wish.piece)
-    if (!buffer) {
-      return // AU-07: not rendered yet; it starts on a later frame
-    }
-    const source = context.createBufferSource()
-    source.buffer = buffer
-    source.loop = wish.loop
-    const gain = context.createGain()
-    gain.gain.value = wish.volume
-    source.connect(gain)
-    gain.connect(context.destination)
-    source.start()
-    const started: Playing = {
-      piece: wish.piece,
-      take: wish.take,
-      source,
-      gain,
-      volume: wish.volume,
-    }
-    source.addEventListener('ended', () => {
-      if (this.#playing === started) {
-        this.#playing = null
-      }
-    })
-    this.#playing = started
-    this.#started = { piece: wish.piece, take: wish.take }
   }
 
   // Plays a short sound once, over whatever music is playing (AU-15). Before the first tap there
@@ -158,16 +186,6 @@ export class MusicPlayer {
       gain.disconnect()
     })
     source.start()
-  }
-
-  #stop(): void {
-    const playing = this.#playing
-    if (playing) {
-      this.#playing = null
-      playing.source.stop()
-      playing.source.disconnect()
-      playing.gain.disconnect()
-    }
   }
 
   #buffer(context: AudioContext, piece: string): AudioBuffer | null {

@@ -11,6 +11,7 @@ import type { Scene } from './scene.ts'
 import { creditsHeldAt, drawCredits } from './screens.ts'
 import { WIDTH } from './screen.ts'
 import { EPSILON, GUARD, Run } from './shots.ts'
+import { WOODS_VOLUME } from './sounds.ts'
 import { Stakeout } from './stakeout.ts'
 import { drawStakeoutPlay } from './stakeout-draw.ts'
 import { swipeOf } from './swipe.ts'
@@ -22,8 +23,8 @@ import { PICTURE_HINT } from './text.ts'
 // each one asks for.
 
 export type Screen = 'cut' | 'menu' | 'picker' | 'level' | 'stakeout' | 'credits'
-// A one-shot sound the game asks for (specs/04-audio.md AU-15).
-export type Sound = 'snap'
+// A one-shot sound the game asks for (specs/04-audio.md AU-15, AU-18, AU-19).
+export type Sound = 'snap' | 'step' | 'buzz'
 // Which cut scene run is playing: the intro (F12), a level's intro or outro (F02-R16, F02-R17),
 // or the final cut scenes (F04-R8).
 export type RunKind = 'intro' | 'level-intro' | 'level-outro' | 'final'
@@ -36,10 +37,19 @@ export interface MusicCue {
   readonly take: number
 }
 
+// The bed of sound under a level (AU-17): the stakeout's woods, or nothing.
+export interface BedCue {
+  readonly piece: 'woods' | null
+  readonly volume: number
+  readonly loop: boolean
+  readonly take: number
+}
+
 export const LEVEL_HOLDS = 1.4 // F02-R14: the level stays on screen, level, before its outro
 // AU-05
 export const FRAME_VOLUME = 0.9
 export const ENDING_VOLUME = 0.95
+export const STAKEOUT_VOLUME = 0.7 // AU-16
 
 export interface GameOptions {
   // F13-R6: whether music is on when the game opens (the remembered choice, A-01).
@@ -63,6 +73,8 @@ export class Game implements Scene {
   // Each take is one start of a piece from its beginning (AU-14).
   #frameTakes = 0
   #endingTakes = 0
+  #stakeoutTakes = 0 // AU-16: Brush and Rail starts from its beginning each time the level is entered
+  #stepsHeard = 0 // AU-18: the stakeout's steps already given a shuffle
   #ending = false // The Picture Hangs True has the music: the final cut scenes or the credits
   #sounds: Sound[] = []
   // Each screen shown gets a new number. A touch counts as a swipe only on the screen it began on,
@@ -95,6 +107,7 @@ export class Game implements Scene {
     const entry = LEVEL_LIST[index]
     if (!entry) return
     this.levelIndex = index
+    if (entry.kind === 'stakeout') this.#stakeoutTakes += 1 // F06-R18
     this.#play('level-intro', new Run(entry.intro))
   }
 
@@ -129,6 +142,7 @@ export class Game implements Scene {
         // F06-R16: the stakeout starts fresh.
         if (LEVEL_LIST[this.levelIndex]?.kind === 'stakeout') {
           this.stakeout = new Stakeout()
+          this.#stepsHeard = 0
           this.#go('stakeout')
           return
         }
@@ -138,6 +152,8 @@ export class Game implements Scene {
         this.#go('level')
         return
       case 'level-outro': {
+        // AU-14, F06-R18: after a level with its own piece, Dust on the Frame starts over.
+        if (this.#inStakeout) this.#frameTakes += 1
         // FL-23, F02-R18: straight on to the next level's intro; after the last, the final scenes.
         const next = this.levelIndex + 1
         if (next < LEVEL_LIST.length) this.#playLevel(next)
@@ -245,7 +261,11 @@ export class Game implements Scene {
         return
       }
       case 'stakeout': {
-        if (this.stakeout.update(dt)) this.#sounds.push('snap') // F06-R4, AU-15
+        if (this.stakeout.update(dt)) this.#sounds.push('snap', 'buzz') // F06-R4, AU-15, AU-19
+        if (this.stakeout.steps > this.#stepsHeard) {
+          this.#stepsHeard = this.stakeout.steps
+          this.#sounds.push('step') // AU-18
+        }
         const entry = LEVEL_LIST[this.levelIndex]
         if (entry && this.stakeout.over) this.#play('level-outro', new Run(entry.outro)) // F06-R5
         return
@@ -262,14 +282,32 @@ export class Game implements Scene {
     return this.screen === 'credits' && creditsHeldAt(this.since)
   }
 
+  // F06-R18: the stakeout's intro cut scenes, its play or its outro.
+  get #inStakeout(): boolean {
+    if (LEVEL_LIST[this.levelIndex]?.kind !== 'stakeout') return false
+    if (this.screen === 'stakeout') return true
+    return (
+      this.screen === 'cut' && (this.runKind === 'level-intro' || this.runKind === 'level-outro')
+    )
+  }
+
   // What should be playing now. The platform holds it back until the first tap (AU-07).
   music(): MusicCue {
     if (!this.musicOn) return { piece: null, volume: 0, loop: false, take: 0 } // AU-09, AU-13
     // AU-06, AU-09: once, from the final cut scenes through the credits; after its end, silence.
     if (this.#ending)
       return { piece: 'credits', volume: ENDING_VOLUME, loop: false, take: this.#endingTakes }
+    // AU-16, F06-R18: the stakeout's own piece, from its intro through its outro.
+    if (this.#inStakeout)
+      return { piece: 'stakeout', volume: STAKEOUT_VOLUME, loop: true, take: this.#stakeoutTakes }
     // AU-04, AU-14: one loop through the intro, menu, picker, levels and their cut scenes.
     return { piece: 'frame', volume: FRAME_VOLUME, loop: true, take: this.#frameTakes }
+  }
+
+  // The bed of sound under the play, music toggle or not (AU-17): the stakeout's woods.
+  bed(): BedCue {
+    if (!this.#inStakeout) return { piece: null, volume: 0, loop: false, take: 0 }
+    return { piece: 'woods', volume: WOODS_VOLUME, loop: true, take: this.#stakeoutTakes }
   }
 
   draw(fb: Framebuffer): void {
