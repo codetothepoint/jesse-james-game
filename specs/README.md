@@ -15,6 +15,7 @@ Read top to bottom. Lower rows build on higher ones.
 | 1 | [02-game-flow.md](02-game-flow.md) | The whole game's structure (intro, main menu, levels, cut scenes, ending), the levels in order, and how the player moves between screens | Draft (P01; whole game added; frame built in P02) |
 | 2 | [features/](features/README.md) | One file per scene or mechanic: requirements and acceptance criteria | Draft (P01, P02) |
 | 2 | [03-art-direction.md](03-art-direction.md) | Palette, pixel rules, type, motion; in P02, the placeholders | Draft (P02) |
+| 2 | [characters/](characters/README.md) | The cast: who each character is, how he looks, and the public-domain period photos behind it | Draft (2026-12-13) |
 | 2 | [04-audio.md](04-audio.md) | Music and sound: pieces, moods, when each plays | Draft (P02) |
 | 2 | [05-text.md](05-text.md) | Every word the game shows; in P02, placeholders | Draft (P02) |
 | 3 | [06-architecture.md](06-architecture.md) | Stack-neutral constraints: storage, the screen on the phone; later loop, input, offline, performance | Draft (P02) |
@@ -25,7 +26,7 @@ Read top to bottom. Lower rows build on higher ones.
 
 ## Conventions
 
-- **Requirement IDs.** `G-nn` design rule, `FL-nn` game flow rule, `AR-nn` art direction rule, `AU-nn` audio rule, `TX-nn` text entry, `F01-R1` feature requirement, `F01-AC1` acceptance criterion, `A-nn` architecture constraint, `ADR-nnnn` decision, `ADR-nnnn R-n` a rule inside a decision, `Pnn` pass, `Pnn-Wn` work item, `OQ-nn` open question, `LV-nn` level (given in the order levels are picked, not the order they play). A new prefix is added to this list before it is used. IDs are never reused or renumbered; a removed requirement keeps its ID and is marked "Withdrawn".
+- **Requirement IDs.** `G-nn` design rule, `FL-nn` game flow rule, `AR-nn` art direction rule, `AU-nn` audio rule, `TX-nn` text entry, `F01-R1` feature requirement, `F01-AC1` acceptance criterion, `A-nn` architecture constraint, `ADR-nnnn` decision, `ADR-nnnn R-n` a rule inside a decision, `Pnn` pass, `Pnn-Wn` work item, `OQ-nn` open question, `LV-nn` level (given in the order levels are picked, not the order they play), `CH-nn` character. A new prefix is added to this list before it is used. IDs are never reused or renumbered; a removed requirement keeps its ID and is marked "Withdrawn".
 - **Keywords.** "Must" is required. "Should" is expected unless a stated reason prevents it. "May" is optional.
 - **Acceptance criteria** use Given / When / Then and are written to become automated tests. Tests are named with the ID they cover.
 - **Status line.** Every document starts with `Status:` and one word from the list for its kind:
