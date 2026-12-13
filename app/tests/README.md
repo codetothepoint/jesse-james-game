@@ -11,4 +11,4 @@ Rendering checks compare pixels in the framebuffer, not screenshots, so they run
 
 `unit/text.test.ts` reads `specs/05-text.md` itself, so a word changed in one place and not the other fails.
 
-In `e2e/`, `shell.spec.ts` checks the page itself (scale, taps, manifest, service worker) and `frame.spec.ts` plays the frame (intro to menu, the music toggle across a reload, the picker, the phone held upright); `helpers.ts` holds the steps both share. Most browser tests run on a paused clock (`page.clock`), so timings are exact.
+In `e2e/`, `shell.spec.ts` checks the page itself (scale, taps, manifest, service worker) `frame.spec.ts` plays the frame (intro to menu, the music toggle across a reload, the picker, the phone held upright), and `stakeout.spec.ts` plays into the stakeout (intro, card, objective, a swipe); `helpers.ts` holds the steps they share. Most browser tests run on a paused clock (`page.clock`), so timings are exact.

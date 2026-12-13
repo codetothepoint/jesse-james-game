@@ -4,9 +4,10 @@ import { startLoop } from './engine/loop.ts'
 import { integerScale, Presenter } from './engine/present.ts'
 import { Game } from './game/flow.ts'
 import { renderPiecesInSteps, SAMPLE_RATE } from './game/music/index.ts'
+import { renderSounds, SOUND_VOLUME } from './game/sounds.ts'
 import { HEIGHT, WIDTH } from './game/screen.ts'
 import { MusicPlayer } from './platform/audio.ts'
-import { fitToWindow, onGestureEnd, onTap } from './platform/input.ts'
+import { fitToWindow, onGestureEnd, onRelease, onTap } from './platform/input.ts'
 import { registerServiceWorker } from './platform/service-worker.ts'
 import { loadMusicOn, saveMusicOn } from './platform/storage.ts'
 
@@ -26,6 +27,7 @@ const presenter = new Presenter(canvas, fb)
 // F13-R6, A-01: the music as it was left, remembered on the phone.
 const game = new Game(Math.random, { musicOn: loadMusicOn(), onMusicChange: saveMusicOn })
 const music = new MusicPlayer(SAMPLE_RATE)
+const sounds = renderSounds(SAMPLE_RATE) // AU-15: short, so made at once
 
 // ADR-0003: the pieces render a few notes per frame, after the first frame, so the title keeps
 // drawing. Each frame spends at most RENDER_BUDGET_MS on it.
@@ -73,6 +75,9 @@ onTap(canvas, SCREEN, (x, y) => {
     music.unlock() // AU-07: the tap is the gesture that lets sound play
   })
 })
+onRelease(canvas, SCREEN, (dx, dy) => {
+  game.release(dx, dy)
+})
 onGestureEnd(canvas, () => {
   withSound(() => {
     music.unlock()
@@ -89,6 +94,9 @@ startLoop({
   frame: () => {
     withSound(() => {
       music.update(game.music())
+      for (const sound of game.takeSounds()) {
+        music.playOnce(sound, sounds[sound], SOUND_VOLUME[sound]) // AU-15
+      }
     })
     renderSomeMusic()
   },

@@ -16,8 +16,9 @@ import {
   STEP_TIME,
 } from '../../src/game/stakeout.ts'
 import { GUARD } from '../../src/game/shots.ts'
-import { type Direction, STEPS, swipeOf } from '../../src/game/swipe.ts'
+import { type Direction, swipeOf } from '../../src/game/swipe.ts'
 import { BUBBLE_PHRASES } from '../../src/game/text.ts'
+import { notTwig, pathTo } from './stakeout-way.ts'
 
 // P04-W3: the stakeout's rules (specs/features/F06-level-stakeout.md).
 
@@ -31,36 +32,6 @@ const walk = (s: Stakeout, dir: Direction): void => {
   s.swipe(dir)
   s.update(STEP_TIME)
 }
-const key = (q: Square): string => `${String(q.col)},${String(q.row)}`
-
-// Every way from the start, through squares `allowed` lets Bob stand on, as a path of directions to
-// the nearest square within reach of Frank, or null.
-function pathTo(allowed: (q: Square) => boolean): Direction[] | null {
-  const prev = new Map<string, [string, Direction]>([[key(START), ['', 'up']]])
-  const queue: Square[] = [START]
-  while (queue.length) {
-    const q = queue.shift() as Square
-    if (distanceToFrank(q) <= REACH) {
-      const path: Direction[] = []
-      let k = key(q)
-      while (k !== key(START)) {
-        const [p, d] = prev.get(k) as [string, Direction]
-        path.unshift(d)
-        k = p
-      }
-      return path
-    }
-    for (const d of ['up', 'left', 'right', 'down'] as const) {
-      const [dc, dr] = STEPS[d]
-      const n = { col: q.col + dc, row: q.row + dr }
-      if (prev.has(key(n)) || !open(n.col, n.row) || !allowed(n)) continue
-      prev.set(key(n), [key(q), d])
-      queue.push(n)
-    }
-  }
-  return null
-}
-const notTwig = (q: Square): boolean => cellAt(q.col, q.row) !== 'twig'
 
 describe('F06 the stakeout', () => {
   it('F06-AC4 F06-R11 F06-R3 the layout: its size, Frank, the start, the edge, a twig-free way', () => {
@@ -173,7 +144,7 @@ describe('F06 the stakeout', () => {
     expect(s.bubble).toBeNull()
   })
 
-  it('F06-AC8 seven snaps: the phrases in order then round again; Frank right, left, right...', () => {
+  it('F06-AC8 nine snaps: the phrases in order then round again; Frank right, left, right...', () => {
     const s = ready()
     const phrases: string[] = []
     const offsets: number[] = []
@@ -182,7 +153,7 @@ describe('F06 the stakeout', () => {
     for (let row = 1; row < ROWS; row += 1)
       for (let col = 0; col < COLS; col += 1)
         if (cellAt(col, row) === 'twig') twigs.push({ col, row })
-    for (const t of twigs.slice(0, 7)) {
+    for (const t of twigs.slice(0, 9)) {
       // Place Bob beside the twig and step on: the rules care only for the step's end.
       s.bob = { col: t.col, row: t.row + 1 }
       s.step = { from: s.bob, to: t, t: 0 }
@@ -191,7 +162,7 @@ describe('F06 the stakeout', () => {
       offsets.push(s.frankOffset)
     }
     expect(phrases).toEqual([...BUBBLE_PHRASES, BUBBLE_PHRASES[0]])
-    expect(offsets).toEqual([2, 0, 2, 0, 2, 0, 2])
+    expect(offsets).toEqual([2, 0, 2, 0, 2, 0, 2, 0, 2])
   })
 
   it('F06-AC2 F06-R5 the level ends only within two squares of Frank, then holds 1.0 s', () => {

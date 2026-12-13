@@ -11,6 +11,9 @@ import type { Scene } from './scene.ts'
 import { creditsHeldAt, drawCredits } from './screens.ts'
 import { WIDTH } from './screen.ts'
 import { EPSILON, GUARD, Run } from './shots.ts'
+import { Stakeout } from './stakeout.ts'
+import { drawStakeoutPlay } from './stakeout-draw.ts'
+import { swipeOf } from './swipe.ts'
 import { drawStandIn } from './stand-in.ts'
 import { PICTURE_HINT } from './text.ts'
 
@@ -18,7 +21,9 @@ import { PICTURE_HINT } from './text.ts'
 // its cut scenes, the final cut scenes and the credits, the moves between them, and the music
 // each one asks for.
 
-export type Screen = 'cut' | 'menu' | 'picker' | 'level' | 'credits'
+export type Screen = 'cut' | 'menu' | 'picker' | 'level' | 'stakeout' | 'credits'
+// A one-shot sound the game asks for (specs/04-audio.md AU-15).
+export type Sound = 'snap'
 // Which cut scene run is playing: the intro (F12), a level's intro or outro (F02-R16, F02-R17),
 // or the final cut scenes (F04-R8).
 export type RunKind = 'intro' | 'level-intro' | 'level-outro' | 'final'
@@ -50,6 +55,7 @@ export class Game implements Scene {
   runKind: RunKind = 'intro'
   levelIndex = 0 // the level in game order being played, or about to be
   level: Level
+  stakeout = new Stakeout()
   musicOn: boolean
   readonly #random: Random
   readonly #onMusicChange: ((on: boolean) => void) | undefined
@@ -58,6 +64,12 @@ export class Game implements Scene {
   #frameTakes = 0
   #endingTakes = 0
   #ending = false // The Picture Hangs True has the music: the final cut scenes or the credits
+  #sounds: Sound[] = []
+  // Each screen shown gets a new number. A touch counts as a swipe only on the screen it began on,
+  // and not at all when its press closed the objective card (F06-R12).
+  #shown = 0
+  #touchOn: number | null = null
+  #swallowRelease = false
 
   constructor(random: Random, options: GameOptions = {}) {
     this.#random = random
@@ -69,6 +81,7 @@ export class Game implements Scene {
   #go(screen: Screen): void {
     this.screen = screen
     this.since = 0
+    this.#shown += 1
   }
 
   #play(kind: RunKind, run: Run): void {
@@ -113,6 +126,12 @@ export class Game implements Scene {
         this.#go('menu') // F12-R2
         return
       case 'level-intro':
+        // F06-R16: the stakeout starts fresh.
+        if (LEVEL_LIST[this.levelIndex]?.kind === 'stakeout') {
+          this.stakeout = new Stakeout()
+          this.#go('stakeout')
+          return
+        }
         // F02-R16: the level starts fresh, with a new starting tilt and winning nudge.
         this.level = new Level(this.#random)
         this.#settledAt = null
@@ -135,6 +154,8 @@ export class Game implements Scene {
   }
 
   tap(x: number, y: number): void {
+    this.#touchOn = this.#shown
+    this.#swallowRelease = false
     switch (this.screen) {
       case 'cut':
         if (this.run.tap()) this.#afterRun() // F03-R9
@@ -172,10 +193,36 @@ export class Game implements Scene {
         if (this.since < GUARD - EPSILON) return // FL-27, F02-R5
         this.level.tap(x, y)
         return
+      case 'stakeout':
+        // F06-R12: a tap past the guard closes the objective card; its touch moves nobody.
+        if (this.stakeout.closeObjective()) this.#swallowRelease = true
+        return
       case 'credits':
         if (this.since >= GUARD - EPSILON) this.#backToMenu() // F04-R12, FL-25
         return
     }
+  }
+
+  // The end of a touch, `dx` and `dy` game pixels from where it began. G-03, F06-R2: on the
+  // stakeout, a long enough one is a swipe that steps Bob.
+  release(dx: number, dy: number): void {
+    const own = this.#touchOn === this.#shown
+    const swallow = this.#swallowRelease
+    this.#touchOn = null
+    this.#swallowRelease = false
+    if (this.screen !== 'stakeout' || !own || swallow) return
+    const dir = swipeOf(dx, dy)
+    if (dir === null) return
+    if (this.stakeout.objective)
+      this.stakeout.closeObjective() // F06-R12
+    else this.stakeout.swipe(dir)
+  }
+
+  // The one-shot sounds asked for since the last call (AU-15). They play with the music off too.
+  takeSounds(): Sound[] {
+    const sounds = this.#sounds
+    this.#sounds = []
+    return sounds
   }
 
   update(dt: number): void {
@@ -195,6 +242,12 @@ export class Game implements Scene {
           this.since - this.#settledAt >= LEVEL_HOLDS - EPSILON
         )
           this.#play('level-outro', new Run(entry.outro))
+        return
+      }
+      case 'stakeout': {
+        if (this.stakeout.update(dt)) this.#sounds.push('snap') // F06-R4, AU-15
+        const entry = LEVEL_LIST[this.levelIndex]
+        if (entry && this.stakeout.over) this.#play('level-outro', new Run(entry.outro)) // F06-R5
         return
       }
       case 'menu':
@@ -238,6 +291,9 @@ export class Game implements Scene {
           drawText(fb, FONT, PICTURE_HINT, WIDTH / 2, 152, WHITE, 'center')
         return
       }
+      case 'stakeout':
+        drawStakeoutPlay(fb, this.stakeout)
+        return
       case 'credits':
         drawCredits(fb, this.since)
         return

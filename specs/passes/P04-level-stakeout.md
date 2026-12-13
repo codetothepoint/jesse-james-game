@@ -27,8 +27,8 @@ Each follows from the owner's design; each is his to change at the phone check.
 Asked in this pass, one at a time; the build goes on with what does not depend on them.
 
 - **Colours** ([OQ-19](../open-questions.md)), answered 2026-12-13: the level in Retro Diffusion's full colour, the same across intro, play and outro; every card in AR-19's eight colours.
-- **The title card standard** ([OQ-20](../open-questions.md)): colours, tap and slow timing answered 2026-12-13 (F03-R14). Open: whether the Wood type face is plain enough.
-- **Bob's thought bubble phrases** (TX-39 to TX-44): the owner turned down the common oaths; odd ones of Bob's own are with him. The common ones stand in until he picks.
+- **The title card standard** ([OQ-20](../open-questions.md)): answered 2026-12-13 (F03-R14); the face is ours to pick, now the Book face (AR-21).
+- **Bob's thought bubble phrases** (TX-39 to TX-44, TX-49, TX-50): eight placeholders, which the owner will rewrite (2026-12-13).
 - **The top-down art** ([OQ-21](../open-questions.md)): generating the map's tiles and the two figures seen from above with Retro Diffusion spends his plan. Drawn meanwhile in code (AR-30).
 - **The outro's words** (TX-45 to TX-47): drafted for his review.
 
@@ -87,8 +87,8 @@ Out of scope: the level's music; restyling the frame (P03); every other level.
 
 ### P04-W4 The title card standard and the card font
 
-- **Read:** F03-R14, F03-R15, AR-21, AR-29, TX-35.
-- **Deliverables:** the Wood type face in `generated/fonts.ts` by script; title cards with and without a portrait; the card's time from its characters; the fade.
+- **Read:** F03-R14, F03-R15, AR-21, AR-29.
+- **Deliverables:** the Book face (AR-21) in `generated/fonts.ts` by script; title cards with and without a portrait; the card's time from its characters; the fade.
 - **Covers:** F03-R14, F03-R15, AR-21, AR-29.
 
 ### P04-W5 Drawing the map, the snap, the cut scenes

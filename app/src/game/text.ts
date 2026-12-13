@@ -40,35 +40,37 @@ export const CREDITS_ROLL = [
 ] as const
 export const CREDITS_HINT = 'Tap to go back to the menu' // TX-34
 
-// The stakeout (F06). Title cards are set in capitals (TX-35).
+// The stakeout (F06), in sentence case (TX-35 withdrawn).
 export const STAKEOUT_NAME = 'The stakeout' // TX-48
 export const BOB_INTRO_CARD = [
-  'IF I SHOW THEM MY PROWESS, FRANK AND JESSE WILL RIGHTLY HAVE US IN THE JAMES GANG.', // TX-36
+  'If I show them my prowess, Frank and Jesse will rightly have us in the James Gang.', // TX-36
   '',
-  'I OUGHT SNEAK UP ON FRANK TO SHOW HIM MY CUNNING.', // TX-37
+  'I ought sneak up on Frank to show him my cunning.', // TX-37
 ] as const
 // TX-38
 export const OBJECTIVE_CARD = [
-  'OBJECTIVE',
+  'Objective',
   '',
-  'SLYLY APPROACH FRANK TO GAIN HIS TRUST.',
+  'Slyly approach Frank to gain his trust.',
   '',
-  'SWIPE UP, DOWN, LEFT OR RIGHT TO STEP.',
+  'Swipe up, down, left or right to step.',
 ] as const
-// TX-39 to TX-44: the thought bubble, in order.
+// TX-39 to TX-44, TX-49, TX-50: the thought bubble, in order. Placeholders the owner will rewrite.
 export const BUBBLE_PHRASES = [
-  'MY CUNNING!',
-  'TARNATION!',
-  'CONSARN IT!',
-  'DAD-BLAME IT!',
-  'THUNDERATION!',
-  'HANG IT ALL!',
+  'A most injudicious twig.',
+  'Hush, feet. Be circumspect.',
+  'I am a shadow. A sizeable, audible shadow.',
+  'That twig was not in my stratagem.',
+  'Steady, Robert. Exhibit the prowess.',
+  'The ground is in cahoots with Frank, evidently.',
+  'Quieter, boots. With more decorum.',
+  'A trifling noise. Inconsequential, near enough.',
 ] as const
 // TX-45 to TX-47: the outro's cards.
 export const FRANK_OUTRO_CARD = [
-  'I HEARD YOU COMING CLEAR BACK AT THE CREEK, BOY. A HOG IN A CORNCRIB MAKES LESS RACKET.',
+  'I heard you coming clear back at the creek, boy. A hog in a corncrib makes less racket.',
 ] as const
 export const BOB_OUTRO_CARD = [
-  "I AIM TO RIDE WITH THE JAMES GANG, MR. JAMES. I'VE GOT SAND, AND I'M HANDY.",
+  "I aim to ride with the James Gang, Mr. James. I've got sand, and I'm handy.",
 ] as const
-export const FRANK_LAST_CARD = ["GIT ON HOME, BOY. AND DON'T COME CREEPING BACK."] as const
+export const FRANK_LAST_CARD = ["Git on home, boy. And don't come creeping back."] as const

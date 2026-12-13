@@ -58,18 +58,27 @@ export async function toMenu(page: Page): Promise<void> {
   await tapPastGuard(page, 1, 1) // the intro's title card: the main menu opens
 }
 
-// The centres of the menu's buttons (F13-R2) and the picker's first level (F13-R8).
+// The centres of the menu's buttons (F13-R2) and the picker's levels (F13-R8): the stakeout
+// first, the stand-in picture level second.
 export const BUTTON = {
   start: { x: 160, y: 58 },
   levels: { x: 160, y: 86 },
   credits: { x: 160, y: 114 },
   music: { x: 160, y: 142 },
   firstLevel: { x: 160, y: 50 },
+  secondLevel: { x: 160, y: 76 },
   back: { x: 40, y: 18 },
 } as const
 
-// From the intro, through the menu, START into the first level's intro.
+// From the intro, through the menu, START into the first level's intro: the stakeout (F06).
 export async function startLevel(page: Page): Promise<void> {
   await toMenu(page)
   await tapPastGuard(page, BUTTON.start.x, BUTTON.start.y)
+}
+
+// From the intro, through the menu and the picker, into the stand-in picture level's intro.
+export async function startPictureLevel(page: Page): Promise<void> {
+  await toMenu(page)
+  await tapPastGuard(page, BUTTON.levels.x, BUTTON.levels.y)
+  await tapPastGuard(page, BUTTON.secondLevel.x, BUTTON.secondLevel.y)
 }

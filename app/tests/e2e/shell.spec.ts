@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { APP, SCREEN } from '../../src/app.ts'
 import { BLACK, GREY, WHITE } from '../../src/game/colors.ts'
-import { blockAt, openPaused, pixelAt, startLevel, tapAt, tapPastGuard } from './helpers.ts'
+import { blockAt, openPaused, pixelAt, startPictureLevel, tapAt, tapPastGuard } from './helpers.ts'
 
 // Pass 0 (specs/passes/P00-scaffold.md): the production build loads under the base path, draws into
 // the canvas at a whole-number scale, maps taps to the right game pixel, and is installable.
@@ -43,7 +43,7 @@ test('F12-AC3 F13-AC2 F02-R5 through the intro and menu; a tap lands under the f
   page,
 }) => {
   await openPaused(page)
-  await startLevel(page)
+  await startPictureLevel(page)
   await tapPastGuard(page, 1, 1) // the level's intro card
   await tapPastGuard(page, 1, 1) // its animated shot: the level starts
   await page.clock.runFor(600) // past the level's own guard (FL-27)
@@ -58,7 +58,7 @@ test('F02-R16 F03-AC4 the level intro card shows; a tap past the guard moves on 
   page,
 }) => {
   await openPaused(page)
-  await startLevel(page)
+  await startPictureLevel(page)
   await page.clock.runFor(100)
   // AR-16: the card's grey rule, 8 px in, on black.
   expect(await pixelAt(page, 8, 90)).toEqual([...GREY])

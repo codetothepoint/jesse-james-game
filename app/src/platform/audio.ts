@@ -134,6 +134,32 @@ export class MusicPlayer {
     this.#started = { piece: wish.piece, take: wish.take }
   }
 
+  // Plays a short sound once, over whatever music is playing (AU-15). Before the first tap there
+  // is no sound at all, so it is dropped.
+  playOnce(name: string, samples: Float32Array, volume: number): void {
+    const context = this.#context
+    if (!context) {
+      return
+    }
+    let buffer = this.#buffers.get(name)
+    if (!buffer) {
+      buffer = context.createBuffer(1, samples.length, this.#rate)
+      buffer.getChannelData(0).set(samples)
+      this.#buffers.set(name, buffer)
+    }
+    const source = context.createBufferSource()
+    source.buffer = buffer
+    const gain = context.createGain()
+    gain.gain.value = volume
+    source.connect(gain)
+    gain.connect(context.destination)
+    source.addEventListener('ended', () => {
+      source.disconnect()
+      gain.disconnect()
+    })
+    source.start()
+  }
+
   #stop(): void {
     const playing = this.#playing
     if (playing) {

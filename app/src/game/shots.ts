@@ -3,16 +3,29 @@ import type { Framebuffer } from '../engine/framebuffer.ts'
 import { drawCard } from './card.ts'
 import { BLACK, GREY, LIGHT, WHITE } from './colors.ts'
 import { FONT } from './fonts.ts'
+import type { Speaker } from './art.ts'
 import { WIDTH } from './screen.ts'
+import { drawStakeoutShot, type StakeoutBeat } from './stakeout-scenes.ts'
+import { cardTime, drawTitleCard } from './title-card.ts'
 
 // specs/features/F03-cards.md: cut scenes as runs of shots, each a title card or an animated shot.
+// `card` and `animated` are the frame's placeholders (AR-16, AR-17); `title` is the title card
+// standard (F03-R14, F03-R15) and `stakeout` an animated shot on the stakeout's scene (AR-28).
 
 export type Shot =
   | { readonly kind: 'card'; readonly lines: readonly string[] }
   | { readonly kind: 'animated'; readonly label: string }
+  | { readonly kind: 'title'; readonly lines: readonly string[]; readonly speaker: Speaker | null }
+  | { readonly kind: 'stakeout'; readonly beat: StakeoutBeat }
 
 export const card = (lines: readonly string[]): Shot => ({ kind: 'card', lines })
 export const animated = (label: string): Shot => ({ kind: 'animated', label })
+export const title = (lines: readonly string[], speaker: Speaker | null = null): Shot => ({
+  kind: 'title',
+  lines,
+  speaker,
+})
+export const stakeoutShot = (beat: StakeoutBeat): Shot => ({ kind: 'stakeout', beat })
 
 export const CARD_TIME = 5 // F03-R8
 export const ANIMATED_TIME = 4
@@ -21,7 +34,17 @@ export const GUARD = 0.5 // F03-R9, FL-18: a tap this soon after a screen appear
 // Frame times add up in floating point; a nanosecond either way is the same moment.
 export const EPSILON = 1e-9
 
-export const shotTime = (shot: Shot): number => (shot.kind === 'card' ? CARD_TIME : ANIMATED_TIME)
+export function shotTime(shot: Shot): number {
+  switch (shot.kind) {
+    case 'card':
+      return CARD_TIME
+    case 'title':
+      return cardTime(shot.lines) // F03-R14
+    case 'animated':
+    case 'stakeout':
+      return ANIMATED_TIME
+  }
+}
 
 // F03-R7 to F03-R10: one run of shots. Each shot starts fresh; a tap past its guard ends only it.
 export class Run {
@@ -70,8 +93,20 @@ export class Run {
       return
     }
     const shot = this.shot
-    if (shot.kind === 'card') drawCard(fb, shot.lines)
-    else drawAnimated(fb, shot.label, this.since / ANIMATED_TIME)
+    switch (shot.kind) {
+      case 'card':
+        drawCard(fb, shot.lines)
+        return
+      case 'animated':
+        drawAnimated(fb, shot.label, this.since / ANIMATED_TIME)
+        return
+      case 'title':
+        drawTitleCard(fb, shot.lines, shot.speaker, this.since, shotTime(shot))
+        return
+      case 'stakeout':
+        drawStakeoutShot(fb, shot.beat, this.since)
+        return
+    }
   }
 }
 

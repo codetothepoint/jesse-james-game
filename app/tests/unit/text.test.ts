@@ -59,6 +59,17 @@ describe('TX the text matches specs/05-text.md', () => {
     for (const [id, text] of Object.entries(blocks)) expect([...text], id).toEqual(block(id))
   })
 
+  it('TX-36 to TX-50 the stakeout', () => {
+    expect([TEXT.STAKEOUT_NAME]).toEqual(quoted('TX-48'))
+    expect([...TEXT.BOB_INTRO_CARD]).toEqual([...quoted('TX-36'), '', ...quoted('TX-37')])
+    expect([...TEXT.OBJECTIVE_CARD]).toEqual(block('TX-38'))
+    const phrases = ['TX-39', 'TX-40', 'TX-41', 'TX-42', 'TX-43', 'TX-44', 'TX-49', 'TX-50']
+    expect([...TEXT.BUBBLE_PHRASES]).toEqual(phrases.flatMap(quoted))
+    expect([...TEXT.FRANK_OUTRO_CARD]).toEqual(quoted('TX-45'))
+    expect([...TEXT.BOB_OUTRO_CARD]).toEqual(quoted('TX-46'))
+    expect([...TEXT.FRANK_LAST_CARD]).toEqual(quoted('TX-47'))
+  })
+
   it('TX-02 to TX-14 are withdrawn', () => {
     expect(SPEC).toContain('- **TX-02** to **TX-14**: Withdrawn')
   })

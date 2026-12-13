@@ -57,15 +57,18 @@ test('A-01 F13-AC4 F13-R6 music off is remembered after a reload', async ({ page
   expect(await page.evaluate(() => localStorage.getItem('jjg-music'))).toBe('on')
 })
 
-test('FL-13 F13-AC6 the picker opens the stand-in level from its intro', async ({ page }) => {
+test('FL-13 F13-AC6 the picker opens the stand-in level, its second, from its intro', async ({
+  page,
+}) => {
   await openPaused(page)
   await toMenu(page)
   await tapPastGuard(page, BUTTON.levels.x, BUTTON.levels.y)
   await page.clock.runFor(100)
-  // F13-R8: BACK's outline at (8, 8) and the level's at (60, 40).
+  // F13-R8: BACK's outline at (8, 8) and the levels' at (60, 40) and (60, 66).
   expect(await pixelAt(page, 8, 18)).toEqual([...GREY])
   expect(await pixelAt(page, 60, 50)).toEqual([...GREY])
-  await tapPastGuard(page, BUTTON.firstLevel.x, BUTTON.firstLevel.y)
+  expect(await pixelAt(page, 60, 76)).toEqual([...GREY])
+  await tapPastGuard(page, BUTTON.secondLevel.x, BUTTON.secondLevel.y)
   await page.clock.runFor(100)
   expect(await pixelAt(page, 8, 90)).toEqual([...GREY]) // F02-R16: the intro's title card (AR-16)
   await tapPastGuard(page, 1, 1)

@@ -37,6 +37,7 @@ function winLevel(game: Game): void {
   }
   for (let i = 0; i < 600 && game.screen === 'level'; i += 1) game.update(STEP)
 }
+const PICTURE = LEVEL_LIST.findIndex((l) => l.kind === 'picture')
 const frame = (take: number) => ({ piece: 'frame', volume: FRAME_VOLUME, loop: true, take })
 
 describe('AU-04 AU-14 Dust on the Frame runs through the frame without starting over', () => {
@@ -51,7 +52,7 @@ describe('AU-04 AU-14 Dust on the Frame runs through the frame without starting 
     press(game, 'levels')
     seen.push(game.music())
     game.update(GUARD)
-    const b = levelButton(0)
+    const b = levelButton(PICTURE)
     game.tap(b.x + 1, b.y + 1)
     seen.push(game.music())
     skipRun(game)
@@ -69,7 +70,10 @@ describe('AU-06 AU-09 The Picture Hangs True', () => {
     const game = new Game(seeded(2))
     const before = game.music().take
     toMenu(game)
-    press(game, 'start')
+    press(game, 'levels')
+    game.update(GUARD)
+    const b = levelButton(PICTURE)
+    game.tap(b.x + 1, b.y + 1)
     skipRun(game)
     winLevel(game)
     skipRun(game) // the outro

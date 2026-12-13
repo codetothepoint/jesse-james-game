@@ -14,10 +14,22 @@ import {
 } from '../../src/game/menu.ts'
 import { CREDITS_SPEED, creditsTop } from '../../src/game/screens.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
-import { ANIMATED_TIME, animated, card, CARD_TIME, GUARD, shotTime } from '../../src/game/shots.ts'
+import {
+  ANIMATED_TIME,
+  animated,
+  card,
+  CARD_TIME,
+  GUARD,
+  shotTime,
+  stakeoutShot,
+  title,
+} from '../../src/game/shots.ts'
+import { STEP_TIME } from '../../src/game/stakeout.ts'
+import { STEPS } from '../../src/game/swipe.ts'
 import { placement } from '../../src/game/stand-in.ts'
 import * as TEXT from '../../src/game/text.ts'
 import { CREDITS_ROLL, MUSIC_OFF, MUSIC_ON } from '../../src/game/text.ts'
+import { pathTo } from './stakeout-way.ts'
 
 // P02-W2: the frame (specs/02-game-flow.md, F02, F04, F12, F13).
 
@@ -55,6 +67,29 @@ function skipRun(game: Game): void {
     game.tap(1, 1)
   }
 }
+// The stand-in picture level comes after the stakeout from P04 (F13).
+const PICTURE = LEVEL_LIST.findIndex((l) => l.kind === 'picture')
+// From the menu, through the picker, to the picture level's intro.
+function toPicture(game: Game): void {
+  press(game, 'levels')
+  game.update(GUARD)
+  tapBox(game, levelButton(PICTURE))
+  expect(game.runKind).toBe('level-intro')
+}
+// Closes the objective card and swipes Bob along the shortest way to Frank (F06-R2, F06-R12).
+function winStakeout(game: Game): void {
+  expect(game.screen).toBe('stakeout')
+  game.update(GUARD)
+  game.tap(1, 1)
+  game.release(0, 0)
+  for (const dir of pathTo(() => true) ?? []) {
+    const [dc, dr] = STEPS[dir]
+    game.tap(100, 100)
+    game.release(dc * 20, dr * 20)
+    run(game, STEP_TIME + STEP)
+  }
+  expect(game.stakeout.met).toBe(true)
+}
 // Plays the level until the winning swing has settled.
 function winLevel(game: Game): void {
   expect(game.screen).toBe('level')
@@ -87,12 +122,21 @@ describe('the numbers in the spec', () => {
 
   it('F12-R1 F02-R16 F02-R17 F04-R8 each cut scene has its own words, in order', () => {
     expect(INTRO).toEqual([animated(TEXT.INTRO_SHOT), card(TEXT.INTRO_CARD)])
-    expect(LEVEL_LIST[0]?.name).toBe(TEXT.PICTURE_NAME)
-    expect(LEVEL_LIST[0]?.intro).toEqual([
+    expect(LEVEL_LIST.map((l) => l.kind)).toEqual(['stakeout', 'picture']) // F13, P04
+    expect(LEVEL_LIST[0]?.name).toBe(TEXT.STAKEOUT_NAME)
+    expect(LEVEL_LIST[0]?.intro).toEqual([stakeoutShot('creep'), title(TEXT.BOB_INTRO_CARD, 'bob')])
+    expect(LEVEL_LIST[0]?.outro).toEqual([
+      stakeoutShot('turn'),
+      title(TEXT.FRANK_OUTRO_CARD, 'frank'),
+      title(TEXT.BOB_OUTRO_CARD, 'bob'),
+      title(TEXT.FRANK_LAST_CARD, 'frank'),
+    ])
+    expect(LEVEL_LIST[1]?.name).toBe(TEXT.PICTURE_NAME)
+    expect(LEVEL_LIST[1]?.intro).toEqual([
       card(TEXT.PICTURE_INTRO_CARD),
       animated(TEXT.PICTURE_INTRO_SHOT),
     ])
-    expect(LEVEL_LIST[0]?.outro).toEqual([
+    expect(LEVEL_LIST[1]?.outro).toEqual([
       animated(TEXT.PICTURE_OUTRO_SHOT),
       card(TEXT.PICTURE_OUTRO_CARD),
     ])
@@ -214,8 +258,9 @@ describe('F13 the main menu and the level picker', () => {
     game.update(GUARD)
     game.tap(160, 30) // between BACK and the first level
     expect(game.screen).toBe('picker')
-    expect(LEVEL_LIST).toHaveLength(1)
+    expect(LEVEL_LIST).toHaveLength(2)
     expect(levelButton(0)).toEqual({ x: 60, y: 40, w: 200, h: 20 })
+    expect(levelButton(1)).toEqual({ x: 60, y: 66, w: 200, h: 20 })
     tapBox(game, levelButton(0))
     expect(game.screen).toBe('cut')
     expect(game.runKind).toBe('level-intro')
@@ -227,7 +272,7 @@ describe('F02 the stand-in level and its cut scenes', () => {
   it('F02-AC10 F02-R16 its intro plays first: a card then an animated shot; each start is fresh', () => {
     const game = new Game(seeded(6))
     toMenu(game)
-    press(game, 'start')
+    toPicture(game)
     expect(game.run.shots.map((s) => s.kind)).toEqual(['card', 'animated'])
     const before = game.level
     runUntil(game, 'level')
@@ -241,7 +286,7 @@ describe('F02 the stand-in level and its cut scenes', () => {
     game.tap(1, 1)
     game.update(GUARD)
     const played = game.level
-    press(game, 'start')
+    toPicture(game)
     skipRun(game)
     expect(game.level).not.toBe(played)
     expect(game.level.nudges).toBe(0)
@@ -251,7 +296,7 @@ describe('F02 the stand-in level and its cut scenes', () => {
   it('F02-R4 the hint shows until the first tap', () => {
     const game = new Game(seeded(7))
     toMenu(game)
-    press(game, 'start')
+    toPicture(game)
     skipRun(game)
     const fb = new Framebuffer(WIDTH, HEIGHT)
     game.draw(fb)
@@ -268,7 +313,7 @@ describe('F02 the stand-in level and its cut scenes', () => {
   it('F02-AC9 F02-R14 F02-R17 after the swing settles, taps do nothing, and 1.4 s later the outro', () => {
     const game = new Game(seeded(8))
     toMenu(game)
-    press(game, 'start')
+    toPicture(game)
     skipRun(game)
     winLevel(game)
     // Wait for the settle: the screen stays the level for 1.4 s after it.
@@ -291,9 +336,7 @@ describe('F02 the stand-in level and its cut scenes', () => {
   it('F02-AC11 F04-AC5 after the outro, the four final shots in order, then the credits', () => {
     const game = new Game(seeded(9))
     toMenu(game)
-    press(game, 'levels')
-    game.update(GUARD)
-    tapBox(game, levelButton(0)) // F13-R9: from the picker, play goes straight on just the same
+    toPicture(game) // F13-R9: from the picker, play goes straight on just the same
     skipRun(game)
     winLevel(game)
     runUntil(game, 'cut')
@@ -393,7 +436,7 @@ describe('the whole frame', () => {
     press(game, 'levels')
     check(game, 'picker')
     game.update(GUARD)
-    tapBox(game, levelButton(0))
+    tapBox(game, levelButton(PICTURE)) // the stakeout is in its own colours (OQ-19)
     skipRun(game)
     check(game, 'level')
     game.update(GUARD)
@@ -424,8 +467,19 @@ describe('the whole frame', () => {
     press(game, 'levels')
     look()
     game.update(GUARD)
-    tapBox(game, levelButton(0))
+    tapBox(game, BACK_BUTTON)
+    game.update(GUARD)
+    press(game, 'start') // F13-R4: the first level, the stakeout
     look()
+    skipRun(game)
+    look()
+    winStakeout(game)
+    look()
+    runUntil(game, 'cut') // its outro, then straight on to the next level's intro (FL-23)
+    expect(game.runKind).toBe('level-outro')
+    look()
+    skipRun(game)
+    expect(game.runKind).toBe('level-intro')
     skipRun(game)
     look()
     winLevel(game)
@@ -438,6 +492,6 @@ describe('the whole frame', () => {
     look()
     game.tap(1, 1) // FL-25: back to the menu, not the intro
     expect(game.screen).toBe('menu')
-    expect([...screens].sort()).toEqual(['credits', 'cut', 'level', 'menu', 'picker'])
+    expect([...screens].sort()).toEqual(['credits', 'cut', 'level', 'menu', 'picker', 'stakeout'])
   })
 })

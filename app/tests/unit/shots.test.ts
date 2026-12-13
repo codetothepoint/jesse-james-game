@@ -72,10 +72,11 @@ describe('F03 shots and runs', () => {
       ...LEVEL_LIST.flatMap((l) => [...l.intro, ...l.outro]),
     ]
     for (const shot of shots) {
-      if (shot.kind !== 'card') {
+      if (shot.kind === 'animated') {
         expect(textWidth(FONT, shot.label), shot.label).toBeLessThanOrEqual(WIDTH)
         continue
       }
+      if (shot.kind !== 'card') continue // the title card standard: title-card.test.ts
       const lines = cardLines(shot.lines)
       for (const line of lines) expect(textWidth(FONT, line), line).toBeLessThanOrEqual(280)
       const top = cardTop(lines)

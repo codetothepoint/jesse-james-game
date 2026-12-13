@@ -1,6 +1,7 @@
 import { EPSILON, GUARD } from './shots.ts'
 import { type Direction, STEPS } from './swipe.ts'
-import { BUBBLE_PHRASES } from './text.ts'
+import { BUBBLE_PHRASES, OBJECTIVE_CARD } from './text.ts'
+import { cardTime } from './title-card.ts'
 
 // specs/features/F06-level-stakeout.md: the stakeout's rules. Bob steps one square a swipe toward
 // Frank across a map of rocks, bushes, trees and twigs; a twig snaps, Frank shifts and a thought
@@ -66,6 +67,7 @@ export const BUBBLE_TIME = 2.5 // F06-R15
 export const REACH = 2 // F06-R5: squares across plus squares down
 export const END_HOLD = 1.0 // F06-R5: the outro begins this long after the objective is met
 export const FRANK_SHIFT = 2 // F06-R14, px
+export const OBJECTIVE_TIME = cardTime(OBJECTIVE_CARD) // F06-R12, F03-R14
 
 export const distanceToFrank = (s: Square): number =>
   Math.abs(s.col - FRANK.col) + Math.abs(s.row - FRANK.row)
@@ -140,6 +142,8 @@ export class Stakeout {
   // Moves time on. Returns true when a twig snapped in this update (F06-R4, AU-15).
   update(dt: number): boolean {
     this.since += dt
+    // F06-R12: untouched, the objective card fades out after its time (F03-R14).
+    if (this.objective && this.since >= OBJECTIVE_TIME - EPSILON) this.objective = false
     if (this.bubble) {
       this.bubble.left -= dt
       if (this.bubble.left <= EPSILON) this.bubble = null

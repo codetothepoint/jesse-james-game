@@ -6,7 +6,7 @@ Every word the game shows, exactly. A blank line inside an entry is a blank line
 
 Apart from the game's name (TX-01, the owner's), every word below is a **placeholder** ([P02](passes/P02-game-frame.md), Plumbing only): it labels what goes where, so the frame can be played. The frame's real words come in [P03](passes/P03-look-and-sound.md), and each level's in its level pass.
 
-- **TX-35 Capitals on title cards.** The title card font (AR-21) has capitals only, so every title card's words are set in capitals, from the moment P03 puts that font in the game (the placeholders below keep the stock font until then).
+- **TX-35** Withdrawn (P04). Title cards were to be set in capitals because the Wood type face had no lower case. The owner scrapped that face (2026-12-13), and the Book face (AR-21) has both cases, so cards are set in ordinary sentence case like the rest of the game.
 
 ## Withdrawn
 
@@ -56,23 +56,30 @@ Apart from the game's name (TX-01, the owner's), every word below is a **placeho
 
 ## The stakeout ([F06](features/F06-level-stakeout.md))
 
-The owner wrote TX-36, TX-37 and TX-39 (2026-12-13). TX-40 to TX-44 were suggested to him the same day for the thought bubble, and he turned them down: "I don't like those suggested phrases. They are too \"common\". We need odd-sounding phrases that convey the strange way Bob's mind works. He should use a mix of simple and oddly specific vocabulary that makes you feel he is injecting \"fancy\" words into speech or thought." New ones are with him; TX-40 to TX-44 stand in until he picks. TX-38 and TX-45 to TX-47 are drafts for his review. Title cards are set in capitals (TX-35).
+The owner wrote TX-36 and TX-37 (2026-12-13). The thought bubble's phrases are **placeholders** the owner will rewrite: "I'll have to work on the phrases. These are better, but they need work. For now, let's use a set of placeholder phrases. 8 total is fine." (2026-12-13). They follow his brief: "odd-sounding phrases that convey the strange way Bob's mind works. He should use a mix of simple and oddly specific vocabulary that makes you feel he is injecting \"fancy\" words into speech or thought." His first bubble line, `My cunning!`, and the common oaths suggested before (`Tarnation!` and the like, which he turned down as "too common") are not in the set. TX-38 and TX-45 to TX-47 are drafts for his review.
 
 - **TX-48** The picker's button: `The stakeout`
-- **TX-36** Bob's intro card, first line: `IF I SHOW THEM MY PROWESS, FRANK AND JESSE WILL RIGHTLY HAVE US IN THE JAMES GANG.`
-- **TX-37** Bob's intro card, second line, under the first after a blank line: `I OUGHT SNEAK UP ON FRANK TO SHOW HIM MY CUNNING.`
+- **TX-36** Bob's intro card, first line: `If I show them my prowess, Frank and Jesse will rightly have us in the James Gang.`
+- **TX-37** Bob's intro card, second line, under the first after a blank line: `I ought sneak up on Frank to show him my cunning.`
 - **TX-38** The objective card:
   ```
-  OBJECTIVE
+  Objective
 
-  SLYLY APPROACH FRANK TO GAIN HIS TRUST.
+  Slyly approach Frank to gain his trust.
 
-  SWIPE UP, DOWN, LEFT OR RIGHT TO STEP.
+  Swipe up, down, left or right to step.
   ```
-- **TX-39** to **TX-44** The thought bubble, in order: `MY CUNNING!`, `TARNATION!`, `CONSARN IT!`, `DAD-BLAME IT!`, `THUNDERATION!`, `HANG IT ALL!`
-- **TX-45** Frank's first outro card: `I HEARD YOU COMING CLEAR BACK AT THE CREEK, BOY. A HOG IN A CORNCRIB MAKES LESS RACKET.`
-- **TX-46** Bob's outro card: `I AIM TO RIDE WITH THE JAMES GANG, MR. JAMES. I'VE GOT SAND, AND I'M HANDY.`
-- **TX-47** Frank's last outro card: `GIT ON HOME, BOY. AND DON'T COME CREEPING BACK.`
+- **TX-39** The thought bubble, first phrase: `A most injudicious twig.`
+- **TX-40** Second: `Hush, feet. Be circumspect.`
+- **TX-41** Third: `I am a shadow. A sizeable, audible shadow.`
+- **TX-42** Fourth: `That twig was not in my stratagem.`
+- **TX-43** Fifth: `Steady, Robert. Exhibit the prowess.`
+- **TX-44** Sixth: `The ground is in cahoots with Frank, evidently.`
+- **TX-49** Seventh: `Quieter, boots. With more decorum.`
+- **TX-50** Eighth, the last: `A trifling noise. Inconsequential, near enough.`
+- **TX-45** Frank's first outro card: `I heard you coming clear back at the creek, boy. A hog in a corncrib makes less racket.`
+- **TX-46** Bob's outro card: `I aim to ride with the James Gang, Mr. James. I've got sand, and I'm handy.`
+- **TX-47** Frank's last outro card: `Git on home, boy. And don't come creeping back.`
 
 ## Ending ([F04](features/F04-ending.md))
 

@@ -1,6 +1,9 @@
 # Fonts
 
-Source font for the game's bitmap face ([AR-13](../../../specs/03-art-direction.md)), a stock placeholder until [P03](../../../specs/passes/P03-look-and-sound.md) chooses the game's fonts. `scripts/build-fonts.py` rasterises it into `src/generated/fonts.ts`; the font file itself does not ship.
+The game's fonts. `scripts/build-fonts.py` makes them into `src/generated/fonts.ts`; these files themselves do not ship.
+
+- `bookface.py`: the Book face ([AR-21](../../../specs/03-art-direction.md)), the card and thought-bubble face, drawn pixel by pixel for the game, so it has no licence of its own.
+- `VT323-Regular.ttf`: the stock menu face ([AR-13](../../../specs/03-art-direction.md)), a placeholder until [P03](../../../specs/passes/P03-look-and-sound.md) restyles the menus.
 
 | File                | Font                                | Source       | Licence                                    |
 | ------------------- | ----------------------------------- | ------------ | ------------------------------------------ |

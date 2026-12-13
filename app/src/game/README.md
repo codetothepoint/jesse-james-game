@@ -12,8 +12,15 @@ Scenes and the rules the spec describes. Everything is drawn in placeholder shap
 | `levels.ts`                 | The built levels in game order with their intro and outro cut scenes, the intro and the final cut scenes (FL-13, F02, F04, F12)                                        |
 | `menu.ts`                   | The main menu and the level picker: button boxes, what a tap presses, drawing (F13, AR-18)                                                                             |
 | `text.ts`                   | Every word the game shows (specs/05-text.md)                                                                                                                           |
-| `fonts.ts`                  | The one stock face, VT323 at 20 px (AR-13)                                                                                                                             |
-| `colors.ts`                 | The five placeholder greys (AR-14)                                                                                                                                     |
+| `fonts.ts`                  | The stock menu face, VT323 at 20 px (AR-13), and the Book face for cards and bubbles (AR-21)                                                                           |
+| `title-card.ts`             | The title card standard: look, portrait, time by characters, fade; pop-up cards (F03-R14, F03-R15, AR-21)                                                              |
+| `art.ts`                    | The generated pictures: the stakeout's layers and the portraits (AR-28, AR-29)                                                                                         |
+| `stakeout.ts`               | The stakeout's rules: the map, steps, twigs, Frank's shifts, the bubble, the end (F06)                                                                                 |
+| `stakeout-scenes.ts`        | The stakeout's animated intro and outro shots (F06-R8, F06-R7)                                                                                                         |
+| `stakeout-draw.ts`          | The stakeout map from above, Bob, Frank, the bubble and the objective card (AR-30, AR-31)                                                                              |
+| `swipe.ts`                  | A touch's movement to a swipe direction or a tap (F06-R2)                                                                                                              |
+| `sounds.ts`                 | The one-shot sounds as scores (AU-15)                                                                                                                                  |
+| `colors.ts`                 | The five placeholder greys (AR-14) and AR-19's eight colours for cards                                                                                                 |
 | `stand-in.ts`               | The stand-in picture level drawn in flat shapes, and where a tap hits it (AR-15, F02-R2, F02-R7)                                                                       |
 | `scene.ts`                  | The `Scene` interface: `update`, `draw`, `tap`                                                                                                                         |
 | `screen.ts`                 | The screen size in game pixels, 320 x 180 landscape (G-06, ADR-0005)                                                                                                   |

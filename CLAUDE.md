@@ -17,9 +17,11 @@ Read this file, then the README of the folder you are working in. Follow the lin
 - Commit message: a short summary line, a blank line, then what changed and why, ending with the IDs covered (`Covers: P01, F01-R2`).
 - Commit and push as you go: each unit of work is committed and pushed to `origin main` as soon as its checks pass, so a crash or lost connection never loses more than one unit. Never hold a long run of uncommitted or unpushed work.
 
+- Everything durable: the owner (2026-12-13): "Nothing should be held in Claude sessions only. Everything must be durable." Every decision, answer, choice and generated asset goes into the repository (specs, READMEs, `assets/`) before it is relied on; a chat is never the record.
+
 ## Models
 
-- Right-size the model to the work. Specs are detailed, so builders and other worker agents start on the cheapest tier that can do the job and move up only when the output fails the checks or the review. Stronger models are for spec and design reasoning and the adversarial review. Keep token spend low on routine work ([docs/workflow.md](docs/workflow.md), Who does what).
+- Right-size the model to the work. Specs are detailed, so builders and other worker agents start on the cheapest tier that can do the job and move up only when the output fails the checks or the review. Stronger models are for spec and design reasoning and the adversarial review. Keep token spend low on routine work ([docs/workflow.md](docs/workflow.md), Who does what). The owner (2026-12-13): "Make sure to right size the agent models so we're not over or under spending on tokens".
 
 ## Layout rules
 

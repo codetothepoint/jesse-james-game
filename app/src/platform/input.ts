@@ -46,6 +46,40 @@ export function onTap(
   })
 }
 
+// Calls `handler` when a touch or click on the canvas ends, with how far it moved from where it
+// began, in game pixels (G-03: swipes). The pointer is captured, so a swipe that ends off the
+// canvas still ends. A cancelled touch reports nothing.
+export function onRelease(
+  canvas: HTMLCanvasElement,
+  size: Size,
+  handler: (dx: number, dy: number) => void,
+): void {
+  const starts = new Map<number, { x: number; y: number }>()
+  canvas.addEventListener('pointerdown', (event) => {
+    starts.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    try {
+      canvas.setPointerCapture(event.pointerId)
+    } catch {
+      // not every browser can capture every pointer; the swipe then has to end on the canvas
+    }
+  })
+  canvas.addEventListener('pointerup', (event) => {
+    const start = starts.get(event.pointerId)
+    starts.delete(event.pointerId)
+    const box = canvas.getBoundingClientRect()
+    if (!start || box.width <= 0 || box.height <= 0) {
+      return
+    }
+    handler(
+      ((event.clientX - start.x) / box.width) * size.width,
+      ((event.clientY - start.y) / box.height) * size.height,
+    )
+  })
+  canvas.addEventListener('pointercancel', (event) => {
+    starts.delete(event.pointerId)
+  })
+}
+
 // Calls `handler` at the end of each touch or click on the canvas. A touch's pointerdown does not
 // count as a user gesture in every browser (Android Chrome), its pointerup and touchend do, so
 // anything that needs one, like starting sound (AU-07), listens here as well as on the tap.
