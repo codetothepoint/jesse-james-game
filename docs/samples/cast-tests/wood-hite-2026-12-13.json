@@ -1,0 +1,17 @@
+{
+  "character": "CH-06",
+  "date": "2026-12-13",
+  "tool": "Retro Diffusion API",
+  "prompt_style": "rd_core__default",
+  "width": 128,
+  "height": 128,
+  "num_images": 2,
+  "seed": null,
+  "request_id": "5106da57-cb1f-4bea-bc64-08088f563682",
+  "reference_images": [],
+  "reference_note": "None. CH-06 has no public-domain photo, so the face comes from the written description alone.",
+  "prompt": "realistic head and shoulders portrait of a Missouri outlaw of 31 in 1881, slightly stooped shoulders, a weathered outdoor face with fine shading, light fair skin warmed by the sun, a prominent Roman nose with a high bridge, narrow eyes under heavy brows, a full untrimmed dark sandy moustache covering the upper lip, closed mouth, dark sandy hair; a battered soft dark brown felt hat with a low round crown and a faded grey band; a worn, creased dark brown wool overcoat with the collar turned up over a grey wool shirt; soft light from the upper left, detailed painterly shading like an old tintype, muted earthy browns with cold grey-blue shadows, on a plain grey-blue background",
+  "outputs": ["wood-hite-2026-12-13-a.png", "wood-hite-2026-12-13-b.png"],
+  "known_issues": "Both have dark brown hair rather than CH-06's dark sandy, and the hat band reads blue-grey. Alive and non-graphic, as OQ-12 asks; the game shows him only as a still shape.",
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}
