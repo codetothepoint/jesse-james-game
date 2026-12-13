@@ -1,0 +1,9 @@
+{
+  "character": "CH-05",
+  "image": "portrait.png",
+  "made": "2026-12-13",
+  "locked_by_owner": "2026-12-13 (picked the second first try, \"he needs a hat as well\", then the hat try: \"Brown slouch hat\")",
+  "copied_from": "docs/samples/cast-tests/ed-miller-2026-12-13-hat-a.png",
+  "record_of_how_it_was_made": "docs/samples/cast-tests/ed-miller-2026-12-13-hat.json (request b2c7952e-70c4-4483-a157-c3a769114207, image to image on ed-miller-2026-12-13-b.png, itself from request 3863977c-e070-4913-a765-461037727aa3)",
+  "size": [128, 128]
+}

@@ -1,0 +1,16 @@
+{
+  "character": "CH-05",
+  "image": "turnaround-sheet.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_advanced_animation__rotate",
+  "size": [96, 96],
+  "return_spritesheet": true,
+  "input_image": "turnaround-input.png (full-front.png placed at 16,16 on a 96 x 96 transparent canvas, so no pixel touches the edge)",
+  "prompt": "young farmer in brown slouch hat, grey shirt, braces",
+  "seed": null,
+  "request_id": "9d25c403-4d00-4fb4-bfc3-1c415eb4061e",
+  "layout": "3 x 3 grid of 96 x 96 cells, the views facing the centre: top row front three-quarter (left), front (middle), front three-quarter (right); middle row side views (left cell faces right, right cell faces left), centre empty; bottom row back three-quarter (left), back (middle), back three-quarter (right)",
+  "known_issues": "The side views lose the stubble and moustache and look younger. The trouser legs are darker and blurrier from behind.",
+  "cost": "plan usage (Starter plan)"
+}
