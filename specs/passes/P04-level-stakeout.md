@@ -137,4 +137,6 @@ Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No br
 
 ## Phone check
 
-Not run yet.
+The stakeout's demo: not run yet.
+
+P04-W8, 2026-12-13, on the owner's Android phone in Chrome: MENU, RESUME and START NEW GAME work. The owner: "Cool! That works. We'll have to adjust the design, but it works". The design change is to come.
