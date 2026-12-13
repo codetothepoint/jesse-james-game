@@ -5,7 +5,15 @@ import { WHITE } from './colors.ts'
 import { FONT } from './fonts.ts'
 import { Level } from './level.ts'
 import { FINAL_SCENES, INTRO, LEVEL_LIST } from './levels.ts'
-import { drawMenu, drawPicker, menuButtonAt, pickerButtonAt } from './menu.ts'
+import {
+  drawMenu,
+  drawMenuButton,
+  drawPicker,
+  inBox,
+  MENU_BUTTON,
+  menuButtonAt,
+  pickerButtonAt,
+} from './menu.ts'
 import type { PieceName } from './music/index.ts'
 import type { Scene } from './scene.ts'
 import { creditsHeldAt, drawCredits } from './screens.ts'
@@ -58,6 +66,20 @@ export interface GameOptions {
   readonly onMusicChange?: (on: boolean) => void
 }
 
+// F13-R11: a game paused by MENU, kept until RESUME, START NEW GAME or a level from the picker.
+interface Paused {
+  readonly screen: Screen
+  readonly since: number
+  readonly run: Run
+  readonly runKind: RunKind
+  readonly levelIndex: number
+  readonly level: Level
+  readonly stakeout: Stakeout
+  readonly settledAt: number | null
+  readonly stepsHeard: number
+  readonly ending: boolean
+}
+
 export class Game implements Scene {
   screen: Screen = 'cut'
   since = 0 // seconds on this screen
@@ -82,12 +104,62 @@ export class Game implements Scene {
   #shown = 0
   #touchOn: number | null = null
   #swallowRelease = false
+  #paused: Paused | null = null
 
   constructor(random: Random, options: GameOptions = {}) {
     this.#random = random
     this.level = new Level(random)
     this.musicOn = options.musicOn ?? true
     this.#onMusicChange = options.onMusicChange
+  }
+
+  // F13-R11: whether the menu offers RESUME.
+  get canResume(): boolean {
+    return this.#paused !== null
+  }
+
+  // F13-R10: the screens of play, which show MENU.
+  get #showsMenuButton(): boolean {
+    return this.screen === 'cut' || this.screen === 'level' || this.screen === 'stakeout'
+  }
+
+  // FL-28, F13-R11, F13-R13: MENU pauses the game where it is (not the intro) and opens the menu.
+  #pause(): void {
+    if (!(this.screen === 'cut' && this.runKind === 'intro'))
+      this.#paused = {
+        screen: this.screen,
+        since: this.since,
+        run: this.run,
+        runKind: this.runKind,
+        levelIndex: this.levelIndex,
+        level: this.level,
+        stakeout: this.stakeout,
+        settledAt: this.#settledAt,
+        stepsHeard: this.#stepsHeard,
+        ending: this.#ending,
+      }
+    // AU-14: Dust on the Frame from its beginning when another piece had the music.
+    if (this.#inStakeout && !this.#ending) this.#frameTakes += 1
+    this.#backToMenu()
+  }
+
+  // FL-29, F13-R12: back to the paused screen as it was; its piece starts again from its beginning.
+  #resume(): void {
+    const p = this.#paused
+    if (!p) return
+    this.#paused = null
+    this.run = p.run
+    this.runKind = p.runKind
+    this.levelIndex = p.levelIndex
+    this.level = p.level
+    this.stakeout = p.stakeout
+    this.#settledAt = p.settledAt
+    this.#stepsHeard = p.stepsHeard
+    if (p.ending) this.#startEnding() // AU-06
+    this.screen = p.screen
+    this.since = p.since
+    this.#shown += 1
+    if (this.#inStakeout) this.#stakeoutTakes += 1 // F06-R18: Brush and Rail from its beginning
   }
 
   #go(screen: Screen): void {
@@ -172,15 +244,25 @@ export class Game implements Scene {
   tap(x: number, y: number): void {
     this.#touchOn = this.#shown
     this.#swallowRelease = false
+    // F13-R10: MENU, past the guard (FL-27), opens the menu and does nothing else.
+    if (this.#showsMenuButton && inBox(MENU_BUTTON, x, y)) {
+      this.#swallowRelease = true
+      if (this.since >= GUARD - EPSILON) this.#pause()
+      return
+    }
     switch (this.screen) {
       case 'cut':
         if (this.run.tap()) this.#afterRun() // F03-R9
         return
       case 'menu':
         if (this.since < GUARD - EPSILON) return // FL-27
-        switch (menuButtonAt(x, y)) {
+        switch (menuButtonAt(x, y, this.canResume)) {
+          case 'resume':
+            this.#resume() // F13-R12
+            return
           case 'start':
-            this.#playLevel(0) // F13-R4
+            this.#paused = null // F13-R4
+            this.#playLevel(0)
             return
           case 'levels':
             this.#go('picker') // F13-R7
@@ -202,7 +284,10 @@ export class Game implements Scene {
         const button = pickerButtonAt(x, y)
         if (button === 'back')
           this.#go('menu') // FL-26
-        else if (button !== null) this.#playLevel(button) // F13-R9
+        else if (button !== null) {
+          this.#paused = null // F13-R9
+          this.#playLevel(button)
+        }
         return
       }
       case 'level':
@@ -311,12 +396,17 @@ export class Game implements Scene {
   }
 
   draw(fb: Framebuffer): void {
+    this.#drawScreen(fb)
+    if (this.#showsMenuButton) drawMenuButton(fb) // F13-R10
+  }
+
+  #drawScreen(fb: Framebuffer): void {
     switch (this.screen) {
       case 'cut':
         this.run.draw(fb)
         return
       case 'menu':
-        drawMenu(fb, this.musicOn)
+        drawMenu(fb, this.musicOn, this.canResume)
         return
       case 'picker':
         drawPicker(fb)

@@ -1,6 +1,6 @@
 # Open questions
 
-Status: Open (OQ-04, OQ-06, OQ-12 to OQ-17 open; OQ-18 to OQ-21 answered; OQ-07 to OQ-11 answered; OQ-01 to OQ-03 and OQ-05 are answered)
+Status: Open (OQ-04, OQ-06, OQ-12 to OQ-17 and OQ-22 open; OQ-18 to OQ-21 answered; OQ-07 to OQ-11 answered; OQ-01 to OQ-03 and OQ-05 are answered)
 
 Questions only the owner can answer. Agents add a question here instead of guessing, and stop if their work depends on it. An answered question keeps its ID, with the answer and date.
 
@@ -27,6 +27,7 @@ Questions only the owner can answer. Agents add a question here instead of guess
 | OQ-19 | Colours. The stakeout's scene, from Retro Diffusion, has its own full colour; AR-19 keeps the game to eight NES colours, and reduced to them the scene turns grainy and loses its greens (a side-by-side was shown to the owner, 2026-12-13). Does the game keep Retro Diffusion's full colour, or reduce every image to AR-19? | AR-19, AR-28 to AR-30 (P04) | 2026-12-13 | Answered 2026-12-13: "Regarding colors, let\'s use the full colour palette, but the colors should be consistent between intro, outro, and gameplay of the level." Cards stay in the eight colours (F03-R14). |
 | OQ-20 | The title card standard (F03-R14), which every later card follows: its look (AR-21's dark teal card, Wood type), a portrait beside the words for a speaker (F03-R15), its time (2 s plus 0.5 s a word) and its fade (0.4 s from and to black). Proposed in P04. | F03-R14, F03-R15 (P04) | 2026-12-13 | Partly answered 2026-12-13: eight colours for every card, a tap dismisses any card, otherwise a slow time by character count, then a fade (now in F03-R14). Answered in full 2026-12-13: "Let's scrap any previous font decisions. Pick something new that will work well with retro diffusion." The face is left to us: the Book face (AR-21). |
 | OQ-21 | The stakeout's map from above (AR-30): generate its tiles (ground, rocks, bushes, trees, twigs) and Bob and Frank seen from above with Retro Diffusion, at a cost to the owner's monthly plan, or keep them drawn in code? | AR-30 (P04) | 2026-12-13 | Answered 2026-12-13 by the owner: "Yes, up to $2" of Retro Diffusion for the stakeout build. About $1.15 spent on the map's tiles; the figures are the locked turnarounds scaled down, at no cost. Landed in AR-30. |
+| OQ-22 | Resume after the game is closed. RESUME (F13-R11) keeps the paused game only while the game stays open: a phone that closes the app drops it. Should a paused game survive closing (stored on the phone, A-01), and if so, exactly where it was or from the start of that level? | Nothing now; F13-R11 | 2026-12-13 | |
 
 ## OQ-06 candidate levels
 

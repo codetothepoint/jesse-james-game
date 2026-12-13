@@ -8,7 +8,9 @@ export const INTRO_SHOT = 'Intro: animation (placeholder)' // TX-15
 export const INTRO_CARD = ['Intro', '', 'A title card (placeholder)'] as const // TX-16
 
 // The main menu and the level picker (F13)
-export const START = 'START' // TX-17
+export const START = 'START NEW GAME' // TX-17
+export const RESUME = 'RESUME' // TX-51
+export const MENU = 'MENU' // TX-52
 export const LEVELS = 'LEVELS' // TX-18
 export const CREDITS = 'CREDITS' // TX-19
 export const MUSIC_ON = 'MUSIC: ON' // TX-20

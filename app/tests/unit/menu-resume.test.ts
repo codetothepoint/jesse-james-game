@@ -1,0 +1,231 @@
+import { describe, expect, it } from 'vitest'
+import { textWidth } from '../../src/engine/font.ts'
+import { Framebuffer } from '../../src/engine/framebuffer.ts'
+import { seeded } from '../../src/engine/random.ts'
+import { Game } from '../../src/game/flow.ts'
+import { FONT } from '../../src/game/fonts.ts'
+import { INTRO, LEVEL_LIST } from '../../src/game/levels.ts'
+import {
+  type Box,
+  drawButton,
+  levelButton,
+  MENU_BUTTON,
+  MENU_BUTTONS,
+  menuButtonAt,
+  RESUME_MENU_BUTTONS,
+} from '../../src/game/menu.ts'
+import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
+import { GUARD } from '../../src/game/shots.ts'
+import { STEP_TIME } from '../../src/game/stakeout.ts'
+import { placement } from '../../src/game/stand-in.ts'
+import { STEPS } from '../../src/game/swipe.ts'
+import { MENU, RESUME, START } from '../../src/game/text.ts'
+import { pathTo } from './stakeout-way.ts'
+
+// P04-W8: MENU on every screen of play, RESUME and START NEW GAME (F13-R10 to F13-R13, FL-28, FL-29).
+
+const STEP = 1 / 60
+const run = (game: Game, seconds: number): void => {
+  for (let t = 0; t < seconds - 1e-9; t += STEP) game.update(STEP)
+}
+const tapBox = (game: Game, box: Box): void => {
+  game.tap(box.x + box.w / 2, box.y + box.h / 2)
+}
+const screenOf = (game: Game): string => game.screen
+function toMenu(game: Game): void {
+  for (let i = 0; i < INTRO.length; i += 1) {
+    game.update(GUARD)
+    game.tap(1, 1)
+  }
+  expect(game.screen).toBe('menu')
+  game.update(GUARD)
+}
+function skipRun(game: Game): void {
+  for (let i = game.run.index; i < game.run.shots.length; i += 1) {
+    game.update(GUARD)
+    game.tap(1, 1)
+  }
+}
+// START NEW GAME into the stakeout, with its objective card closed.
+function intoStakeout(game: Game): void {
+  tapBox(game, MENU_BUTTONS.start)
+  skipRun(game)
+  expect(game.screen).toBe('stakeout')
+  game.update(GUARD)
+  game.tap(1, 1)
+  game.release(0, 0)
+}
+function stepBob(game: Game, n: number): void {
+  for (const dir of (pathTo(() => true) ?? []).slice(0, n)) {
+    const [dc, dr] = STEPS[dir]
+    game.tap(100, 100)
+    game.release(dc * 20, dr * 20)
+    run(game, STEP_TIME + STEP)
+  }
+}
+const region = (fb: Framebuffer, b: Box): string => {
+  const out: string[] = []
+  for (let y = b.y; y < b.y + b.h; y += 1)
+    for (let x = b.x; x < b.x + b.w; x += 1) out.push(fb.get(x, y).join())
+  return out.join(';')
+}
+const drawn = (draw: (fb: Framebuffer) => void, box: Box): string => {
+  const fb = new Framebuffer(WIDTH, HEIGHT)
+  draw(fb)
+  return region(fb, box)
+}
+
+describe('F13-R10 to F13-R13 MENU, RESUME, START NEW GAME', () => {
+  it('TX-17 TX-51 TX-52 F13-R2 F13-R10 the layouts, and every word fits its button', () => {
+    expect(MENU_BUTTON).toEqual({ x: 8, y: 8, w: 64, h: 20 })
+    expect(Object.values(RESUME_MENU_BUTTONS).map((b) => [b.x, b.y, b.w, b.h])).toEqual([
+      [100, 40, 120, 20],
+      [100, 66, 120, 20],
+      [100, 92, 120, 20],
+      [100, 118, 120, 20],
+      [100, 144, 120, 20],
+    ])
+    expect(textWidth(FONT, START)).toBeLessThanOrEqual(120 - 8)
+    expect(textWidth(FONT, RESUME)).toBeLessThanOrEqual(120 - 8)
+    expect(textWidth(FONT, MENU)).toBeLessThanOrEqual(64 - 8)
+    expect(menuButtonAt(160, 44, false)).toBe(null) // above START NEW GAME's four-button place
+    expect(menuButtonAt(160, 44, true)).toBe('resume')
+    expect(menuButtonAt(160, 58, false)).toBe('start')
+  })
+
+  it('F13-AC10 F13-R11 MENU in the intro opens the menu with no RESUME', () => {
+    const game = new Game(seeded(1))
+    game.update(GUARD)
+    tapBox(game, MENU_BUTTON)
+    expect(game.screen).toBe('menu')
+    expect(game.canResume).toBe(false)
+  })
+
+  it('F13-AC7 F13-R10 FL-27 MENU shows on cut scenes, levels and the stakeout; not in its first 0.5 s', () => {
+    const game = new Game(seeded(2))
+    toMenu(game)
+    const ref = drawn((fb) => drawButton(fb, MENU_BUTTON, MENU), MENU_BUTTON)
+    expect(drawn((fb) => game.draw(fb), MENU_BUTTON)).not.toBe(ref) // not on the menu
+    tapBox(game, MENU_BUTTONS.start)
+    expect(game.screen).toBe('cut')
+    expect(drawn((fb) => game.draw(fb), MENU_BUTTON)).toBe(ref)
+    tapBox(game, MENU_BUTTON) // at 0 s: nothing at all
+    expect(game.screen).toBe('cut')
+    expect(game.run.index).toBe(0)
+    game.update(GUARD)
+    const shot = game.run.index
+    tapBox(game, MENU_BUTTON)
+    expect(game.screen).toBe('menu')
+    expect(game.canResume).toBe(true)
+    expect(game.run.index).toBe(shot) // the tap skipped nothing
+  })
+
+  it('F13-AC8 F13-R12 FL-29 RESUME brings the stakeout back as it was, once', () => {
+    const game = new Game(seeded(3))
+    toMenu(game)
+    intoStakeout(game)
+    stepBob(game, 2)
+    const bob = game.stakeout.bob
+    const takes = game.music().take
+    expect(game.music().piece).toBe('stakeout')
+    tapBox(game, MENU_BUTTON)
+    game.release(0, 0) // the MENU touch is no swipe
+    expect(game.screen).toBe('menu')
+    expect(game.music().piece).toBe('frame') // F13-R13
+    expect(game.bed().piece).toBe(null)
+    const fb = new Framebuffer(WIDTH, HEIGHT)
+    game.draw(fb)
+    const ref = new Framebuffer(WIDTH, HEIGHT)
+    drawButton(ref, RESUME_MENU_BUTTONS.resume, RESUME)
+    expect(region(fb, RESUME_MENU_BUTTONS.resume)).toBe(region(ref, RESUME_MENU_BUTTONS.resume))
+    run(game, 5) // nothing moves while paused
+    game.update(GUARD)
+    tapBox(game, RESUME_MENU_BUTTONS.resume)
+    expect(game.screen).toBe('stakeout')
+    expect(game.stakeout.bob).toEqual(bob)
+    expect(game.stakeout.objective).toBe(false)
+    expect(game.music().piece).toBe('stakeout')
+    expect(game.music().take).toBe(takes + 1) // F13-R12: from its beginning
+    expect(game.canResume).toBe(false)
+    tapBox(game, MENU_BUTTON)
+    game.release(0, 0)
+    expect(game.canResume).toBe(true)
+  })
+
+  it('F13-AC9 F13-R4 F13-R9 START NEW GAME, or a level from the picker, drops the pause', () => {
+    const game = new Game(seeded(4))
+    toMenu(game)
+    intoStakeout(game)
+    stepBob(game, 1)
+    tapBox(game, MENU_BUTTON)
+    game.update(GUARD)
+    tapBox(game, RESUME_MENU_BUTTONS.start)
+    expect(game.runKind).toBe('level-intro')
+    expect(game.levelIndex).toBe(0)
+    expect(game.canResume).toBe(false)
+    skipRun(game)
+    expect(game.stakeout.bob).toEqual(new Game(seeded(9)).stakeout.bob) // fresh (F06-R16)
+
+    game.update(GUARD)
+    tapBox(game, MENU_BUTTON)
+    game.update(GUARD)
+    tapBox(game, RESUME_MENU_BUTTONS.levels) // the pause stays through the picker
+    expect(game.canResume).toBe(true)
+    game.update(GUARD)
+    const picture = LEVEL_LIST.findIndex((l) => l.kind === 'picture')
+    tapBox(game, levelButton(picture))
+    expect(game.levelIndex).toBe(picture)
+    expect(game.canResume).toBe(false)
+  })
+
+  it('F13-R11 F13-R13 the pause survives the credits and the music button', () => {
+    const game = new Game(seeded(5))
+    toMenu(game)
+    tapBox(game, MENU_BUTTONS.start)
+    game.update(GUARD)
+    tapBox(game, MENU_BUTTON)
+    game.update(GUARD)
+    tapBox(game, RESUME_MENU_BUTTONS.music)
+    tapBox(game, RESUME_MENU_BUTTONS.music)
+    tapBox(game, RESUME_MENU_BUTTONS.credits)
+    expect(game.screen).toBe('credits')
+    game.update(GUARD)
+    game.tap(160, 90)
+    expect(screenOf(game)).toBe('menu')
+    expect(game.canResume).toBe(true)
+    game.update(GUARD)
+    tapBox(game, RESUME_MENU_BUTTONS.resume)
+    expect(game.screen).toBe('cut')
+    expect(game.runKind).toBe('level-intro')
+  })
+
+  it('F13-R12 AU-06 RESUME in the final cut scenes starts The Picture Hangs True again', () => {
+    const game = new Game(seeded(6))
+    toMenu(game)
+    const last = LEVEL_LIST.length - 1
+    expect(LEVEL_LIST[last]?.kind).toBe('picture')
+    tapBox(game, MENU_BUTTONS.levels)
+    game.update(GUARD)
+    tapBox(game, levelButton(last))
+    skipRun(game)
+    expect(game.screen).toBe('level')
+    game.update(GUARD)
+    for (let i = 0; i < 30 && !game.level.won; i += 1) {
+      const p = placement(game.level.tilt)
+      game.tap(p.cx, p.cy)
+      for (let t = 0; t < 3 && !game.level.won; t += STEP) game.update(STEP)
+    }
+    for (let i = 0; i < 60 * 120 && game.runKind !== 'final'; i += 1) game.update(STEP)
+    expect(game.runKind).toBe('final')
+    const ending = game.music()
+    expect(ending.piece).toBe('credits')
+    game.update(GUARD)
+    tapBox(game, MENU_BUTTON)
+    expect(game.music().piece).toBe('frame')
+    game.update(GUARD)
+    tapBox(game, RESUME_MENU_BUTTONS.resume)
+    expect(game.runKind).toBe('final')
+    expect(game.music().piece).toBe('credits')
+    expect(game.music().take).toBe(ending.take + 1)
+  })
+})

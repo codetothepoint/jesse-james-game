@@ -112,6 +112,14 @@ From the adversarial review below.
 - **Deliverables:** the tests that were missing (F06-AC2 with real snaps, F06-AC3 through the flow, F06-R16 on a second start); the vignette's mask, the pop-up card and wrapped words worked out once instead of every frame; the bubble placed under Bob when there is no room above (AR-31); a sound played again starts over (AU-19); the spec made to say what the code does where the review found it silent (AR-28, AR-30, AR-31, F03-R14, F06-R5, F06-R7, F06-R17).
 - **Covers:** F06-AC2, F06-AC3, F06-R16, AR-28, AR-30, AR-31, F03-R14, AU-19, F06-R5, F06-R7, F06-R17.
 
+### P04-W8 Menu, Resume, Start new game
+
+Asked by the owner on 2026-12-13, after the stakeout went live: "We need a way to get back to the main menu from anywhere in the game." Not a level item, but small and asked for now, so it rides in this pass.
+
+- **Read:** F13-R10 to F13-R13, FL-28, FL-29, TX-17, TX-51, TX-52.
+- **Deliverables:** the MENU button on every screen of play; the pause, RESUME and START NEW GAME in the flow and the menu; unit tests and an end-to-end check named by ID.
+- **Covers:** F13-R2, F13-R4, F13-R9 to F13-R13, F13-AC7 to F13-AC10, FL-28, FL-29.
+
 ## Review
 
 Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No break of a requirement at runtime; `check`, `check-docs` and a rebuild of the generated files all clean. Findings and what was done (P04-W6):

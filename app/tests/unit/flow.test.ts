@@ -347,10 +347,10 @@ describe('F02 the stand-in level and its cut scenes', () => {
     const fb = new Framebuffer(WIDTH, HEIGHT)
     game.draw(fb)
     expect(whiteIn(fb, 152, 172)).toBeGreaterThan(20)
-    game.tap(10, 10) // FL-27: in the level's first 0.5 s, nothing
+    game.tap(4, 176) // FL-27: in the level's first 0.5 s, nothing
     expect(game.level.firstTap).toBeNull()
     game.update(GUARD)
-    game.tap(10, 10) // off the picture
+    game.tap(4, 176) // off the picture
     run(game, 1.2)
     game.draw(fb)
     expect(whiteIn(fb, 152, 172)).toBe(0)
@@ -368,7 +368,7 @@ describe('F02 the stand-in level and its cut scenes', () => {
       const tilt = game.level.tilt
       game.update(STEP)
       if (tilt === 0 && game.level.tilt === 0 && !game.level.swinging) settledFor += STEP
-      game.tap(10, 10)
+      game.tap(4, 176)
       expect(game.level.armPhase).not.toBe('reach') // the tap sent no arm
       expect(game.level.nudges).toBe(game.level.winningNudge)
     }

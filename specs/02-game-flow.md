@@ -20,7 +20,7 @@ Intro --> Main menu --start--> L1 intro > L1 > L1 outro > L2 intro > L2 > ... > 
 | ID | Rule | Built in |
 |---|---|---|
 | FL-11 | **Intro.** The game opens on an intro scene that promises adventure. It ends at the main menu. | P02 |
-| FL-12 | **Main menu.** It replaces P01's title screen, and the intro plays before it. Its options: Start (from the first level), Levels (the level picker), Credits (the credits scroll), and a music on/off toggle ([OQ-08](open-questions.md), answered). | P02 |
+| FL-12 | **Main menu.** It replaces P01's title screen, and the intro plays before it. Its options: Resume (while a game is paused, FL-29), Start new game (from the first level), Levels (the level picker), Credits (the credits scroll), and a music on/off toggle ([OQ-08](open-questions.md), answered). | P02 |
 | FL-13 | **Level picker.** Lists the game's levels in game order (FL-15), every one open from the start: it is a way to jump into the game at any point. Choosing a level plays its intro cut scene, then the level, and play goes on from there (FL-23) ([OQ-09](open-questions.md), [OQ-10](open-questions.md), answered). | P02 |
 | FL-14 | **Levels.** Every level is based on a scene from the film. The levels are listed in [Levels](#levels). | One level per pass |
 | FL-15 | **Order.** The levels play in the order their scenes come in the film. A level built later than another may still come before it. | One level per pass |
@@ -54,12 +54,14 @@ The game's levels, in game order (FL-15). A level gets a row here when the owner
 The flow the game has from P02: the frame, with the stand-in picture level as its one level. From P04 the stakeout (LV-03) comes first, so START plays the stakeout's intro and the stakeout's outro goes straight on to the picture level's intro (FL-20, FL-23). FL-11 to FL-13, FL-17 to FL-19, FL-22 and FL-23 above are built; the moves below fill in the rest. Every screen is a placeholder ([P02](passes/P02-game-frame.md), Plumbing only).
 
 ```
-Intro --> Main menu --START--> Picture intro > Picture level > Picture outro > Final cut scenes > Credits --tap--> Main menu
+Intro --> Main menu --START NEW GAME--> Picture intro > Picture level > Picture outro > Final cut scenes > Credits --tap--> Main menu
             |  ^  |                 ^
             |  |  +--LEVELS--> Level picker --pick--+
             |  |                    |
             |  +-------BACK---------+
             +--CREDITS--> Credits --tap--> Main menu
+
+Any screen of play --MENU--> Main menu --RESUME--> back where it was (FL-28, FL-29)
 ```
 
 | ID | From | To | When | Spec |
@@ -67,6 +69,8 @@ Intro --> Main menu --START--> Picture intro > Picture level > Picture outro > F
 | FL-24 | Main menu | Credits | CREDITS is tapped. The final cut scenes do not play first | [F13](features/F13-main-menu.md), [F04](features/F04-ending.md) |
 | FL-25 | Credits | Main menu | A tap once the guard is over, however the credits were reached. The intro does not play again | [F04](features/F04-ending.md) |
 | FL-26 | Level picker | Main menu | BACK is tapped | [F13](features/F13-main-menu.md) |
+| FL-28 | Any screen of play: a cut scene, a title card, a level | Main menu | MENU, top left, is tapped past the guard. The game is paused where it was (except in the intro) | [F13](features/F13-main-menu.md) F13-R10, F13-R11 |
+| FL-29 | Main menu | The paused screen, as it was | RESUME, shown only while a game is paused, is tapped. START NEW GAME, or a level from the picker, drops the pause instead | [F13](features/F13-main-menu.md) F13-R12 |
 | FL-27 | Main menu, level picker, a level | – | A tap in a screen's first 0.5 s is ignored, as on a card (FL-18), so the tap that ended the screen before cannot press a button or send the arm (added in P02's review) | [F13](features/F13-main-menu.md), [F02](features/F02-picture-level.md) |
 
 - **FL-01 to FL-10** Withdrawn in P02: the P01 flow (title, picture level, monologue cards, the cut, win card, credits, title).
