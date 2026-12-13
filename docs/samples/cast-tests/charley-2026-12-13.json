@@ -1,0 +1,18 @@
+{
+  "character": "CH-04",
+  "date": "2026-12-13",
+  "tool": "Retro Diffusion API",
+  "prompt_style": "rd_core__default",
+  "width": 128,
+  "height": 128,
+  "num_images": 2,
+  "seed": null,
+  "request_id": "7d4ac34f-1370-4c10-9ece-bcc1612ac05b",
+  "reference_images": [
+    "specs/characters/refs/charley-ford-pre-1884.jpg, cropped to the box 30,25,215,210, greyscale, contrast stretched (1% cut-off), scaled to 96 x 96 and reduced to 10 colours"
+  ],
+  "prompt": "realistic head and shoulders portrait of a slim young man of 24 in 1880s Missouri, a weathered outdoor face with fine shading, warm pale skin; the face from the reference photo: a narrow face, a straight nose, ears that stand out, dark wavy hair parted at the side, a thin dark moustache, no beard; a tired, uneasy, watchful expression; a slightly scuffed black bowler hat with a hard rounded dome crown and a narrow curled brim; a creased, worn, dusty light grey sack coat over a dark waistcoat, a white stand collar with a small pin; soft light from the upper left, detailed painterly shading like an old tintype, cold muted greys and slate teal tones, on a plain grey-blue background",
+  "outputs": ["charley-2026-12-13-a.png", "charley-2026-12-13-b.png"],
+  "not_kept": "An earlier request (6a9d486e-94f2-4883-9318-a1434671cfae, the same reference, asking for a 'black felt derby with a dented crown') gave soft-crowned hats that were not derbies and flatter, more cartoon-like faces, so they were not kept.",
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}

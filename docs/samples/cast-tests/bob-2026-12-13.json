@@ -8,7 +8,9 @@
   "num_images": 2,
   "seed": null,
   "request_id": "35f4c133-3820-445a-9b21-528e01b058f0",
-  "reference_images": ["specs/characters/refs/bob-ford-1882-92.jpg, cropped to the box 170,15,370,215, scaled to 128 x 128 and reduced to 64 colours"],
+  "reference_images": [
+    "specs/characters/refs/bob-ford-1882-92.jpg, cropped to the box 170,15,370,215, scaled to 128 x 128 and reduced to 64 colours"
+  ],
   "prompt": "head and shoulders portrait of a slim 20-year-old man in 1880s Missouri, young smooth oval face, full lips, straight nose, short dark hair swept up under a battered black silk top hat with a frayed grosgrain band and brim turned up at the sides, clean-shaven, oversized black sack coat, checked waistcoat, white stand collar, narrow dark knotted tie, calm uneasy gaze, soft light from the upper left, cold muted greys and slate teal tones, on a plain grey-blue background",
   "outputs": ["bob-2026-12-13-a.png", "bob-2026-12-13-b.png"],
   "cost": "plan usage (Starter plan); listed price $0.10 per image"
