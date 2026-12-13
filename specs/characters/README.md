@@ -20,7 +20,7 @@ So ([AR-25](../03-art-direction.md)):
 
 ## The image set for each character
 
-Made one character at a time, in this order, with Retro Diffusion (AR-26). The owner chose film-style dress over the photos' dress (2026-12-13: "Dress: film-style"). First tests: two portraits of Bob and a second round with a crumpled hat and worn clothes, 2026-12-13, in the [cast test samples](../../docs/samples/cast-tests/README.md).
+Made one character at a time, in this order, with Retro Diffusion (AR-26). The owner chose film-style dress over the photos' dress (2026-12-13: "Dress: film-style"). First tests: two portraits of Bob and a second round with a crumpled hat and worn clothes, 2026-12-13, in the [cast test samples](../../docs/samples/cast-tests/README.md). Bob's portrait was locked on 2026-12-13 and his set is in [app/assets/art/ch-01-bob/](../../app/assets/art/ch-01-bob/README.md).
 
 1. **Description:** the character's file here.
 2. **Portrait, 128 x 128 px:** head and shoulders, for title cards and cut scenes. Made with the reference photo as a reference image. The owner locks it before anything else is made.

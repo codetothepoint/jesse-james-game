@@ -15,3 +15,4 @@ Back to [the cast](README.md). Photo: [refs/bob-ford-1882-92.jpg](refs/bob-ford-
 - **Colours (AR-19).** Coat and hat black with dark teal light; waistcoat checks grey on black; collar white; skin #f0d0b0 with grey shadow; hair black with dark brown.
 - **Marks.** He carries a revolver (Photo; in LV-03 it stays holstered or unseen, the level is about stepping quietly).
 - **Not from.** The film's actor.
+- **Images.** Portrait locked by the owner on 2026-12-13; full figure and turnaround made from it the same day: [app/assets/art/ch-01-bob/](../../app/assets/art/ch-01-bob/README.md). Trousers dark grey and boots black, scuffed (Ours).

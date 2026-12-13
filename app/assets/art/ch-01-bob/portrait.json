@@ -1,0 +1,9 @@
+{
+  "character": "CH-01",
+  "image": "portrait.png",
+  "made": "2026-12-13",
+  "locked_by_owner": "2026-12-13 (\"Nailed it! Let's make the full set\")",
+  "copied_from": "docs/samples/cast-tests/bob-2026-12-13-round2.png",
+  "record_of_how_it_was_made": "docs/samples/cast-tests/bob-2026-12-13-round2.json (an image_edit of test A, whose record is bob-2026-12-13.json)",
+  "size": [128, 128]
+}

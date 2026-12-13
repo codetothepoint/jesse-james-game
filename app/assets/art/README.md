@@ -1,0 +1,9 @@
+# Art
+
+Images generated with Retro Diffusion, kept as [AR-26](../../../specs/03-art-direction.md) says: each kept PNG is committed with a JSON record beside it (prompt, style, size, seed, reference files, request id), so it can be traced and made again. Nobody edits a PNG here by hand; scripts in [scripts/](../../scripts/README.md) may crop, scale or limit one to AR-19's colours into `public/`. Nothing here ships yet.
+
+| Folder                            | Holds                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------- |
+| [ch-01-bob/](ch-01-bob/README.md) | Bob Ford's reference set ([CH-01](../../../specs/characters/CH-01-bob-ford.md)) |
+
+Each character's images are made in the order set in [specs/characters/](../../../specs/characters/README.md): portrait, then full figure and turnaround, then poses per level.

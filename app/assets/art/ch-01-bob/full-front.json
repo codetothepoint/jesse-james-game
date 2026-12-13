@@ -1,0 +1,18 @@
+{
+  "character": "CH-01",
+  "image": "full-front.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_core__default",
+  "size": [64, 64],
+  "num_images": 2,
+  "kept": "image 0 of 2",
+  "remove_bg": true,
+  "seed": null,
+  "reference_images": ["portrait.png"],
+  "prompt": "full-length standing young man, 20, slim with narrow shoulders, facing the viewer, arms relaxed at his sides, same face as the reference: young smooth oval face, clean-shaven, dark hair; a slightly crumpled, dented black silk top hat with a frayed band and brim turned up at the sides; a worn black sack coat a size too big, creased, open over a grey checked waistcoat, wilted white stand collar and a loose narrow black tie; worn dark grey trousers and scuffed black boots; Missouri 1881; the figure occupying about 85% of canvas height, whole body visible from hat to boots, never cropped; on a plain white background, no ground, no shadow under feet",
+  "request_id": "101d5c3a-bd3c-4c42-a90c-8ac98670b597",
+  "figure_height_px": 62,
+  "known_issue": "The hair at the sides of the face reads grey at this size; Bob's hair is dark (CH-01). Two edits to fix it were tried and not kept: image_edit (inf_OWydmMa3jEPVq4zJ54JwY7JnoRe45Z2l) made the hair dark but lost the crumpled hat, checked waistcoat and collar; inpainting (inf_KkM9n3eaxVZyQ2Zkm9mQv2JzP1dNrRmD) returned an unusable image.",
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}

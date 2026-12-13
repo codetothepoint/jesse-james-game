@@ -1,0 +1,16 @@
+{
+  "character": "CH-01",
+  "image": "turnaround-sheet.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_advanced_animation__rotate",
+  "size": [96, 96],
+  "return_spritesheet": true,
+  "input_image": "turnaround-input.png (full-front.png centred on a 96 x 96 transparent canvas, so no pixel touches the edge)",
+  "prompt": "young man in a crumpled black top hat and worn black coat",
+  "seed": null,
+  "request_id": "401418d7-3d9c-4b12-be41-26dc472bf843",
+  "layout": "3 x 3 grid of 96 x 96 cells, the views facing the centre: top row front three-quarter (left), front (middle), front three-quarter (right); middle row side views (left cell faces right, right cell faces left), centre empty; bottom row back three-quarter (left), back (middle), back three-quarter (right)",
+  "known_issues": "The front cell came out with a whitened face, so full-front.png is the front view. The tool made the top hat's crown lower than in full-front.png.",
+  "cost": "plan usage (Starter plan)"
+}
