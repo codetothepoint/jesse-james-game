@@ -39,3 +39,36 @@ export const CREDITS_ROLL = [
   'The end',
 ] as const
 export const CREDITS_HINT = 'Tap to go back to the menu' // TX-34
+
+// The stakeout (F06). Title cards are set in capitals (TX-35).
+export const STAKEOUT_NAME = 'The stakeout' // TX-48
+export const BOB_INTRO_CARD = [
+  'IF I SHOW THEM MY PROWESS, FRANK AND JESSE WILL RIGHTLY HAVE US IN THE JAMES GANG.', // TX-36
+  '',
+  'I OUGHT SNEAK UP ON FRANK TO SHOW HIM MY CUNNING.', // TX-37
+] as const
+// TX-38
+export const OBJECTIVE_CARD = [
+  'OBJECTIVE',
+  '',
+  'SLYLY APPROACH FRANK TO GAIN HIS TRUST.',
+  '',
+  'SWIPE UP, DOWN, LEFT OR RIGHT TO STEP.',
+] as const
+// TX-39 to TX-44: the thought bubble, in order.
+export const BUBBLE_PHRASES = [
+  'MY CUNNING!',
+  'TARNATION!',
+  'CONSARN IT!',
+  'DAD-BLAME IT!',
+  'THUNDERATION!',
+  'HANG IT ALL!',
+] as const
+// TX-45 to TX-47: the outro's cards.
+export const FRANK_OUTRO_CARD = [
+  'I HEARD YOU COMING CLEAR BACK AT THE CREEK, BOY. A HOG IN A CORNCRIB MAKES LESS RACKET.',
+] as const
+export const BOB_OUTRO_CARD = [
+  "I AIM TO RIDE WITH THE JAMES GANG, MR. JAMES. I'VE GOT SAND, AND I'M HANDY.",
+] as const
+export const FRANK_LAST_CARD = ["GIT ON HOME, BOY. AND DON'T COME CREEPING BACK."] as const
