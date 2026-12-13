@@ -1,0 +1,13 @@
+# Stakeout scene test
+
+Status: Draft (2026-12-13)
+
+A test of the stakeout's intro shot ([F06-R1](../../../specs/features/F06-level-stakeout.md)) made with Retro Diffusion ([AR-26](../../../specs/03-art-direction.md)): Bob from behind in the foreground, Frank in the brush ahead. The owner (2026-12-13): "let's not limit it to a specific color pallet. I want to see what it can do." So these are not limited to AR-19. Nothing here is part of the game.
+
+| Files | What | Record |
+| --- | --- | --- |
+| `default-1.png`, `default-2.png` | 320 x 180, RD Core default style | `stakeout-rd-2026-12-13.json` |
+| `painterly-1.png`, `painterly-2.png` | 320 x 180, RD Core painterly style | `stakeout-rd-2026-12-13.json` |
+| `stakeout-rd-sheet.png` | All four at 2 x: default on top, painterly below | |
+
+References: Bob's back view from [ch-01-bob](../../../app/assets/art/ch-01-bob/README.md) and Frank's full figure from [ch-03-frank](../../../app/assets/art/ch-03-frank/README.md).

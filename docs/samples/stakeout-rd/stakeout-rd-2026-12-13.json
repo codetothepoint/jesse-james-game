@@ -1,0 +1,36 @@
+{
+  "what": "Stakeout test scene (F06-R1 intro shot)",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference (run by the channel session)",
+  "size": [
+    320,
+    180
+  ],
+  "num_images": 2,
+  "seed": null,
+  "requests": [
+    {
+      "style": "rd_core__default",
+      "images": [
+        "default-1.png",
+        "default-2.png"
+      ],
+      "request_id": "c9ae5d90-e91e-4fb2-8914-97c0648239f9"
+    },
+    {
+      "style": "rd_core__painterly",
+      "images": [
+        "painterly-1.png",
+        "painterly-2.png"
+      ],
+      "request_id": "b50e7610-ee0d-4fa9-9a2c-e151ec7fb28e"
+    }
+  ],
+  "reference_images": [
+    "back view cell of app/assets/art/ch-01-bob/turnaround-sheet.png (96 x 96)",
+    "app/assets/art/ch-03-frank/full-front.png"
+  ],
+  "palette": "none: the owner asked to see Retro Diffusion unrestricted (2026-12-13), not limited to AR-19",
+  "prompt": "View from just behind and over the right shoulder of a young man in the near foreground, seen from the back at the lower left of the scene, his head, shoulders and upper back large in the frame: a slightly crumpled, dented black silk top hat with a frayed band, dark hair at the nape, a worn black sack coat a size too big. He is easing forward between tree trunks. Ahead, deep in a dense Missouri hardwood forest in late summer 1881, small in the middle distance, a tall spare man in a worn long dark coat with the collar up and a worn brown felt hat with a pinched crown and wide brim crouches half hidden in thick brush, looking away. Towering oak and hickory trunks with rough, deeply textured bark, tangled undergrowth, ferns, fallen branches and scattered twigs on a leaf-littered forest floor. Late afternoon sun slants through the canopy in soft golden shafts, light haze hangs between the far trees, deep green shadow fills the foreground. Quiet, tense, cinematic western mood, rich detail, strong depth from the dark foreground to the misty, sunlit background.",
+  "cost": "plan usage (Starter plan), about 3%; listed price $0.10 per image"
+}
