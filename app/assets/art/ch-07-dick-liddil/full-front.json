@@ -1,0 +1,20 @@
+{
+  "character": "CH-07",
+  "image": "full-front.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_core__default",
+  "size": [64, 64],
+  "num_images": 2,
+  "kept": "image 0 of 2; image 1 lost the blond hair under the hat",
+  "remove_bg": true,
+  "seed": null,
+  "reference_images": [
+    "portrait.png, scaled to 96 x 96 and reduced to 16 colours (median cut, no dither) to send it"
+  ],
+  "prompt": "full-length standing solid young man of 29 of average height, facing the viewer, arms relaxed at his sides, same face and hat as the reference: warm tanned skin, blond hair, light eyes, a pale yellow-blond moustache and small blond chin tuft, a sly half grin; a slightly crumpled black felt derby hat with a low rounded crown; a lightly worn grey tweed sack suit flecked with light grey, a white collar, dark necktie; grey trousers matching the coat, only a little creased and dusty at the hems, and scuffed black boots; Missouri 1881; the figure occupying about 85% of canvas height, whole body visible from hat to boots, never cropped; on a plain white background, no ground, no shadow under feet",
+  "request_id": "d488b5a1-53df-4cbb-8249-768bec9688e7",
+  "figure_height_px": 61,
+  "not_kept": "An earlier request (53970639-6b99-453b-8484-12ae79bb87d2, the same reference, a prompt asking for a dusty suit) gave a dark moustache, a pale face and heavy rust-coloured stains on the trousers, more worn than AR-27 asks.",
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}

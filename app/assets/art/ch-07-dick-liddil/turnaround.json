@@ -1,0 +1,17 @@
+{
+  "character": "CH-07",
+  "image": "turnaround-sheet.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_advanced_animation__rotate",
+  "size": [96, 96],
+  "return_spritesheet": true,
+  "input_image": "turnaround-input.png (full-front.png placed at 16,16 on a 96 x 96 transparent canvas, so no pixel touches the edge)",
+  "prompt": "young man with golden blond hair and blond moustache, black derby hat, grey tweed suit",
+  "seed": null,
+  "request_id": "f96d9d93-bd79-4b2d-a4cc-aa417387daa0",
+  "layout": "3 x 3 grid of 96 x 96 cells, the views facing the centre: top row front three-quarter (left), front (middle), front three-quarter (right); middle row side views (left cell faces right, right cell faces left), centre empty; bottom row back three-quarter (left), back (middle), back three-quarter (right)",
+  "known_issues": "In the front and front three-quarter views the hair and moustache read white, so he looks older there; the side and back views keep the blond.",
+  "not_kept": "An earlier request (daae4ad9-29d9-444a-96bb-3e238dd6f893, prompt 'blond man in black derby hat and grey tweed sack suit') turned the hair white in the side views too.",
+  "cost": "plan usage (Starter plan)"
+}
