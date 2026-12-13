@@ -1,0 +1,18 @@
+{
+  "character": "CH-02",
+  "date": "2026-12-13",
+  "tool": "Retro Diffusion API",
+  "prompt_style": "rd_core__default",
+  "width": 128,
+  "height": 128,
+  "num_images": 2,
+  "seed": null,
+  "request_id": "61f1d291-8c2e-4075-ae80-362d8201de4e",
+  "reference_images": [
+    "specs/characters/refs/jesse-james-1882-loc.jpg, cropped to the box 150,100,630,580, greyscale, scaled to 128 x 128 and reduced to 16 colours"
+  ],
+  "prompt": "head and shoulders portrait of a lean, hard-set 34-year-old outlaw in 1880s Missouri, the face from the reference photo: lean face, strong cheekbones, high forehead, straight nose, light eyes under level brows, ears that stand out, close-cropped dark beard along the jaw and chin joined to a light moustache; a fixed, faraway stare, face turned slightly to his right; he wears a low-crowned, wide-brimmed black felt cowboy hat with one long dent down the middle of the crown, a black ribbon band and a curled brim, slightly worn and dusty; a white shirt with a stiff wing collar, a little wilted, a black silk tie, a plain black waistcoat and a creased, worn black frock coat with peak lapels; soft light from the upper left, detailed painterly shading, cold muted greys and slate teal tones, on a plain grey-blue background",
+  "outputs": ["jesse-2026-12-13-a.png", "jesse-2026-12-13-b.png"],
+  "not_kept": "An earlier request (a1390150-e2f6-401e-9957-010199cb0b36) also used Bob's locked portrait as a style reference; both its images came out in a top hat instead of the creased felt hat of CH-02, so they were not kept.",
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}
