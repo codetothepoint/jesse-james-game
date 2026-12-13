@@ -1,0 +1,15 @@
+{
+  "level": "LV-03 the stakeout (F06)",
+  "image": "rails.png",
+  "made": "2026-12-13",
+  "picked_by": "Claude, within the owner's 'Yes, up to $2' for tonight's build (OQ-21)",
+  "style": "rd_tile__single_tile",
+  "prompt": "a railway track seen from directly above running left to right: two dark iron rails on grey gravel ballast with weathered wooden cross ties",
+  "size": [16, 16],
+  "seed": 1881,
+  "remove_bg": false,
+  "num_images": 3,
+  "position_kept": 0,
+  "reference_images": 0,
+  "request_id": "14cb4e01-93fb-450f-8484-9244d565cd22"
+}

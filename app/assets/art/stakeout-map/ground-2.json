@@ -1,0 +1,15 @@
+{
+  "level": "LV-03 the stakeout (F06)",
+  "image": "ground-2.png",
+  "made": "2026-12-13",
+  "picked_by": "Claude, within the owner's 'Yes, up to $2' for tonight's build (OQ-21)",
+  "style": "rd_tile__single_tile",
+  "prompt": "forest floor seen from straight above: dry brown fallen autumn leaves and dark earth, a few small grey pebbles, muted late-autumn colours, Missouri woods",
+  "size": [16, 16],
+  "seed": 1881,
+  "remove_bg": false,
+  "num_images": 4,
+  "position_kept": 2,
+  "reference_images": 0,
+  "request_id": "c4e4e6b5-e2b4-4827-a501-33348ea04905"
+}

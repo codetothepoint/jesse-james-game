@@ -1,5 +1,18 @@
 import { Picture } from '../engine/image.ts'
+import type { Direction } from './swipe.ts'
 import {
+  MAP_BOB_DOWN,
+  MAP_BOB_LEFT,
+  MAP_BOB_RIGHT,
+  MAP_BOB_UP,
+  MAP_BUSH,
+  MAP_EDGE,
+  MAP_FRANK,
+  MAP_GROUND,
+  MAP_ROCK,
+  MAP_TREE,
+  MAP_TWIG,
+  MAP_TWIG_BROKEN,
   PORTRAIT_BOB,
   PORTRAIT_FRANK,
   STAKEOUT_BOB,
@@ -22,3 +35,21 @@ export const PORTRAITS: Readonly<Record<Speaker, Picture>> = {
   bob: new Picture(PORTRAIT_BOB),
   frank: new Picture(PORTRAIT_FRANK),
 }
+
+// AR-30: the stakeout's map from above, on the scene's colours.
+export const MAP = {
+  ground: MAP_GROUND.map((data) => new Picture(data)),
+  edge: new Picture(MAP_EDGE),
+  rock: new Picture(MAP_ROCK),
+  bush: new Picture(MAP_BUSH),
+  tree: new Picture(MAP_TREE),
+  twig: new Picture(MAP_TWIG),
+  twigBroken: new Picture(MAP_TWIG_BROKEN),
+  bob: {
+    up: new Picture(MAP_BOB_UP),
+    down: new Picture(MAP_BOB_DOWN),
+    left: new Picture(MAP_BOB_LEFT),
+    right: new Picture(MAP_BOB_RIGHT),
+  } satisfies Record<Direction, Picture>,
+  frank: new Picture(MAP_FRANK),
+} as const

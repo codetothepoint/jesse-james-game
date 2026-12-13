@@ -1,6 +1,6 @@
 # Art
 
-Images generated with Retro Diffusion, kept as [AR-26](../../../specs/03-art-direction.md) says: each kept PNG is committed with a JSON record beside it (prompt, style, size, seed, reference files, request id), so it can be traced and made again. Nobody edits a PNG here by hand; scripts in [scripts/](../../scripts/README.md) may cut, crop, scale or limit one to AR-19's colours into `public/` or `src/generated/art.ts`. Only the stakeout's art ships so far.
+Images generated with Retro Diffusion, kept as [AR-26](../../../specs/03-art-direction.md) says: each kept PNG is committed with a JSON record beside it (prompt, style, size, seed, reference files, request id), so it can be traced and made again. Nobody edits a PNG here by hand; scripts in [scripts/](../../scripts/README.md) may cut, crop, scale or limit one to AR-19's colours into `public/` or `src/generated/art.ts`. Only the stakeout's art ships so far: its scene, its map and the figures of Bob and Frank.
 
 | Folder                                                          | Holds                                                                                                   |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -13,5 +13,6 @@ Images generated with Retro Diffusion, kept as [AR-26](../../../specs/03-art-dir
 | [ch-07-dick-liddil/](ch-07-dick-liddil/README.md)               | Dick Liddil's reference set ([CH-07](../../../specs/characters/CH-07-dick-liddil.md))                   |
 | [ch-08-telegraph-operator/](ch-08-telegraph-operator/README.md) | The telegraph operator's reference set ([CH-08](../../../specs/characters/CH-08-telegraph-operator.md)) |
 | [stakeout/](stakeout/README.md)                                 | The stakeout scene, ground of the level's intro and outro ([AR-28](../../../specs/03-art-direction.md)) |
+| [stakeout-map/](stakeout-map/README.md)                         | The stakeout's map tiles from above ([AR-30](../../../specs/03-art-direction.md))                       |
 
 Each character's images are made in the order set in [specs/characters/](../../../specs/characters/README.md): portrait, then full figure and turnaround, then poses per level.

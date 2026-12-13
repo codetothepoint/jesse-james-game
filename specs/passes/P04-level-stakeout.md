@@ -30,7 +30,7 @@ Asked in this pass, one at a time; the build goes on with what does not depend o
 - **Colours** ([OQ-19](../open-questions.md)), answered 2026-12-13: the level in Retro Diffusion's full colour, the same across intro, play and outro; every card in AR-19's eight colours.
 - **The title card standard** ([OQ-20](../open-questions.md)): answered 2026-12-13 (F03-R14); the face is ours to pick, now the Book face (AR-21).
 - **Bob's thought bubble phrases** (TX-39 to TX-44, TX-49, TX-50): eight placeholders, which the owner will rewrite (2026-12-13).
-- **The top-down art** ([OQ-21](../open-questions.md)): generating the map's tiles and the two figures seen from above with Retro Diffusion spends his plan. Drawn meanwhile in code (AR-30).
+- **The top-down art** ([OQ-21](../open-questions.md), answered): the owner said "Yes, up to $2" of Retro Diffusion; the map is drawn from generated tiles and the figures from the locked turnarounds (AR-30).
 - **The outro's words** (TX-45 to TX-47): drafted for his review.
 
 ## Goal

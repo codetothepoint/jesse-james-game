@@ -14,7 +14,7 @@ Scenes and the rules the spec describes. Everything is drawn in placeholder shap
 | `text.ts`                   | Every word the game shows (specs/05-text.md)                                                                                                                           |
 | `fonts.ts`                  | The stock menu face, VT323 at 20 px (AR-13), and the Book face for cards and bubbles (AR-21)                                                                           |
 | `title-card.ts`             | The title card standard: look, portrait, time by characters, fade; pop-up cards (F03-R14, F03-R15, AR-21)                                                              |
-| `art.ts`                    | The generated pictures: the stakeout's layers and the portraits (AR-28, AR-29)                                                                                         |
+| `art.ts`                    | The generated pictures: the stakeout's layers, the portraits, and the map's tiles and figures (AR-28 to AR-30)                                                         |
 | `stakeout.ts`               | The stakeout's rules: the map, steps, twigs, Frank's shifts, the bubble, the end (F06)                                                                                 |
 | `stakeout-map.ts`           | `StakeoutMap`: a layout of characters read into squares, Frank, the start and the way to Frank, with its checks (F06-R11, F06-R17)                                     |
 | `stakeout-layout.ts`        | The stakeout's layout, the one place to redesign the map (F06-R17)                                                                                                     |

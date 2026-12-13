@@ -1,0 +1,15 @@
+{
+  "level": "LV-03 the stakeout (F06)",
+  "image": "bush.png",
+  "made": "2026-12-13",
+  "picked_by": "Claude, within the owner's 'Yes, up to $2' for tonight's build (OQ-21)",
+  "style": "rd_tile__tile_object",
+  "prompt": "a low round bush of dark green hazel leaves seen from above, lit from the upper left, on a plain white background",
+  "size": [16, 16],
+  "seed": 1881,
+  "remove_bg": true,
+  "num_images": 3,
+  "position_kept": 0,
+  "reference_images": 0,
+  "request_id": "da08ac8e-46fa-4ddf-91a1-9a59ff307596"
+}

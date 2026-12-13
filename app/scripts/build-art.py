@@ -8,6 +8,11 @@ Run: npm run art   (Python 3 with Pillow; the output is committed, so only an ar
   back the scene pixel for pixel.
 - Bob's and Frank's portraits (AR-29) reduced to AR-19's colours with an ordered dither, since cards
   are drawn in those colours only (F03-R14).
+- The stakeout's map from above (AR-30): the Retro Diffusion tiles in stakeout-map/ and small figures
+  of Bob and Frank scaled down from their turnarounds, all put on the scene's own colours (OQ-19) so
+  play matches the intro and outro. The ground is darkened and the twig lightened so a twig can be
+  seen; the ground tiles are turned and flipped into eight looks; the broken twig is the whole one
+  split in two; the edge is the rails tile far below a lit lip.
 
 Each image is stored as a palette (0xrrggbb numbers) and one palette index a pixel, base64, row by
 row; index 255 is see-through.
@@ -213,6 +218,165 @@ def encode(name, comment, left, top, rows):
     )
 
 
+# --- AR-30: the stakeout's map from above -------------------------------------------------------
+
+MAP = ART / "stakeout-map"
+SCENE_COLOURS = 48  # the scene's palette the map is put on (OQ-19)
+GROUND_LIGHT = 0.72  # the ground darkened, so the twigs show
+TWIG_LIGHT = 1.35  # and the twig lightened
+EDGE_LIGHT = 0.55  # the rails far below in the cut's shadow
+TREE_LIGHT = 0.7  # the trees a little darker than made, as in the scene's shade
+BUSH_LIGHT = 0.8  # the bush, made bright green, recoloured by its light to the scene's olive
+OLIVE = (1.0, 0.95, 0.5)
+FIGURE_SCALE = 3  # turnaround cells are 96 px; the figures on the map are a third of that
+ALPHA_CUT = 110  # a scaled pixel is solid when its alpha is at least this
+
+
+def scene_palette(scene):
+    q = scene.quantize(colors=SCENE_COLOURS, method=Image.Quantize.MEDIANCUT)
+    flat = q.getpalette()[: SCENE_COLOURS * 3]
+    return [tuple(flat[i : i + 3]) for i in range(0, len(flat), 3)]
+
+
+def nearest(pal, c, cache):
+    if c not in cache:
+        cache[c] = min(pal, key=lambda p: sum(w * (p[i] - c[i]) ** 2 for i, w in enumerate((3, 6, 1))))
+    return cache[c]
+
+
+def on_scene(img, pal, light=1.0):
+    """img (RGBA) lit by `light` and put on the scene's colours; rows of colours, None see-through."""
+    px = img.convert("RGBA").load()
+    w, h = img.size
+    cache = {}
+    rows = []
+    for y in range(h):
+        row = []
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a < 128:
+                row.append(None)
+                continue
+            c = tuple(min(255, round(v * light)) for v in (r, g, b))
+            row.append(nearest(pal, c, cache))
+        rows.append(row)
+    return rows
+
+
+def olive(img, light):
+    """img recoloured by its own light to the olive of the scene's leaves."""
+    img = img.convert("RGBA")
+    px = img.load()
+    for y in range(img.size[1]):
+        for x in range(img.size[0]):
+            r, g, b, a = px[x, y]
+            lit = lum((r, g, b)) * light
+            px[x, y] = tuple(min(255, round(lit * f)) for f in OLIVE) + (a,)
+    return img
+
+
+def ground_looks(pal):
+    """Eight looks of the ground: each kept tile as it is, turned half way, and flipped each way."""
+    looks = []
+    for name in ("ground-1.png", "ground-2.png"):
+        tile = Image.open(MAP / name).convert("RGBA")
+        for t in (None, Image.Transpose.ROTATE_180, Image.Transpose.FLIP_LEFT_RIGHT, Image.Transpose.FLIP_TOP_BOTTOM):
+            looks.append(on_scene(tile if t is None else tile.transpose(t), pal, GROUND_LIGHT))
+    return looks
+
+
+def edge_tile(pal, ground):
+    """The edge of the cut: the rails far below in shadow, then the cut's dark face and the lit lip
+    of the ground at the bottom of the square."""
+    rows = on_scene(Image.open(MAP / "rails.png"), pal, EDGE_LIGHT)
+    dark = nearest(pal, (12, 13, 11), {})
+    for y in (11, 12):
+        rows[y] = [dark] * 16
+    rows[13] = [dark if (x * 7) % 5 else c for x, c in enumerate(ground[0])]
+    lip = Image.new("RGBA", (16, 2))
+    lip.putdata([tuple(min(255, round(v * 1.3)) for v in c) + (255,) for c in ground[1] + ground[2]])
+    rows[14], rows[15] = on_scene(lip, pal)
+    return rows
+
+
+def broken_twig(rows):
+    """The twig snapped in the middle: its left half moved down and left, its right half up and right."""
+    h, w = len(rows), len(rows[0])
+    out = [[None] * w for _ in range(h)]
+    for y in range(h):
+        for x in range(w):
+            c = rows[y][x]
+            if c is None:
+                continue
+            dx, dy = (-1, 1) if x < w // 2 else (1, -1)
+            if 0 <= x + dx < w and 0 <= y + dy < h:
+                out[y + dy][x + dx] = c
+    return out
+
+
+def figure(img, box=None):
+    """A figure from a turnaround cell scaled down by FIGURE_SCALE with hard edges, cropped to itself."""
+    img = img.convert("RGBA")
+    if box:
+        img = img.crop(box)
+    w, h = img.size
+    small = img.resize((round(w / FIGURE_SCALE), round(h / FIGURE_SCALE)), Image.Resampling.BOX)
+    px = small.load()
+    for y in range(small.size[1]):
+        for x in range(small.size[0]):
+            r, g, b, a = px[x, y]
+            px[x, y] = (r, g, b, 255 if a >= ALPHA_CUT else 0)
+    return small.crop(small.getbbox())
+
+
+def cell(sheet, col, row):
+    return (col * 96, row * 96, col * 96 + 96, row * 96 + 96)
+
+
+def crouched(img):
+    """Frank crouched, from behind: his back view with the legs folded away (head and coat, then feet)."""
+    w, h = img.size
+    top, feet = 12, 3
+    out = Image.new("RGBA", (w, top + feet))
+    out.paste(img.crop((0, 0, w, top)), (0, 0))
+    out.paste(img.crop((0, h - feet, w, h)), (0, top))
+    return out
+
+
+def map_parts(scene):
+    pal = scene_palette(scene)
+    ground = ground_looks(pal)
+    twig = on_scene(Image.open(MAP / "twig.png"), pal, TWIG_LIGHT)
+    bob_sheet = Image.open(ART / "ch-01-bob" / "turnaround-sheet.png")
+    frank_sheet = Image.open(ART / "ch-03-frank" / "turnaround-sheet.png")
+    bob = {
+        "DOWN": figure(Image.open(ART / "ch-01-bob" / "full-front.png")),
+        "UP": figure(bob_sheet, cell(bob_sheet, 1, 2)),
+        "RIGHT": figure(bob_sheet, cell(bob_sheet, 0, 1)),
+        "LEFT": figure(bob_sheet, cell(bob_sheet, 2, 1)),
+    }
+    frank = crouched(figure(frank_sheet, cell(frank_sheet, 1, 2)))
+    parts = []
+    for i, rows in enumerate(ground):
+        parts.append(encode(f"MAP_GROUND_{i}", f"AR-30: the ground, look {i}", 0, 0, rows))
+    parts.append(
+        "// AR-30: the ground's eight looks, picked a square at a time\n"
+        f"export const MAP_GROUND: readonly ImageData[] = [{', '.join(f'MAP_GROUND_{i}' for i in range(len(ground)))}]\n"
+    )
+    parts += [
+        encode("MAP_EDGE", "AR-30: the edge of the cut, the rails far below", 0, 0, edge_tile(pal, ground[0])),
+        encode("MAP_ROCK", "AR-30: a rock", 0, 0, on_scene(Image.open(MAP / "rock.png"), pal)),
+        encode("MAP_BUSH", "AR-30: a bush", 0, 0, on_scene(olive(Image.open(MAP / "bush.png"), BUSH_LIGHT), pal)),
+        encode("MAP_TREE", "AR-30: a tree, two squares tall, its foot in the bottom square", 0, 0, on_scene(Image.open(MAP / "tree.png"), pal, TREE_LIGHT)),
+        encode("MAP_TWIG", "AR-30: a twig", 0, 0, twig),
+        encode("MAP_TWIG_BROKEN", "AR-30: a snapped twig", 0, 0, broken_twig(twig)),
+    ]
+    for facing, img in bob.items():
+        parts.append(encode(f"MAP_BOB_{facing}", f"AR-30: Bob on the map, facing {facing.lower()}", 0, 0, on_scene(img, pal)))
+    parts.append(encode("MAP_FRANK", "AR-30: Frank on the map, crouched, his back to us", 0, 0, on_scene(frank, pal)))
+    return parts
+
+
 def main():
     scene = Image.open(ART / "stakeout" / "scene.png").convert("RGB")
     spx = scene.load()
@@ -239,6 +403,7 @@ def main():
         encode("PORTRAIT_BOB", "AR-29: Bob's portrait on AR-19", *to_ar19(Image.open(ART / "ch-01-bob" / "portrait.png"))),
         encode("PORTRAIT_FRANK", "AR-29: Frank's portrait on AR-19", *to_ar19(Image.open(ART / "ch-03-frank" / "portrait.png"))),
     ]
+    parts += map_parts(scene)
     OUT.write_text("\n".join(parts))
     print(f"wrote {OUT.relative_to(APP)}")
 

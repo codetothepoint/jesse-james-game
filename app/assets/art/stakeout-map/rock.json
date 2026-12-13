@@ -1,0 +1,15 @@
+{
+  "level": "LV-03 the stakeout (F06)",
+  "image": "rock.png",
+  "made": "2026-12-13",
+  "picked_by": "Claude, within the owner's 'Yes, up to $2' for tonight's build (OQ-21)",
+  "style": "rd_tile__tile_object",
+  "prompt": "a single mossy grey granite boulder seen from above, lit from the upper left, on a plain white background",
+  "size": [16, 16],
+  "seed": 1881,
+  "remove_bg": true,
+  "num_images": 3,
+  "position_kept": 0,
+  "reference_images": 0,
+  "request_id": "a67bdf37-0868-47b4-bf1f-e0e44b5849e9"
+}

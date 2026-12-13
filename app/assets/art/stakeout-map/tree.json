@@ -1,0 +1,15 @@
+{
+  "level": "LV-03 the stakeout (F06)",
+  "image": "tree.png",
+  "made": "2026-12-13",
+  "picked_by": "Claude, within the owner's 'Yes, up to $2' for tonight's build (OQ-21)",
+  "style": "rd_tile__tile_object",
+  "prompt": "a slender young oak tree in late autumn seen from above at a slight angle, thin grey-brown trunk at the bottom, small sparse crown of dull olive and brown leaves above it, on a plain white background",
+  "size": [16, 32],
+  "seed": 1882,
+  "remove_bg": true,
+  "num_images": 3,
+  "position_kept": 1,
+  "reference_images": 0,
+  "request_id": "61c1d242-9ad4-40a3-949a-f0a79f84ad08"
+}

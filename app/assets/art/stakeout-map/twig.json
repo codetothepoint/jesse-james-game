@@ -1,0 +1,15 @@
+{
+  "level": "LV-03 the stakeout (F06)",
+  "image": "twig.png",
+  "made": "2026-12-13",
+  "picked_by": "Claude, within the owner's 'Yes, up to $2' for tonight's build (OQ-21)",
+  "style": "rd_tile__tile_object",
+  "prompt": "a single thin dry fallen stick lying diagonally across the ground, pale brown wood with one small side branch, on a plain white background",
+  "size": [16, 16],
+  "seed": 1881,
+  "remove_bg": true,
+  "num_images": 3,
+  "position_kept": 0,
+  "reference_images": 0,
+  "request_id": "584c9bd4-fbb5-4e23-94b6-19d77ab48bf9"
+}

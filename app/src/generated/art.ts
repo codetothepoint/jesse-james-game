@@ -1691,3 +1691,311 @@ export const PORTRAIT_FRANK: ImageData = {
     'AQACAgICAgICAgICAgICAgICAgMCAgICAgICAgICAgMCAgIDBQIFAgICAgMFAwUDBQMCAgICAgICAgICAgICAgICAgICAgIC' +
     'AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAQABAA==',
 }
+
+// AR-30: the ground, look 0
+export const MAP_GROUND_0: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [
+    0x644c2d, 0x2e2515, 0x473622, 0x372b19, 0x3e301e, 0x5c422a, 0x503c28, 0x79572f, 0x4a3a24,
+    0x786236,
+  ],
+  pixels:
+    'AAECAQEDAQQFAgYDBwIGAwAIAwEDAQMIAwMEAAEIAAEAAQQGBAUDAQABAAEBAwAAAwYEBAgJAgAFCQQBAQMDAQAEBAMBBAgE' +
+    'AQkFAwMDBAIBAwABAwUGAQMDAgUHAgEECQEBBAQIAQUEBAYEAQMGAAUBCQMEBAYEBAYBAQEACAQEAAQIBgMDCQAEAQEAAAQB' +
+    'CAgGAAMDAwIGBgIJAgUECAMBCAgAAQgDCQYDBAIFAwECAQMHBAEEBwABAQICBAIDAgQEBgQBBwYBAQQBCQEABQMDCAEDBAIB' +
+    'AwYAAQIAAwEBAAEEBgkBAwYAAwYDAQAFAQECBQUIAgMBAQYAAwQBAg==',
+}
+
+// AR-30: the ground, look 1
+export const MAP_GROUND_1: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [
+    0x473622, 0x2e2515, 0x3e301e, 0x372b19, 0x644c2d, 0x503c28, 0x4a3a24, 0x5c422a, 0x786236,
+    0x79572f,
+  ],
+  pixels:
+    'AAECAwQFAQEDAAYHBwABAQcEAQMFAwQFAwEIBQIBBAEBAwQAAQQFAwEAAgMBBgMDBwQBCAECAQEFCQECBQICAAMAAgAAAQEE' +
+    'CQIBAgkDAQABAwcAAgMFCAMGAQQGBgEDBgIHAAgABQUAAwMDBAUGBgECBAQBAQIECAMDBQYCBAICBgQBAQEFAgIFAgIDCAEH' +
+    'BAUDAQIFAgIHAQYCAgEBCAIBAAkHAAMDAQUHAwEEAwEAAgMDAwcIAQIGAgEDAgIEAQMDAQECCAcEAAgGAgIFAwQEAwEBBAEE' +
+    'AQMHAgUCAQQBBAYBBAIDAwYDAQMBAwYEAwUACQMFAAcCAQMBAQABBA==',
+}
+
+// AR-30: the ground, look 2
+export const MAP_GROUND_2: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [
+    0x372b19, 0x503c28, 0x473622, 0x79572f, 0x5c422a, 0x3e301e, 0x2e2515, 0x644c2d, 0x4a3a24,
+    0x786236,
+  ],
+  pixels:
+    'AAECAwABAgQFBgAGBgIGBwYHCAYHBQAACAAGAAYACAcHBwAGBgcGBwYABAUBBQYHBgAABgYFCQQHAgkIBQUBAAIFAAAABAkG' +
+    'BQgFBgAFBQcFBgIDBAIAAAYBBAAGBwAGBwEABgUBBQUEBggFBQYGCQUIBwYGBgEFBQEFBQAJBgQGBQcHBgYFBwkAAAEIBQcF' +
+    'CAUEAgkCAQECAAAABwEICAYABAIFAAEJAAgGBwgIBgAAAgUCAgYGBwMFBgUDAAYCBAcGCQYFBgYBAwYFAQUFAgYABwIGBwEA' +
+    'BgIFAAYIAAAEBwYAAQAHAQAGCQEFBgcGAgYFAAcBBgYAAggEBAIGBg==',
+}
+
+// AR-30: the ground, look 3
+export const MAP_GROUND_3: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [
+    0x2e2515, 0x473622, 0x5c422a, 0x4a3a24, 0x372b19, 0x503c28, 0x644c2d, 0x3e301e, 0x786236,
+    0x79572f,
+  ],
+  pixels:
+    'AAABAgIDAQQAAAUGBAcAAQAGAAcFCAAEBQYEBQQABgIEBAMABAcBAAQFBgABBgQAAQcHBQcACQUAAAcACAAGAgEABAkHAAcJ' +
+    'BgAAAQEHAQQEAAMDBgADBAgFBAcBAgQAAwMFBgQEBAEFBQEIAQIHAwcGBwMFBAQIBgcAAAYGBwACAAgEBwcFBwcFAAAABgMH' +
+    'CAAABwcDAAIHBwUHAAQFBgAEBgAEAgUABAQBAgkBAAcGBwcEAAcDBwAIAgQEBAcBBAUHBwMIAQYCCAcAAAQEAAYABwUHAgQA' +
+    'BgAGAAAEBgYGAwQABAAEAwQEBwYAAwYABgABAAAEAAcCAQUECQEFBA==',
+}
+
+// AR-30: the ground, look 4
+export const MAP_GROUND_4: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [0x2e2515, 0x503c28, 0x3e301e, 0x473622, 0x79572f, 0x372b19, 0x644c2d, 0x5c422a],
+  pixels:
+    'AAECAwIBAAAEBAEDAwAEAwUGAgEFAAACAwEFAwMEAwAFAwMCAAMCAQMDBAIFAQACBwUBAAMEBgIDAAABAwMDBwcBAwUEBAIC' +
+    'AAEDBQMCAAIDAwUDAwAHBQUDAwQDBQMDBAADAwUBBQIBBAQFAwIDAwcDBQEEBQIBAwMHAwQAAwUHBQEEAQMEAgMFAAMDAwAC' +
+    'AAIDAgUDAwADAAMGAgYBAwMDBQUBAwMGBQMEBQMDBQQFBQMGBQMDAQEEAgMFAAMDAwQEAwQABgADBwMFAwUEAwMDAwAFAwQB' +
+    'AwUAAwMDAwAAAwUGAwUDAAUFBAUEBQUDAwUDAwEBBQMDBgECAwADAw==',
+}
+
+// AR-30: the ground, look 5
+export const MAP_GROUND_5: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [0x473622, 0x2e2515, 0x3e301e, 0x503c28, 0x644c2d, 0x372b19, 0x79572f, 0x5c422a],
+  pixels:
+    'AAABAAIDBAAABQMDAAAFAAAFBQYFBgUFAQAFAAQFAAEBAAAAAAEFAAMGAAUBAAAAAAYFAAUABwABBAEGAAYGAAAAAQUAAgYD' +
+    'AwAABQQABQUGBQAABQYABQQAAAMFBQAAAAMEAgQAAQABAAAFAgACAQIBAAAAAQUAAgYAAwYDBQcFAAEGAAcAAAMCBQYDBQAH' +
+    'AAACAAUGBgMCBQMFAAABBgAABQAGAAAFBQcBAAAFAAACAQIABQADAQICBgYFAAMHBwAAAAMBAQACBAYAAQMFBwIBAwUCBgAA' +
+    'AwIAAQIAAAUBAAYAAAUDAAIBAQUDAgQFAAYBAAADBgYBAQMCAAIDAQ==',
+}
+
+// AR-30: the ground, look 6
+export const MAP_GROUND_6: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [0x473622, 0x79572f, 0x2e2515, 0x503c28, 0x3e301e, 0x372b19, 0x644c2d, 0x5c422a],
+  pixels:
+    'AAECAAADAQECAgMEAAQDAgIAAQAABQMABAICBQMEBgUEAgMFBAEAAAMEAAIEAAAFBwAAAAMCAgAEBgEAAgMFBwQCBAAFAAMC' +
+    'BAQBAQUAAwcAAAUAAQAABQUHAgAABQAAAAAEAAUBAQMEBQMFAAACAQUAAgEABwAAAwQFAQMFAAcEAgAAAAIFAAQBAAMBAwUH' +
+    'AAMGBAYAAgACAAAFBAAEAgEFAAAFAQAFBgAAAwUFAAAAAAIFAAQBAwMAAAUGAAUFAAEFAAUABwACBgIBAAEBAAIAAAAAAgUA' +
+    'AwEABQIAAAAABQUBBQEFBQIABQAGBQACAAACAAQDBgAABQMDAAAFAA==',
+}
+
+// AR-30: the ground, look 7
+export const MAP_GROUND_7: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [0x473622, 0x372b19, 0x503c28, 0x644c2d, 0x3e301e, 0x2e2515, 0x79572f, 0x5c422a],
+  pixels:
+    'AAEAAAICAQAAAwIEAAUAAAUAAQMAAQAFAQEGAQYBAQAAAAAFAQAGAgABBQAAAAAFAAYGAAYFAwUABwABAAEGAAEBAAMBAAAC' +
+    'AgYEAAEFAAAAAAEBAgAAAwEABgEAAAEGBQQABAEAAAUABQADBAMCAAcBAgYCAAYEAAEFAAAABQQHAAECBgEEAgAABwAGBQAB' +
+    'BgUAAAECAQQCBgYBAAQAAAAAAQAABQcBAQAABgABAAAHAgABBgYEBAUCAAEABAUEBwECBQAGAwQABQUCAAAABwEAAAQFAAQC' +
+    'AAAGBAECBQQBAwQCAQUFBAACAQAABgAFBQIEAAQCBQUGBgIAAAUGAA==',
+}
+
+// AR-30: the ground's eight looks, picked a square at a time
+export const MAP_GROUND: readonly ImageData[] = [
+  MAP_GROUND_0,
+  MAP_GROUND_1,
+  MAP_GROUND_2,
+  MAP_GROUND_3,
+  MAP_GROUND_4,
+  MAP_GROUND_5,
+  MAP_GROUND_6,
+  MAP_GROUND_7,
+]
+
+// AR-30: the edge of the cut, the rails far below
+export const MAP_EDGE: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [
+    0x554b21, 0x372b19, 0x3e301e, 0x503c28, 0x644c2d, 0x665b41, 0x4a3a24, 0x786236, 0x635725,
+    0x514a39, 0x36332b, 0x171610, 0x1c1d1b, 0x473622, 0x2e2515, 0x332f1b, 0x0c0d0b, 0x79572f,
+  ],
+  pixels:
+    'AAABAAIDBAUGBAMHBQAGBAYICQYAAwAABAMAAAAGAAAKCgoKCgoKCgoKCgoKCgoKCwsMDAwMDAsLCwsLDAwMDA0CAQINDgIO' +
+    'DQ0NAQ4OAgIBDgYAAAIDAA0BDQQAAg0BAwMDAAgNCQYEAwgDAAAEBAUFAAUABQUAAAYNDQ0ABQAFBgQGCAQFBQ8IBQ8ADQYF' +
+    'AAMABAMDCQMPAgMEAwADAAoKCgoKCgoKCgoKCgoKCgoQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAQQEBAQARAQ' +
+    'EBADEBAQEAEHBA0CDQINBA0NAwcCBAcCBwIDBAMRDQIHAgcCAg0HBw==',
+}
+
+// AR-30: a rock
+export const MAP_ROCK: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [
+    0xb7c4a9, 0x6e6f47, 0xc7b371, 0x87846b, 0x5b5243, 0x9d873d, 0x514a39, 0x36332b, 0x232320,
+  ],
+  pixels:
+    '////////////////////////////////////////////////AAAAAP//////////////AQACAQMD////////////AwAAAAID' +
+    'BAP/A////////wEFAwAAAwEEAAMD//////8BBAMDAQYEBwQDAQf/////AQABAwUDAQMGBgEI/////wYAAAQCAwMDAwMH////' +
+    '//8HAwMEAQAAAwMBCP///////wQBBwEDAwEEBwj///////8HAQcEBAEGBwgI/////////wcHBAcHCAj/////////////////' +
+    '/////////////////////////////////////////////////////w==',
+}
+
+// AR-30: a bush
+export const MAP_BUSH: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [
+    0x8e7931, 0x4c451d, 0x595021, 0xb79143, 0x554b21, 0x232320, 0x72662d, 0x3c381a, 0x635725,
+  ],
+  pixels:
+    '//////////////////////////////////////////////////////////////////////8AAf8CAAAD//////////8CAwAE' +
+    'BQYDAf////////8CAAMEBQcEAwUC//////8CBQYHBQUHBQUCBQL/////BQMHCAgHBQIHAgIF/////wcEAAcABQIICAAHBf//' +
+    '//8FAAIHBQcAAQAHBf///////wcFBAQEBgEFAgX///////8FBQcCBQEFBwUF/////////wUFBwUFBQUF/////////////wUF' +
+    'BQX//////////////////////////////////////////////////w==',
+}
+
+// AR-30: a tree, two squares tall, its foot in the bottom square
+export const MAP_TREE: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 32,
+  palette: [0x6e6f47, 0x87846b, 0x514a39, 0x372b19, 0x4a3a24, 0x232320, 0x503c28],
+  pixels:
+    '/////////////////////////////////////////////////////wABAf//////////////AgABAAEBAf////////8BAQAA' +
+    'AgMDAP//////////AQAAAgACBAAA////////AAMAAwACAgQC////////AgAAAAAAAgUFAwH///////8DAgICAwUFAgMDAv//' +
+    '////AQIDAwIGAwUDAAAA////AgIAAgMDBQUFAgICAv///wMAAAMFBQIAAwMDAwD/////AgMCBAUCAgACBQP/////AAAAAgID' +
+    'BQMAAgL/////AAADAgIDBQUCAgUDAv////8DAgMFBf8FBQMDAgP//////wAD/wX/Bf8DAgL/////////////BQX/AwD/////' +
+    '/////////wIF//////////////////8ABf//////////////////AAL//////////////////wIA//////////////////8C' +
+    'AP//////////////////AgD//////////////////wMA//////////////////8DAP//////////////////BQD/////////' +
+    '/////////wUA/////////////////wUFAv//////////////AAIAAwUFAv//////////////////////////////////////' +
+    '//////////8=',
+}
+
+// AR-30: a twig
+export const MAP_TWIG: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [0xc7b371, 0xf7e1a9, 0xb79143, 0x9a6e3a, 0xead5a4, 0xa27d39, 0x786236, 0x5c422a],
+  pixels:
+    '////////////////////////////////////////////////////////////////////////////////////////////////' +
+    '//////////////////////////8A////////////////AQID//////////////8EBf////////////////8BA///////////' +
+    '//////8BA/////////////////8B//////////////////8BBv////////////////8H////////////////////////////' +
+    '/////////////////////////////////////////////////////w==',
+}
+
+// AR-30: a snapped twig
+export const MAP_TWIG_BROKEN: ImageData = {
+  left: 0,
+  top: 0,
+  width: 16,
+  height: 16,
+  palette: [0xc7b371, 0xf7e1a9, 0xb79143, 0x9a6e3a, 0xa27d39, 0xead5a4, 0x786236, 0x5c422a],
+  pixels:
+    '////////////////////////////////////////////////////////////////////////////////////////////////' +
+    '//////8A////////////////AQID////////////////BP////////////////////////////////////8F////////////' +
+    '//////8BA/////////////////8BA/////////////////8B//////////////////8BBv////////////////8H////////' +
+    '/////////////////////////////////////////////////////w==',
+}
+
+// AR-30: Bob on the map, facing down
+export const MAP_BOB_DOWN: ImageData = {
+  left: 0,
+  top: 0,
+  width: 9,
+  height: 21,
+  palette: [
+    0x0c0d0b, 0x10100d, 0x36332b, 0x232320, 0x171610, 0x1c1d1b, 0x060706, 0x665b41, 0xc7b371,
+    0x514a39, 0x332f1b, 0x4a3a24, 0x5b5243,
+  ],
+  pixels:
+    '////AAEB////////AgME////////AQMBBf////8BAQIDBv//////BwgJ////////CggL//////8EAgwJBf///wMFDAwCBQL/' +
+    '/wEDAgICAwT//wMFAgICAwP/BAQDAwwEAwEBAgUDAgwCAwQCBQEDAgIDAwEDAgsFBQMDAwkL/wMCAwUDAwr//wQCAwADAgX/' +
+    '/wECAwAFAgH///8AA/8BBf////8EA/8FBf////8DAf8AA////wUCBv//AgP/',
+}
+
+// AR-30: Bob on the map, facing up
+export const MAP_BOB_UP: ImageData = {
+  left: 0,
+  top: 0,
+  width: 10,
+  height: 20,
+  palette: [
+    0x1c1d1b, 0x36332b, 0x060706, 0x232320, 0x171610, 0x10100d, 0x5b5243, 0x514a39, 0x0c0d0b,
+    0x000001, 0x010202, 0x332f1b,
+  ],
+  pixels:
+    '////AAEBAP///////wIBAwL//////wAAAwAEBf//////BAAFA////////wYEAP////////8FAQEF//////8HAQMDAQH///8D' +
+    'AwEBAQEDA///AAABAQEBAwD//wMAAQMBAAAB//8BAggEBQUIAf8JBQIAAwAACgQCBAIFAQEHAQgIBf8HAAEBBwEABv//CAEB' +
+    'AQcDAQL//wUBAQMHAAEI////AgADCwgI/////wQDCAIBBP////8CAwIIAwX/////CgH//wMI//8=',
+}
+
+// AR-30: Bob on the map, facing right
+export const MAP_BOB_RIGHT: ImageData = {
+  left: 0,
+  top: 0,
+  width: 6,
+  height: 21,
+  palette: [
+    0x171610, 0x1c1d1b, 0x232320, 0x0c0d0b, 0x060706, 0x10100d, 0x665b41, 0x87846b, 0x514a39,
+    0xb7c4a9, 0xc7b371, 0x36332b, 0x5b5243, 0x010202, 0x000001, 0x6e6f47,
+  ],
+  pixels:
+    '/wABAgP//wQAAgD/BAUBBQUF/wQCBgf///8ICQr//wAIBgv//wULDA3/AwsBAQ7/BQIBAQT/CAsBAgD/CAsACwD/AwsCAgL/' +
+    'BAELAAD/BQQPCwAOAAUMCwAOAQsLCwAOAAEBAgD//wQBAgX//wMCAAX//wMCAgIA//8AAgX/',
+}
+
+// AR-30: Bob on the map, facing left
+export const MAP_BOB_LEFT: ImageData = {
+  left: 0,
+  top: 0,
+  width: 6,
+  height: 21,
+  palette: [
+    0x1c1d1b, 0x36332b, 0x171610, 0x0c0d0b, 0x10100d, 0x060706, 0x000001, 0x514a39, 0x4a3a24,
+    0x232320, 0xc7b371, 0x5b5243, 0x6e6f47, 0x87846b,
+  ],
+  pixels:
+    '/wABAgP//wAABAX/BQQAAAQG/wcICQX//woKCP///wsMBwP//wYHCQP//wQCAQD//wkCCQD//wAJAQn//wkJCQn//wkCAQL/' +
+    '/wkJCQX/BgENAAQFBgENCQkECQcBAQEECQkAAAkD/wUJAv///wMBCf//AQEJAv///wAAA///',
+}
+
+// AR-30: Frank on the map, crouched, his back to us
+export const MAP_FRANK: ImageData = {
+  left: 0,
+  top: 0,
+  width: 8,
+  height: 15,
+  palette: [
+    0x0c0d0b, 0x3e301e, 0x36332b, 0x2e2515, 0x1f1a0f, 0x372b19, 0x251e11, 0x473622, 0x232320,
+    0x171610, 0x10100d, 0x665b41, 0x503c28, 0x4a3a24, 0x1c1d1b, 0x060706, 0x332f1b, 0x010202,
+  ],
+  pixels:
+    '//8AAQIA////AwQFBQQE//8GBwcHBwj///8JBgYJ/////wcGBgP///8KCAUDBgr/BgcLDAwLDQQJAAcNAQIKCQ4KCQoKCQAI' +
+    'BQAJCQkJDxAKEQoOBAoPCg4RDgkJDg8O/wAIEREGAP//CgwAAA0A//8ADP//DQ//',
+}
