@@ -34,6 +34,9 @@ test('the game screen draws at a whole-number scale', async ({ page }) => {
       return false
     })
   await expect.poll(lit).toBe(true)
+  // A-04: the first frame takes the "did not start" line away, and nothing went wrong.
+  await expect(page.locator('#boot')).toHaveCount(0)
+  await expect(page.locator('#error')).toHaveCount(0)
 })
 
 // The fingertip dips a pixel or two as it presses (F02-R5), so look for white near the tap.

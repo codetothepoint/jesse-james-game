@@ -1,3 +1,4 @@
+import { markStarted, showError } from './platform/boot.ts'
 import { APP, SCREEN } from './app.ts'
 import { Framebuffer } from './engine/framebuffer.ts'
 import { startLoop } from './engine/loop.ts'
@@ -67,13 +68,8 @@ function withSound(action: () => void): void {
   }
 }
 
-// A-03: a new version takes over only at a quiet moment, so the service worker hears every tap.
-// It registers last, after the loop starts, as before.
-let noteTap = (): void => undefined
-
 fitToWindow(presenter, SCREEN, integerScale)
 onTap(canvas, SCREEN, (x, y) => {
-  noteTap()
   game.tap(x, y)
   withSound(() => {
     music.unlock() // AU-07: the tap is the gesture that lets sound play
@@ -87,13 +83,28 @@ onGestureEnd(canvas, () => {
     music.unlock()
   })
 })
+// A-04: a failing frame is shown on screen and the loop goes on; the first drawn frame hides the
+// "did not start" line.
+function guarded(action: () => void): void {
+  try {
+    action()
+  } catch (error) {
+    showError(error)
+  }
+}
+
 startLoop({
   update: (dt) => {
-    game.update(dt)
+    guarded(() => {
+      game.update(dt)
+    })
   },
   draw: () => {
-    game.draw(fb)
-    presenter.present(fb)
+    guarded(() => {
+      game.draw(fb)
+      presenter.present(fb)
+      markStarted()
+    })
   },
   frame: () => {
     withSound(() => {
@@ -103,7 +114,7 @@ startLoop({
         music.playOnce(sound, sounds[sound], SOUND_VOLUME[sound]) // AU-15, AU-18, AU-19
       }
     })
-    renderSomeMusic()
+    guarded(renderSomeMusic)
   },
 })
-noteTap = registerServiceWorker(() => game.screen === 'menu')
+registerServiceWorker() // A-03

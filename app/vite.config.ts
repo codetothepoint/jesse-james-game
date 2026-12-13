@@ -32,8 +32,9 @@ export default defineConfig({
       },
     },
     VitePWA({
-      // A new version installs in the background and takes over once every window of the game is
-      // closed (no skipWaiting), so an update never reloads a scene mid-play (ADR-0001).
+      // A-03: the page comes from the network whenever it can, so each open is the newest version;
+      // a new version's offline copy takes over as soon as it has downloaded (skipWaiting). Nothing
+      // reloads an open game, so no update interrupts a scene (ADR-0001).
       registerType: 'prompt',
       injectRegister: false,
       strategies: 'generateSW',
@@ -42,10 +43,22 @@ export default defineConfig({
         globPatterns: [`**/*.{${SHIPPED_EXTENSIONS.join(',')}}`],
         // Music files are a few hundred KB each; keep the precache limit well above that.
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        navigateFallback: 'index.html',
+        // No cache-first navigation route: the page is network first, the precached copy offline.
+        navigateFallback: null,
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'jjg-pages', // G-07, ADR-0004 R-2: storage names start with jjg-
+              networkTimeoutSeconds: 4,
+              precacheFallback: { fallbackURL: 'index.html' },
+            },
+          },
+        ],
         cleanupOutdatedCaches: true,
-        skipWaiting: false,
-        clientsClaim: false,
+        skipWaiting: true,
+        clientsClaim: true,
       },
       manifest: {
         id: BASE_PATH,

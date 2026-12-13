@@ -27,3 +27,30 @@ canvas {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
+
+/* A-04: never a silent blank screen. The boot line shows only if the game has not drawn after
+   8 seconds (main.ts removes it on the first frame); an error line sits small over the game. */
+.jjg-boot,
+.jjg-error {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  margin: 0;
+  font: 14px/1.3 monospace;
+  color: #cccccc;
+  pointer-events: none;
+}
+.jjg-boot {
+  top: 45%;
+  text-align: center;
+  visibility: hidden;
+  animation: jjg-boot-show 0s linear 8s forwards;
+}
+.jjg-error {
+  bottom: 8px;
+}
+@keyframes jjg-boot-show {
+  to {
+    visibility: visible;
+  }
+}
