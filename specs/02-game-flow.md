@@ -39,7 +39,7 @@ The game's levels, in game order (FL-15). A level gets a row here when the owner
 
 | ID | Level | Scene in the film | Spec | Pass | Status |
 |---|---|---|---|---|---|
-| LV-03 | The stakeout (the first level) | Bob Ford creeps through the trees toward Frank James, who turns him away | [F06](features/F06-level-stakeout.md) | Its own level pass, after P03 | Picked 2026-12-06 |
+| LV-03 | The stakeout (the first level) | Bob Ford creeps through the trees toward Frank James, who turns him away | [F06](features/F06-level-stakeout.md) | [P04](passes/P04-level-stakeout.md) | Picked 2026-12-06; designed by the owner 2026-12-13; built in P04 |
 | LV-04 | The camp (the second level) | At the gang's camp: ladling soup for everyone | Idea in [OQ-06](open-questions.md), candidate 8; spec written in its pass | Its own level pass, after P03 | Picked 2026-12-06; details open |
 | LV-02 | Blue Cut (the third level) | The James gang stops a train at night with a pile of railroad ties, Jesse on the pile with a lantern | [F05](features/F05-level-blue-cut.md) | Its own level pass, after P03 | Picked 2026-12-06 |
 | LV-05 | Snow burial (the fourth level) | After Bob shoots Wood Hite at the Bolton house, the body is dumped in a ravine and covered with snow | [F07](features/F07-level-snow-burial.md) | Its own level pass, after P03 | Picked 2026-12-06; intro and outro undecided ([OQ-12](open-questions.md)) |
@@ -51,7 +51,7 @@ The game's levels, in game order (FL-15). A level gets a row here when the owner
 
 ## Built so far
 
-The flow the game has from P02: the frame, with the stand-in picture level as its one level. FL-11 to FL-13, FL-17 to FL-19, FL-22 and FL-23 above are built; the moves below fill in the rest. Every screen is a placeholder ([P02](passes/P02-game-frame.md), Plumbing only).
+The flow the game has from P02: the frame, with the stand-in picture level as its one level. From P04 the stakeout (LV-03) comes first, so START plays the stakeout's intro and the stakeout's outro goes straight on to the picture level's intro (FL-20, FL-23). FL-11 to FL-13, FL-17 to FL-19, FL-22 and FL-23 above are built; the moves below fill in the rest. Every screen is a placeholder ([P02](passes/P02-game-frame.md), Plumbing only).
 
 ```
 Intro --> Main menu --START--> Picture intro > Picture level > Picture outro > Final cut scenes > Credits --tap--> Main menu

@@ -1,6 +1,6 @@
 # Text
 
-Status: Draft (P01; P01's words withdrawn and the frame's placeholder words added in P02)
+Status: Draft (P01; P01's words withdrawn and the frame's placeholder words added in P02; the stakeout's words added in P04)
 
 Every word the game shows, exactly. A blank line inside an entry is a blank line on screen. Code reads these from one place (`app/src/game/text.ts`); a change starts here.
 
@@ -53,6 +53,26 @@ Apart from the game's name (TX-01, the owner's), every word below is a **placeho
 
   Outro card (placeholder)
   ```
+
+## The stakeout ([F06](features/F06-level-stakeout.md))
+
+The owner wrote TX-36, TX-37 and TX-39 (2026-12-13). TX-40 to TX-44 were suggested to him the same day for the thought bubble. TX-38 and TX-45 to TX-47 are drafts for his review. Title cards are set in capitals (TX-35).
+
+- **TX-48** The picker's button: `The stakeout`
+- **TX-36** Bob's intro card, first line: `IF I SHOW THEM MY PROWESS, FRANK AND JESSE WILL RIGHTLY HAVE US IN THE JAMES GANG.`
+- **TX-37** Bob's intro card, second line, under the first after a blank line: `I OUGHT SNEAK UP ON FRANK TO SHOW HIM MY CUNNING.`
+- **TX-38** The objective card:
+  ```
+  OBJECTIVE
+
+  SLYLY APPROACH FRANK TO GAIN HIS TRUST.
+
+  SWIPE UP, DOWN, LEFT OR RIGHT TO STEP.
+  ```
+- **TX-39** to **TX-44** The thought bubble, in order: `MY CUNNING!`, `TARNATION!`, `CONSARN IT!`, `DAD-BLAME IT!`, `THUNDERATION!`, `HANG IT ALL!`
+- **TX-45** Frank's first outro card: `I HEARD YOU COMING CLEAR BACK AT THE CREEK, BOY. A HOG IN A CORNCRIB MAKES LESS RACKET.`
+- **TX-46** Bob's outro card: `I AIM TO RIDE WITH THE JAMES GANG, MR. JAMES. I'VE GOT SAND, AND I'M HANDY.`
+- **TX-47** Frank's last outro card: `GIT ON HOME, BOY. AND DON'T COME CREEPING BACK.`
 
 ## Ending ([F04](features/F04-ending.md))
 

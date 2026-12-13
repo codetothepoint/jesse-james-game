@@ -10,7 +10,8 @@ A pass file (from the [pass template](../templates/pass.md)) holds the goal, the
 | [P01](P01-walking-skeleton.md) | Walking skeleton: every piece of the spike, specified and built fresh in the app, playing end to end | In progress |
 | [P02](P02-game-frame.md) | Landscape first ([ADR-0005](../adr/0005-landscape.md)), then the game's frame as plumbing with placeholders: intro, main menu with music toggle, level picker, cut scenes and title cards, skipping, play-through, final cut scenes and credits. The picture level is a stand-in; nothing from the POC ships but its two pieces of music | In progress |
 | [P03](P03-look-and-sound.md) | The game's look and sound, decided with the owner: title card fonts, palette, art style, the main theme and how each level's music takes it up. Its result is the style spec every level pass follows | Proposed; needs the owner ([OQ-17](../open-questions.md)) |
-| P04 and on | One level each, the stakeout first, in the order the owner picks them ([OQ-06](../open-questions.md)), as [a level pass](#a-level-pass) | – |
+| [P04](P04-level-stakeout.md) | The stakeout (LV-03), whole, from the owner's design of 2026-12-13 | In progress |
+| P05 and on | One level each, in the order the owner picks them ([OQ-06](../open-questions.md)), as [a level pass](#a-level-pass) | – |
 
 ## The plan from P02
 
