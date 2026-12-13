@@ -6,8 +6,8 @@ import { blockAt, openPaused, pixelAt, startLevel, tapPastGuard } from './helper
 // Pass 4 (specs/passes/P04-level-stakeout.md): the stakeout in a real browser: START opens its
 // intro, Bob's title card, the map with the objective card, and a swipe that moves Bob.
 
-// A swipe of `dy` game pixels from (x, y), pressed, moved and lifted like a finger.
-async function swipe(page: Page, x: number, y: number, dy: number): Promise<void> {
+// A swipe of (dx, dy) game pixels from (x, y), pressed, moved and lifted like a finger.
+async function swipe(page: Page, x: number, y: number, dx: number, dy: number): Promise<void> {
   const box = await page.locator('canvas#screen').boundingBox()
   if (!box) throw new Error('no canvas')
   const at = (gx: number, gy: number) =>
@@ -17,8 +17,8 @@ async function swipe(page: Page, x: number, y: number, dy: number): Promise<void
     ] as const
   await page.mouse.move(...at(x, y))
   await page.mouse.down()
-  await page.mouse.move(...at(x, y + dy / 2))
-  await page.mouse.move(...at(x, y + dy))
+  await page.mouse.move(...at(x + dx / 2, y + dy / 2))
+  await page.mouse.move(...at(x + dx, y + dy))
   await page.mouse.up()
 }
 
@@ -42,9 +42,9 @@ test('F06-R8 F06-R9 F06-R12 F06-R2 START opens the stakeout: intro, card, map, a
   await tapPastGuard(page, 160, 90) // closes it at once
   await page.clock.runFor(100)
   expect(await pixelAt(page, 42, 90)).not.toEqual([...CARD_DARK_TEAL])
-  // F06-R2: a swipe up moves Bob off his start square (column 9, row 10).
+  // F06-R2: a swipe right moves Bob off his start square (column 9, row 10; a tree is above it).
   const before = await blockAt(page, 152, 170, 6)
-  await swipe(page, 160, 120, -40)
+  await swipe(page, 120, 120, 40, 0)
   await page.clock.runFor(400)
   expect(await blockAt(page, 152, 170, 6)).not.toEqual(before)
 })
