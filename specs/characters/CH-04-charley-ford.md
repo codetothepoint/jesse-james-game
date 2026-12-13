@@ -14,4 +14,5 @@ Back to [the cast](README.md). Photo: [refs/charley-ford-pre-1884.jpg](refs/char
 - **Clothes.** A light sack coat, a dark waistcoat, a white stand collar and a pin (Photo).
 - **Colours (AR-19).** Coat light grey; waistcoat and hat black; collar white; hair black; skin #f0d0b0.
 - **Marks.** None known.
+- **Images.** Portrait locked by the owner on 2026-12-13 (test A); full figure and turnaround made from it the same day: [app/assets/art/ch-04-charley/](../../app/assets/art/ch-04-charley/README.md). The generated art gives him a black bowler, the city derby AR-24 describes; trousers dark grey and boots black, scuffed (Ours).
 - **Not from.** The film's actor.

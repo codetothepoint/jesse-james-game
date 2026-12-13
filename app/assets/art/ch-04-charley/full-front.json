@@ -1,0 +1,18 @@
+{
+  "character": "CH-04",
+  "image": "full-front.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_core__default",
+  "size": [64, 64],
+  "num_images": 2,
+  "kept": "image 0 of 2; image 1 had grey blotches on the face",
+  "remove_bg": true,
+  "seed": null,
+  "reference_images": ["portrait.png, reduced to 32 colours (median cut, no dither) to send it"],
+  "prompt": "full-length standing slim, narrow-shouldered young man of 24, facing the viewer, arms relaxed at his sides, same face and hat as the reference: narrow pale face, dark wavy hair, a clearly visible thin dark moustache across the upper lip, closed mouth, no beard; a slightly scuffed black bowler hat with a rounded dome crown; a creased, worn, dusty light grey sack coat over a dark waistcoat, white stand collar; worn dark grey trousers and scuffed black boots; Missouri 1881; the figure occupying about 85% of canvas height, whole body visible from hat to boots, never cropped; on a plain white background, no ground, no shadow under feet",
+  "request_id": "36eff339-348a-4121-81b4-afee61368bea",
+  "figure_height_px": 62,
+  "not_kept": "An earlier request (913fed52-7e97-47b6-aff5-336fb7f8e37f, the same reference, the prompt without the moustache emphasis) gave figures with no visible moustache, which CH-04 calls the quickest way to tell him from Bob.",
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}
