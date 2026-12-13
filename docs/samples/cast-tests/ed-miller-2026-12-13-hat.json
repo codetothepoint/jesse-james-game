@@ -1,0 +1,30 @@
+{
+  "character": "CH-05",
+  "date": "2026-12-13",
+  "tool": "Retro Diffusion API",
+  "prompt_style": "rd_core__default",
+  "width": 128,
+  "height": 128,
+  "mode": "image to image",
+  "input_image": "ed-miller-2026-12-13-b.png, reduced to 16 colours",
+  "strength": 0.42,
+  "reference_images": [],
+  "hat_source_note": "No source found that describes the hat Ed Miller wears in the film's camp scene. A costume article on the film says its designer favoured city hats (derbies) over cowboy hats. These two tries are period-plausible hats, not a match to the film.",
+  "tries": [
+    {
+      "output": "ed-miller-2026-12-13-hat-a.png",
+      "request_id": "b2c7952e-70c4-4483-a157-c3a769114207",
+      "image_index": 0,
+      "prompt": "the same young Missouri farmer of 1881, same face, untidy light brown hair showing under the brim, stubble and thin moustache, now wearing a battered, sweat-stained soft brown felt slouch hat with a low rounded crown and a wide floppy brim; a worn, faded light grey homespun work shirt with a narrow buttoned band at the neck and no collar points, sleeves rolled, black braces; soft light from the upper left, detailed painterly shading like an old tintype, muted earthy browns with cold grey-blue shadows, on a plain grey-blue background"
+    },
+    {
+      "output": "ed-miller-2026-12-13-hat-b.png",
+      "request_id": "c2b517e7-fd14-4dda-b602-64557abecb7b",
+      "image_index": 0,
+      "prompt": "the same young Missouri farmer of 1881, same face, untidy light brown hair showing under the brim, stubble and thin moustache, now wearing a battered, dusty black felt derby hat with a dented rounded crown and a narrow curled brim; a worn, faded light grey homespun work shirt with a narrow buttoned band at the neck and no collar points, sleeves rolled, black braces; soft light from the upper left, detailed painterly shading like an old tintype, muted earthy browns with cold grey-blue shadows, on a plain grey-blue background"
+    }
+  ],
+  "known_issues": "Hair is lighter and the face a little more worn than in ed-miller-2026-12-13-b.png. Try b came out as a dented black felt hat with a pinched crown, closer to a low crowned hat than a true round derby.",
+  "not_kept": "Request 5f8fbe04-f9ee-4f08-8ab2-23994e6e04de (strength 0.55) changed the face, darkened the hair and gave a modern-looking crew neck shirt. The second image of each kept request was also not kept.",
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}
