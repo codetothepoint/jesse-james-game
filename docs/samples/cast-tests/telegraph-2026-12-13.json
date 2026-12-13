@@ -1,0 +1,18 @@
+{
+  "character": "CH-08",
+  "date": "2026-12-13",
+  "tool": "Retro Diffusion API",
+  "prompt_style": "rd_core__default",
+  "width": 128,
+  "height": 128,
+  "num_images": 2,
+  "seed": null,
+  "request_id": "74a82385-2a84-4c6a-88f4-eb8e7e1ca824",
+  "reference_images": [],
+  "reference_note": "None. CH-08 is not a real person; the face comes from the written description alone.",
+  "prompt": "realistic head and shoulders portrait of a tired railway telegraph operator of 40 in Missouri 1882, bareheaded, soft round shoulders hunched forward, a plain patient weathered face with fine painterly shading, small round wire-rimmed spectacles, thin greying brown hair combed flat across the scalp, bushy greying mutton-chop side whiskers, clean-shaven chin, closed mouth, ink smudges; a worn, creased off-white cotton shirt, yellowed at the seams, with a detachable collar and a loose narrow black tie, dark teal sleeve garters, a faded, rumpled black wool waistcoat with a dull brass watch chain; soft light from the upper left, detailed painterly shading like an old tintype, muted earthy browns with cold grey-blue shadows, on a plain grey-blue background",
+  "outputs": ["telegraph-2026-12-13-a.png", "telegraph-2026-12-13-b.png"],
+  "not_kept": "request 9ac7836c-d3d9-4c7a-8374-c3e7c07a7ca8 (first try): both came out bald, flat-shaded and in crisp new shirts, too clean beside the rest of the cast (AR-27).",
+  "known_issues": "Test A has heavy grey stains on the shirt sleeves. The hair is greying brown rather than CH-08's grey. No ink shows on the fingers (hands are out of frame).",
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}
