@@ -9,5 +9,7 @@ A test of the stakeout's intro shot ([F06-R1](../../../specs/features/F06-level-
 | `default-1.png`, `default-2.png` | 320 x 180, RD Core default style | `stakeout-rd-2026-12-13.json` |
 | `painterly-1.png`, `painterly-2.png` | 320 x 180, RD Core painterly style | `stakeout-rd-2026-12-13.json` |
 | `stakeout-rd-sheet.png` | All four at 2 x: default on top, painterly below | |
+| `round2-painterly-1.png` to `round2-painterly-4.png` | Round 2 from `painterly-1.png`, which the owner liked: Frank facing away over a drop in the land and a gap in the trees, slender trunks | `stakeout-rd-round2-2026-12-13.json` |
+| `stakeout-rd-round2-sheet.png` | Round 2 at 2 x, in order left to right, top to bottom | |
 
 References: Bob's back view from [ch-01-bob](../../../app/assets/art/ch-01-bob/README.md) and Frank's full figure from [ch-03-frank](../../../app/assets/art/ch-03-frank/README.md).
