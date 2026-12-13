@@ -56,7 +56,7 @@ Apart from the game's name (TX-01, the owner's), every word below is a **placeho
 
 ## The stakeout ([F06](features/F06-level-stakeout.md))
 
-The owner wrote TX-36, TX-37 and TX-39 (2026-12-13). TX-40 to TX-44 were suggested to him the same day for the thought bubble. TX-38 and TX-45 to TX-47 are drafts for his review. Title cards are set in capitals (TX-35).
+The owner wrote TX-36, TX-37 and TX-39 (2026-12-13). TX-40 to TX-44 were suggested to him the same day for the thought bubble, and he turned them down: "I don't like those suggested phrases. They are too \"common\". We need odd-sounding phrases that convey the strange way Bob's mind works. He should use a mix of simple and oddly specific vocabulary that makes you feel he is injecting \"fancy\" words into speech or thought." New ones are with him; TX-40 to TX-44 stand in until he picks. TX-38 and TX-45 to TX-47 are drafts for his review. Title cards are set in capitals (TX-35).
 
 - **TX-48** The picker's button: `The stakeout`
 - **TX-36** Bob's intro card, first line: `IF I SHOW THEM MY PROWESS, FRANK AND JESSE WILL RIGHTLY HAVE US IN THE JAMES GANG.`
