@@ -90,9 +90,13 @@ test('A-02 held upright, the landscape screen shows at phone width, letterboxed,
   await page.setViewportSize({ width: landscape.height, height: landscape.width })
   await page.clock.runFor(200)
   const canvas = page.locator('canvas#screen')
+  const view = { width: landscape.height, height: landscape.width }
+  // The browser fires its resize event in its own time, not the test's clock: wait for the fit.
+  await expect
+    .poll(async () => (await canvas.boundingBox())?.width ?? Infinity)
+    .toBeLessThanOrEqual(view.width)
   const box = await canvas.boundingBox()
   if (!box) throw new Error('no canvas')
-  const view = { width: landscape.height, height: landscape.width }
   expect(box.width).toBeLessThanOrEqual(view.width)
   expect(box.height).toBeLessThan(view.height / 2) // letterboxed: wide and short
   expect(Math.abs(box.x + box.width / 2 - view.width / 2)).toBeLessThanOrEqual(1)
