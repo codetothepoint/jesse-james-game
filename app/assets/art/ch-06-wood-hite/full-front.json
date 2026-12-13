@@ -1,0 +1,19 @@
+{
+  "character": "CH-06",
+  "image": "full-front.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_core__default",
+  "size": [64, 64],
+  "num_images": 2,
+  "kept": "image 0 of 2; image 1 grew a full beard the portrait does not have",
+  "remove_bg": true,
+  "seed": null,
+  "reference_images": [
+    "portrait.png, scaled to 96 x 96 and reduced to 16 colours (median cut, no dither) to send it"
+  ],
+  "prompt": "full-length standing lean man of 31, slightly stooped shoulders, facing the viewer, arms relaxed at his sides, same face and hat as the reference: long weathered face, prominent Roman nose, a full untrimmed dark moustache, dark sandy hair; a battered soft dark brown felt hat with a low round crown and a faded grey band; a worn, creased dark brown wool overcoat reaching the knees, collar turned up, over a grey wool shirt; worn dark grey wool trousers and scuffed brown boots; Missouri 1881; the figure occupying about 85% of canvas height, whole body visible from hat to boots, never cropped; on a plain white background, no ground, no shadow under feet",
+  "request_id": "6cf337ba-209d-4531-b4fb-32af8bf04745",
+  "figure_height_px": 61,
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}

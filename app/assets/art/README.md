@@ -9,6 +9,7 @@ Images generated with Retro Diffusion, kept as [AR-26](../../../specs/03-art-dir
 | [ch-03-frank/](ch-03-frank/README.md)             | Frank James's reference set ([CH-03](../../../specs/characters/CH-03-frank-james.md))   |
 | [ch-04-charley/](ch-04-charley/README.md)         | Charley Ford's reference set ([CH-04](../../../specs/characters/CH-04-charley-ford.md)) |
 | [ch-05-ed-miller/](ch-05-ed-miller/README.md)     | Ed Miller's reference set ([CH-05](../../../specs/characters/CH-05-ed-miller.md))       |
+| [ch-06-wood-hite/](ch-06-wood-hite/README.md)     | Wood Hite's reference set ([CH-06](../../../specs/characters/CH-06-wood-hite.md))       |
 | [ch-07-dick-liddil/](ch-07-dick-liddil/README.md) | Dick Liddil's reference set ([CH-07](../../../specs/characters/CH-07-dick-liddil.md))   |
 
 Each character's images are made in the order set in [specs/characters/](../../../specs/characters/README.md): portrait, then full figure and turnaround, then poses per level.

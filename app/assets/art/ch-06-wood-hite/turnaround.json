@@ -1,0 +1,16 @@
+{
+  "character": "CH-06",
+  "image": "turnaround-sheet.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_advanced_animation__rotate",
+  "size": [96, 96],
+  "return_spritesheet": true,
+  "input_image": "turnaround-input.png (full-front.png placed at 16,16 on a 96 x 96 transparent canvas, so no pixel touches the edge)",
+  "prompt": "lean man with a dark moustache, battered dark brown felt hat with low round crown and grey band, long worn dark brown wool overcoat, grey shirt, dark grey trousers, brown boots",
+  "seed": null,
+  "request_id": "6d80b752-e325-4949-bc7d-3c962ae4e358",
+  "layout": "3 x 3 grid of 96 x 96 cells, the views facing the centre: top row front three-quarter (left), front (middle), front three-quarter (right); middle row side views (left cell faces right, right cell faces left), centre empty; bottom row back three-quarter (left), back (middle), back three-quarter (right)",
+  "known_issues": "The front view darkens the chin so the moustache reads as a short beard. The side views are a little narrower than the front.",
+  "cost": "plan usage (Starter plan)"
+}

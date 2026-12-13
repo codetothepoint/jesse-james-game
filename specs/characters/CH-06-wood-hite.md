@@ -14,4 +14,5 @@ Back to [the cast](README.md). No public-domain photo found; the look comes from
 - **Clothes.** A dark wool overcoat and boots, which is what shows of the shape (Ours).
 - **Colours (AR-19).** Coat dark brown; hat dark brown with grey; blanket grey; snow white and light grey.
 - **Marks.** None used.
+- **Images.** Portrait locked by the owner on 2026-12-13 (test A, "The first"); full figure and turnaround made from it the same day: [app/assets/art/ch-06-wood-hite/](../../app/assets/art/ch-06-wood-hite/README.md). The art shows him standing, alive and wearing the hat, as a reference for the shape and colours; the hair came out dark brown rather than dark sandy (Ours).
 - **Not from.** The film's actor.
