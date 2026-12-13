@@ -1,0 +1,18 @@
+{
+  "character": "CH-05",
+  "date": "2026-12-13",
+  "tool": "Retro Diffusion API",
+  "prompt_style": "rd_core__default",
+  "width": 128,
+  "height": 128,
+  "num_images": 2,
+  "seed": null,
+  "request_id": "3863977c-e070-4913-a765-461037727aa3",
+  "reference_images": [],
+  "reference_note": "None. CH-05 has no reliable photo and says the catalogued painting is not used, so the face comes from the written description alone.",
+  "prompt": "realistic head and shoulders portrait of a slight young Missouri farmer of about 25 in 1881, bareheaded, a weathered outdoor face with fine shading, warm skin gone a little pale; a young, plain farm face, thin cheeks, worried eyes; untidy brown hair needing a cut; a few days' stubble and a thin dark young moustache; a worn, faded, creased light grey homespun work shirt with a narrow band collar and no collar points, no pockets, sleeves rolled, black braces over the shoulders; soft light from the upper left, detailed painterly shading like an old tintype, muted earthy browns with cold grey-blue shadows, on a plain grey-blue background",
+  "outputs": ["ed-miller-2026-12-13-a.png", "ed-miller-2026-12-13-b.png"],
+  "known_issues": "Both shirts still have a small soft collar and a chest pocket, where CH-05 asks for a collarless shirt.",
+  "not_kept": "An earlier request (82002af3-80c9-4431-a020-0e303f17bfb2, asking for a face 'pale with fear' in cold grey-teal tones) gave grey, corpse-like skin, bulging eyes and no clear moustache, so it was not kept.",
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}
