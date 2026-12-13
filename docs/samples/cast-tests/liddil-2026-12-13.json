@@ -1,0 +1,31 @@
+{
+  "character": "CH-07",
+  "date": "2026-12-13",
+  "tool": "Retro Diffusion API",
+  "prompt_style": "rd_core__default",
+  "width": 128,
+  "height": 128,
+  "num_images": 2,
+  "seed": null,
+  "reference_images": [
+    "specs/characters/refs/dick-liddil-1860s.jpg, face crop (box 165,10,325,200), greyscale, median filter 5, autocontrast 1%, 96 x 114, 8 colours"
+  ],
+  "reference_note": "CH-07 doubts the photo shows him; it is used only as a weak guide for the moustache, chin tuft and light eyes, and the written description leads.",
+  "tries": [
+    {
+      "output": "liddil-2026-12-13-a.png",
+      "request_id": "85231790-3b4b-4d0c-b09d-bcf8689e0d12",
+      "image_index": 1,
+      "prompt": "realistic head and shoulders portrait of a solid Missouri outlaw of 29 in 1881, a weathered outdoor face with fine shading, warm skin, same face as the reference: strong cheekbones, light grey-blue eyes, a full fair moustache and a small tuft of beard under the lower lip, a sly, easy half grin; short fair blond hair under the hat; a slightly crumpled, dusty black felt derby hat with a low rounded crown and narrow curled brim; a worn, creased grey tweed sack coat flecked with light grey, a white club collar gone a little dingy, a dark necktie; soft light from the upper left, detailed painterly shading like an old tintype, muted earthy browns with cold grey-blue shadows, on a plain grey-blue background"
+    },
+    {
+      "output": "liddil-2026-12-13-b.png",
+      "request_id": "00f3f309-4793-4c17-a861-88ade2c43ced",
+      "image_index": 0,
+      "prompt": "realistic head and shoulders portrait of a young, solid Missouri outlaw aged 29 in 1881, a youthful face with smooth weathered skin and few lines, warm skin, fine shading, same face as the reference: strong cheekbones, light grey-blue eyes, a full fair blond moustache and a small blond tuft of beard under the lower lip, a sly, easy half grin; short fair blond hair under the hat; a slightly crumpled, dusty black felt derby hat with a low rounded crown and narrow curled brim; a worn, creased grey tweed sack coat flecked with light grey, a white club collar gone a little dingy, a dark necktie; soft light from the upper left, detailed painterly shading like an old tintype, muted earthy browns with cold grey-blue shadows, on a plain grey-blue background"
+    }
+  ],
+  "known_issues": "Try a looks nearer 40 than 29. Try b has the right age but a wider brim than a derby and a smoother, more polished face. Both have yellow blond hair, which AR-19's palette lacks; CH-07 says a yellow needs the owner's approval.",
+  "not_kept": "Image 0 of request 85231790 looked about 50. Image 1 of request 00f3f309 had an open, toothy smile that read as cartoonish.",
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}
