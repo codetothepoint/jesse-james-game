@@ -18,6 +18,7 @@ Each follows from the owner's design; each is his to change at the phone check.
 - **The thought bubble is Bob's.** "My cunning!" is Bob's dismay at his own noise, so the bubble rises over Bob, not Frank.
 - **"A couple swipes away"** is two squares or fewer from Frank, counting across plus down.
 - **Frank shifts** 2 px to one side and back at each snap; his square does not change, so the goal does not move.
+- **The map is data** (F06-R17): the owner asked that the mechanics work with any map design, so the layout lives in one file and any layout that follows the rules plays.
 - **The objective card** closes on the player's first tap or swipe after the guard, and that swipe does not move Bob.
 - **"Scram"** is American slang of about 1928, too late for 1881, so Frank's last card says the same thing in period words.
 - **Music waits.** The owner (2026-12-13): "We can work on the music later." Until then the level and its cut scenes play the frame's loop, *Dust on the Frame*, against the level-pass rule that a level ships with its music. The snap is the level's one sound of its own (AU-15).

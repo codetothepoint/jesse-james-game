@@ -5,16 +5,7 @@ import { vignette } from '../engine/image.ts'
 import { CARD_BLACK, CARD_WHITE } from './colors.ts'
 import { CARD_FONT } from './fonts.ts'
 import { HEIGHT, WIDTH } from './screen.ts'
-import {
-  cellAt,
-  COLS,
-  FRANK,
-  MAP_TOP,
-  OBJECTIVE_TIME,
-  ROWS,
-  type Stakeout,
-  TILE,
-} from './stakeout.ts'
+import { OBJECTIVE_TIME, type Stakeout, TILE } from './stakeout.ts'
 import { type Direction, STEPS } from './swipe.ts'
 import { OBJECTIVE_CARD } from './text.ts'
 import { cardLight, drawPopupCard } from './title-card.ts'
@@ -133,9 +124,9 @@ function drawTwig(fb: Framebuffer, x0: number, y0: number, broken: boolean): voi
 }
 
 function drawCell(fb: Framebuffer, col: number, row: number, game: Stakeout): void {
-  const x = col * TILE
-  const y = MAP_TOP + row * TILE
-  const cell = cellAt(col, row)
+  const x = game.map.left + col * TILE
+  const y = game.map.top + row * TILE
+  const cell = game.map.cellAt(col, row)
   if (cell === 'edge') {
     drawEdge(fb, x, y)
     return
@@ -176,9 +167,10 @@ function drawBob(fb: Framebuffer, x: number, y: number, facing: Direction): void
 }
 
 // Frank from above, crouched and facing the edge: a wide brown brim over his shoulders.
-function drawFrank(fb: Framebuffer, offset: number): void {
-  const cx = FRANK.col * TILE + 8 + offset
-  const cy = MAP_TOP + FRANK.row * TILE + 8
+function drawFrank(fb: Framebuffer, game: Stakeout): void {
+  const { map } = game
+  const cx = map.left + map.frank.col * TILE + 8 + game.frankOffset
+  const cy = map.top + map.frank.row * TILE + 8
   disc(fb, cx, cy + 2, 6.5, 4, C.frankCoat)
   disc(fb, cx - 2, cy + 1, 3, 2, C.frankCoatLight)
   disc(fb, cx, cy - 1, 5.5, 5, C.frankBrim)
@@ -226,10 +218,10 @@ export const OBJECTIVE_H = 100
 
 export function drawStakeoutPlay(fb: Framebuffer, game: Stakeout): void {
   fb.rect(0, 0, WIDTH, HEIGHT, CARD_BLACK)
-  for (let row = 0; row < ROWS; row += 1) {
-    for (let col = 0; col < COLS; col += 1) drawCell(fb, col, row, game)
+  for (let row = 0; row < game.map.rows; row += 1) {
+    for (let col = 0; col < game.map.cols; col += 1) drawCell(fb, col, row, game)
   }
-  drawFrank(fb, game.frankOffset)
+  drawFrank(fb, game)
   const bob = game.bobAt()
   drawBob(fb, bob.x, bob.y, game.facing)
   vignette(fb)

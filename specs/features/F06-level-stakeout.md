@@ -47,6 +47,7 @@ The player is Robert Ford, creeping toward the man he wants to impress. Nothing 
 - **F06-R15** **The thought bubble.** A bubble over Bob's head shows one of the eight phrases TX-39 to TX-44, TX-49 and TX-50, in that order: the first snap shows the first phrase, the next snap the next, and after the last the list starts again. The bubble stays 2.5 s and follows Bob as he moves. A new snap replaces it with the next phrase at once, for a new 2.5 s.
 - **F06-R5** **The end.** When a step ends with Bob two squares or fewer from Frank (counting squares across plus squares down), the objective is met. The level ends without fanfare: no words, no sound, nothing more moves. Swipes do nothing from then on. 1.0 s later the outro begins.
 - **F06-R6** Withdrawn (P04): its questions are answered by F06-R2 and F06-R11 to F06-R15.
+- **F06-R17** **The map is data.** The owner (2026-12-13): "The level mechanics should work with any map design, so we should be able to redesign the map easily." The rules and the drawing read the map only from its layout (below, and the same rows in `app/src/game/stakeout-layout.ts`), so a redesign changes the layout and nothing else. Any layout the level can use plays: one character a square from the legend below; rows of equal length, at most 20 squares across and 11 down, the map centred on the screen; exactly one `F` and one `S`, both on open ground; `S` more than two squares from `F`; and some way from `S` to within two squares of `F` through open ground and twigs. A layout that breaks one of these is turned down when the game starts, naming what is wrong, so it never reaches a player. Edge squares (`=`) may be anywhere. F06-R3's quiet way is a rule for a good layout, checked by the tests, not by the game.
 - **F06-R16** Every start of the level, from START, the picker or the run from the level before, is fresh: Bob at his start, every twig whole, Frank in his place, the phrases from the first, and the objective card showing.
 
 ### The layout
@@ -92,6 +93,7 @@ The owner (2026-12-13): "We can work on the music later." So in P04 the level an
 - **F06-AC7** Given a broken twig, when Bob steps on it again, then no snap sounds, Frank does not move, and no new bubble shows.
 - **F06-AC8** Given nine snaps, then the bubbles show TX-39 to TX-44, TX-49, TX-50 and then TX-39 again, and Frank's figure has moved right, left, right, left, right, left, right, left, right.
 - **F06-AC9** Given a touch that moves 7 game pixels, then it is a tap; given one that moves 8 or more, it is a swipe in the direction of its larger movement.
+- **F06-AC11** Given another layout that the level can use, such as a 5 x 6 map, then it is centred on the screen and Bob can walk it to its end; given one that breaks a rule of F06-R17, then the game names what is wrong and does not start.
 - **F06-AC10** Given a swipe during a step, then Bob takes it as soon as the step ends; given two, only the second is taken.
 
 ## Not in this feature

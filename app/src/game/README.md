@@ -16,6 +16,8 @@ Scenes and the rules the spec describes. Everything is drawn in placeholder shap
 | `title-card.ts`             | The title card standard: look, portrait, time by characters, fade; pop-up cards (F03-R14, F03-R15, AR-21)                                                              |
 | `art.ts`                    | The generated pictures: the stakeout's layers and the portraits (AR-28, AR-29)                                                                                         |
 | `stakeout.ts`               | The stakeout's rules: the map, steps, twigs, Frank's shifts, the bubble, the end (F06)                                                                                 |
+| `stakeout-map.ts`           | `StakeoutMap`: a layout of characters read into squares, Frank, the start and the way to Frank, with its checks (F06-R11, F06-R17)                                     |
+| `stakeout-layout.ts`        | The stakeout's layout, the one place to redesign the map (F06-R17)                                                                                                     |
 | `stakeout-scenes.ts`        | The stakeout's animated intro and outro shots (F06-R8, F06-R7)                                                                                                         |
 | `stakeout-draw.ts`          | The stakeout map from above, Bob, Frank, the bubble and the objective card (AR-30, AR-31)                                                                              |
 | `swipe.ts`                  | A touch's movement to a swipe direction or a tap (F06-R2)                                                                                                              |

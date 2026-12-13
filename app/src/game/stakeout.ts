@@ -1,4 +1,6 @@
 import { EPSILON, GUARD } from './shots.ts'
+import { STAKEOUT_LAYOUT } from './stakeout-layout.ts'
+import { key, type Square, StakeoutMap, REACH, TILE } from './stakeout-map.ts'
 import { type Direction, STEPS } from './swipe.ts'
 import { BUBBLE_PHRASES, OBJECTIVE_CARD } from './text.ts'
 import { cardTime } from './title-card.ts'
@@ -7,77 +9,17 @@ import { cardTime } from './title-card.ts'
 // Frank across a map of rocks, bushes, trees and twigs; a twig snaps, Frank shifts and a thought
 // bubble rises; within two squares of Frank the level ends. Nothing can be lost (G-01).
 
-export type Cell = 'edge' | 'ground' | 'rock' | 'bush' | 'tree' | 'twig'
+export type { Cell, Square } from './stakeout-map.ts'
+export { REACH, TILE } from './stakeout-map.ts'
 
-export const COLS = 20 // F06-R11
-export const ROWS = 11
-export const TILE = 16
-export const MAP_TOP = 2 // the map's top edge on the screen, in game pixels
-
-// F06-R11, The layout. Row 0 is the top.
-export const LAYOUT: readonly string[] = [
-  '====================',
-  '.T..B.w...F.w.B..R.T',
-  '..R..w.B.w.w..T..B..',
-  '.T..B..w..R..w..B...',
-  '...w..T.B..w..R..T..',
-  '.B..w....w..T..w..B.',
-  '..T..R.w..B...w..R..',
-  '.w..B...T..w.B..T.w.',
-  '..R..w....w....w..B.',
-  '.T..B..w.T..R.w..T..',
-  '...R..w..S..w..B..R.',
-]
-
-export interface Square {
-  readonly col: number
-  readonly row: number
-}
-
-function find(ch: string): Square {
-  for (let row = 0; row < LAYOUT.length; row += 1) {
-    const col = (LAYOUT[row] ?? '').indexOf(ch)
-    if (col >= 0) return { col, row }
-  }
-  throw new Error(`the layout has no ${ch}`)
-}
-
-export const FRANK = find('F')
-export const START = find('S')
-
-const CELLS: Readonly<Record<string, Cell>> = {
-  '=': 'edge',
-  '.': 'ground',
-  F: 'ground',
-  S: 'ground',
-  R: 'rock',
-  B: 'bush',
-  T: 'tree',
-  w: 'twig',
-}
-
-export function cellAt(col: number, row: number): Cell | null {
-  if (col < 0 || row < 0 || col >= COLS || row >= ROWS) return null
-  const ch = LAYOUT[row]?.[col]
-  return ch === undefined ? null : (CELLS[ch] ?? null)
-}
+// The stakeout's map, from its layout (F06-R11, F06-R17).
+export const STAKEOUT_MAP = new StakeoutMap(STAKEOUT_LAYOUT)
 
 export const STEP_TIME = 0.2 // F06-R2
 export const BUBBLE_TIME = 2.5 // F06-R15
-export const REACH = 2 // F06-R5: squares across plus squares down
 export const END_HOLD = 1.0 // F06-R5: the outro begins this long after the objective is met
 export const FRANK_SHIFT = 2 // F06-R14, px
 export const OBJECTIVE_TIME = cardTime(OBJECTIVE_CARD) // F06-R12, F03-R14
-
-export const distanceToFrank = (s: Square): number =>
-  Math.abs(s.col - FRANK.col) + Math.abs(s.row - FRANK.row)
-
-// F06-R13: can Bob stand on this square?
-export function open(col: number, row: number): boolean {
-  if (col === FRANK.col && row === FRANK.row) return false
-  const cell = cellAt(col, row)
-  return cell === 'ground' || cell === 'twig'
-}
 
 export interface Bubble {
   readonly phrase: string
@@ -85,9 +27,10 @@ export interface Bubble {
 }
 
 export class Stakeout {
+  readonly map: StakeoutMap
   since = 0 // seconds on the level
   objective = true // F06-R12: the objective card shows
-  bob: Square = START
+  bob: Square
   facing: Direction = 'up'
   step: { readonly from: Square; readonly to: Square; t: number } | null = null
   queued: Direction | null = null // F06-R2: the latest swipe made during a step
@@ -95,6 +38,11 @@ export class Stakeout {
   snaps = 0
   bubble: Bubble | null = null
   metAt: number | null = null // when the objective was met, in seconds on the level
+
+  constructor(map: StakeoutMap = STAKEOUT_MAP) {
+    this.map = map
+    this.bob = map.start
+  }
 
   // F06-R14: right after an odd number of snaps, back in place after an even number.
   get frankOffset(): number {
@@ -111,7 +59,7 @@ export class Stakeout {
   }
 
   twigWhole(s: Square): boolean {
-    return cellAt(s.col, s.row) === 'twig' && !this.broken.has(`${String(s.col)},${String(s.row)}`)
+    return this.map.cellAt(s.col, s.row) === 'twig' && !this.broken.has(key(s))
   }
 
   // F06-R12: a tap or swipe after the guard closes the objective card. Returns true if it did,
@@ -135,7 +83,7 @@ export class Stakeout {
     this.facing = dir
     const [dc, dr] = STEPS[dir]
     const to = { col: this.bob.col + dc, row: this.bob.row + dr }
-    if (!open(to.col, to.row)) return // F06-R13: he turns and stays
+    if (!this.map.open(to.col, to.row)) return // F06-R13: he turns and stays
     this.step = { from: this.bob, to, t: 0 }
   }
 
@@ -157,13 +105,13 @@ export class Stakeout {
     let snapped = false
     if (this.twigWhole(step.to)) {
       // F06-R4, F06-R14, F06-R15
-      this.broken.add(`${String(step.to.col)},${String(step.to.row)}`)
+      this.broken.add(key(step.to))
       this.snaps += 1
       const phrase = BUBBLE_PHRASES[(this.snaps - 1) % BUBBLE_PHRASES.length] ?? ''
       this.bubble = { phrase, left: BUBBLE_TIME }
       snapped = true
     }
-    if (distanceToFrank(this.bob) <= REACH) {
+    if (this.map.distanceToFrank(this.bob) <= REACH) {
       this.metAt = this.since // F06-R5: nothing more moves
       this.queued = null
       return snapped
@@ -182,8 +130,8 @@ export class Stakeout {
     const from = step ? step.from : this.bob
     const to = step ? step.to : this.bob
     return {
-      x: Math.round((from.col + (to.col - from.col) * u) * TILE),
-      y: Math.round(MAP_TOP + (from.row + (to.row - from.row) * u) * TILE),
+      x: Math.round(this.map.left + (from.col + (to.col - from.col) * u) * TILE),
+      y: Math.round(this.map.top + (from.row + (to.row - from.row) * u) * TILE),
     }
   }
 }

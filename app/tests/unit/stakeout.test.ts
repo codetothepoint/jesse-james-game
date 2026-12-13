@@ -1,26 +1,28 @@
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
 import {
   BUBBLE_TIME,
-  cellAt,
-  COLS,
-  distanceToFrank,
   END_HOLD,
-  FRANK,
-  LAYOUT,
-  open,
   REACH,
-  ROWS,
   type Square,
   Stakeout,
-  START,
+  STAKEOUT_MAP,
   STEP_TIME,
 } from '../../src/game/stakeout.ts'
+import { STAKEOUT_LAYOUT } from '../../src/game/stakeout-layout.ts'
+import { StakeoutMap } from '../../src/game/stakeout-map.ts'
 import { GUARD } from '../../src/game/shots.ts'
 import { type Direction, swipeOf } from '../../src/game/swipe.ts'
 import { BUBBLE_PHRASES } from '../../src/game/text.ts'
 import { notTwig, pathTo } from './stakeout-way.ts'
 
 // P04-W3: the stakeout's rules (specs/features/F06-level-stakeout.md).
+
+const MAP = STAKEOUT_MAP
+const { start: START, frank: FRANK, cols: COLS, rows: ROWS } = MAP
+const cellAt = (col: number, row: number) => MAP.cellAt(col, row)
+const open = (col: number, row: number) => MAP.open(col, row)
+const distanceToFrank = (q: Square) => MAP.distanceToFrank(q)
 
 const ready = (): Stakeout => {
   const s = new Stakeout()
@@ -35,11 +37,11 @@ const walk = (s: Stakeout, dir: Direction): void => {
 
 describe('F06 the stakeout', () => {
   it('F06-AC4 F06-R11 F06-R3 the layout: its size, Frank, the start, the edge, a twig-free way', () => {
-    expect(LAYOUT).toHaveLength(ROWS)
-    for (const row of LAYOUT) expect(row).toHaveLength(COLS)
-    expect(FRANK).toEqual({ col: 10, row: 1 })
-    expect(START).toEqual({ col: 9, row: 10 })
-    for (let c = 0; c < COLS; c += 1) expect(cellAt(c, 0)).toBe('edge')
+    const map = STAKEOUT_MAP
+    expect([map.cols, map.rows, map.left, map.top]).toEqual([20, 11, 0, 2])
+    expect(map.frank).toEqual({ col: 10, row: 1 })
+    expect(map.start).toEqual({ col: 9, row: 10 })
+    for (let c = 0; c < map.cols; c += 1) expect(map.cellAt(c, 0)).toBe('edge')
     const quiet = pathTo(notTwig)
     const shortest = pathTo(() => true)
     expect(quiet).not.toBeNull()
@@ -192,5 +194,43 @@ describe('F06 the stakeout', () => {
       walk(s, 'right')
     }
     expect(s.met).toBe(false)
+  })
+
+  it('F06-R17 the layout in the code is the layout in the spec', () => {
+    const spec = readFileSync(
+      new URL('../../../specs/features/F06-level-stakeout.md', import.meta.url),
+      'utf8',
+    )
+    const block = /### The layout[\s\S]*?```\n([\s\S]*?)\n```/.exec(spec)?.[1] ?? ''
+    expect(block.split('\n')).toEqual([...STAKEOUT_LAYOUT])
+  })
+
+  it('F06-R17 any layout plays: a small map, centred, walked to its end', () => {
+    const map = new StakeoutMap(['=====', '.TF..', '.....', '..w..', '.R...', '..S..'])
+    expect([map.left, map.top]).toEqual([120, 42])
+    const s = new Stakeout(map)
+    s.update(GUARD)
+    s.closeObjective()
+    expect(s.bobAt()).toEqual({ x: 120 + 2 * 16, y: 42 + 5 * 16 })
+    const way = map.wayToFrank(() => true) as Direction[]
+    expect(way).toEqual(['up', 'up'])
+    for (const d of way) walk(s, d)
+    expect(s.snaps).toBe(1) // the twig on the way snapped
+    expect(s.met).toBe(true)
+  })
+
+  it('F06-R17 a layout the level cannot use is turned down with the reason', () => {
+    const bad: [string[], RegExp][] = [
+      [[], /empty/],
+      [['=F', '.'], /row 1/],
+      [['=F.', '.x.', '..S', '...'], /unknown square 'x'/],
+      [['FF.', '...', '...', '..S'], /more than one F/],
+      [['F..', '...', '...', '...'], /no S/],
+      [['.F.', '...', 'RRR', '...', '.S.'], /no way/],
+      [['F.S'], /already within reach/],
+      [['.'.repeat(21) + 'F', 'S'], /more than 20 x 11|row 1/],
+    ]
+    for (const [layout, why] of bad)
+      expect(() => new StakeoutMap(layout), layout.join('/')).toThrow(why)
   })
 })
