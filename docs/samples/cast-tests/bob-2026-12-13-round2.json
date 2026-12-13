@@ -1,0 +1,12 @@
+{
+  "character": "CH-01",
+  "date": "2026-12-13",
+  "tool": "Retro Diffusion API, edit tool image_edit (RD Core)",
+  "input_image": "bob-2026-12-13-a.png (the owner's pick from round 1)",
+  "inference_id": "inf_kdjByXJOa2gbQyJAXrewzNM3Vo18e5ZK",
+  "seed": null,
+  "prompt": "keep the exact same face, pose, composition and colours; make the black silk top hat slightly crumpled and worn: a soft dent in the crown, the crown slightly leaning, the silk rubbed dull in patches, the band frayed, the brim a little bent; make the clothes slightly worn and used: creased coat with shiny worn elbows and lapel edges, the collar slightly wilted, the tie a little loose",
+  "output": "bob-2026-12-13-round2.png",
+  "note": "The output host could not be downloaded from directly, so the 128 x 128 image was saved from a browser view of it at 1:1 and one row of page background was cropped off.",
+  "cost": "plan usage (Starter plan); listed price $0.12 per edit"
+}

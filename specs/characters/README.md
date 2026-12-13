@@ -14,12 +14,13 @@ So ([AR-25](../03-art-direction.md)):
 - Never the film's actors (G-02, AR-22, AR-23).
 - Where no reliable photograph exists, the look comes from written descriptions and period dress (AR-24).
 - Every line of a description says where it comes from: **Photo** (the reference photo in refs/), **Written** (the source named), **Costume** (the film's costume as recorded in AR-23 and the [period references](../03-art-direction.md#period-references)), or **Ours** (our design, period-checked).
+- Every outfit is slightly worn or used (AR-27; the owner, 2026-12-13: "Everyone's outfits should be slightly worn or used").
 - Hats and clothes stay as AR-23 and AR-24 set them: what was worn in Missouri about 1881, city hats rather than cowboy hats. A photo shows a man's face; most were taken in a studio without a hat.
 - The owner's family photos (used for Bob's and Jesse's faces in P03 round 5) are set aside for now. They stay in the project's private folder and never enter this repository.
 
 ## The image set for each character
 
-Made one character at a time, in this order, with Retro Diffusion (AR-26). The owner chose film-style dress over the photos' dress (2026-12-13: "Dress: film-style"). First test: two portraits of Bob, 2026-12-13, in the [cast test samples](../../docs/samples/cast-tests/README.md).
+Made one character at a time, in this order, with Retro Diffusion (AR-26). The owner chose film-style dress over the photos' dress (2026-12-13: "Dress: film-style"). First tests: two portraits of Bob and a second round with a crumpled hat and worn clothes, 2026-12-13, in the [cast test samples](../../docs/samples/cast-tests/README.md).
 
 1. **Description:** the character's file here.
 2. **Portrait, 128 x 128 px:** head and shoulders, for title cards and cut scenes. Made with the reference photo as a reference image. The owner locks it before anything else is made.

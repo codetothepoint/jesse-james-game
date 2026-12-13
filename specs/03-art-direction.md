@@ -67,6 +67,8 @@ Chosen by the owner on 2026-12-06 from the [P03 look samples](../docs/samples/p0
 
 - **AR-26 Generated art.** The owner chose Retro Diffusion for the art on 2026-12-12 ("We found the solution! This will do") and on 2026-12-13 asked for the rule to be updated (OQ-18). So images may be generated with Retro Diffusion from a character's description ([characters/](characters/README.md)) and public-domain reference photos, never from the film or its actors (G-02). Each kept image is a committed PNG in `app/assets/art/`, with a JSON record beside it of the prompt, style, size, seed, reference files and request id, so the image can be traced and made again. Scripts in `app/scripts/` may crop, scale or limit it to AR-19's colours into `app/public/`; nobody edits the PNG by hand afterwards. Test images shown to the owner go in [docs/samples/](../docs/samples/README.md).
 
+- **AR-27 Worn clothes.** The owner (2026-12-13), on Bob's first test portraits: "let's do one more round where the hat looks a little worn (like in the film, the hat is slightly crumpled). Everyone's outfits should be slightly worn or used." So every character's hat and clothes look lived in: creases, rubbed nap, frayed bands, softened collars, dust at the hems. Slightly worn, not ragged, except where a character's description says more (Bob's hat). Every image prompt says so.
+
 ### Period references
 
 Read 2026-12-06. Each says what it was used for.
