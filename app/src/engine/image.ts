@@ -16,6 +16,7 @@ export interface IndexedImage {
 }
 
 export const CLEAR = 255
+const BLACK: Rgb = [0, 0, 0] // shared, so darkening a screen allocates nothing
 
 function decodeBase64(text: string): Uint8Array {
   const binary = atob(text)
@@ -78,7 +79,7 @@ export function dissolveToBlack(fb: Framebuffer, light: number): void {
   if (light >= 1) return
   for (let y = 0; y < fb.height; y += 1) {
     for (let x = 0; x < fb.width; x += 1) {
-      if (light <= bayer(x, y)) fb.set(x, y, [0, 0, 0])
+      if (light <= bayer(x, y)) fb.set(x, y, BLACK)
     }
   }
 }
@@ -94,10 +95,22 @@ export function drawDissolved(
   light: number,
 ): void {
   if (light <= 0) return
+  const from = sprite.pixels
+  const to = fb.pixels
   for (let j = 0; j < sprite.height; j += 1) {
+    const ty = y + j
+    if (ty < 0 || ty >= fb.height) continue
     for (let i = 0; i < sprite.width; i += 1) {
-      if (!sprite.opaque(i, j)) continue
-      if (light >= 1 || light > bayer(x + i, y + j)) fb.set(x + i, y + j, sprite.get(i, j))
+      const tx = x + i
+      if (tx < 0 || tx >= fb.width) continue
+      const si = (j * sprite.width + i) * 4
+      if (from[si + 3] === 0) continue
+      if (light < 1 && light <= bayer(tx, ty)) continue
+      const di = (ty * fb.width + tx) * 4
+      to[di] = from[si] ?? 0
+      to[di + 1] = from[si + 1] ?? 0
+      to[di + 2] = from[si + 2] ?? 0
+      to[di + 3] = 255
     }
   }
 }
@@ -107,15 +120,34 @@ export function drawDissolved(
 export const VIGNETTE_START = 0.9
 export const VIGNETTE_FULL = 1.25
 
-export function vignette(fb: Framebuffer): void {
-  const cx = fb.width / 2
-  const cy = fb.height / 2
-  for (let y = 0; y < fb.height; y += 1) {
-    for (let x = 0; x < fb.width; x += 1) {
+// Which pixels the vignette turns black, worked out once for each screen size: their indices.
+const vignettes = new Map<string, Uint32Array>()
+function vignetteMask(width: number, height: number): Uint32Array {
+  const key = `${String(width)}x${String(height)}`
+  const known = vignettes.get(key)
+  if (known) return known
+  const cx = width / 2
+  const cy = height / 2
+  const dark: number[] = []
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
       const r = Math.hypot((x + 0.5 - cx) / cx, (y + 0.5 - cy) / cy)
       if (r <= VIGNETTE_START) continue
       const density = (r - VIGNETTE_START) / (VIGNETTE_FULL - VIGNETTE_START)
-      if (density > bayer(x, y)) fb.set(x, y, [0, 0, 0])
+      if (density > bayer(x, y)) dark.push(y * width + x)
     }
+  }
+  const mask = Uint32Array.from(dark)
+  vignettes.set(key, mask)
+  return mask
+}
+
+export function vignette(fb: Framebuffer): void {
+  const px = fb.pixels
+  for (const i of vignetteMask(fb.width, fb.height)) {
+    px[i * 4] = 0
+    px[i * 4 + 1] = 0
+    px[i * 4 + 2] = 0
+    px[i * 4 + 3] = 255
   }
 }

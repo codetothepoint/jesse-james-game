@@ -21,7 +21,7 @@ Each follows from the owner's design; each is his to change at the phone check.
 - **The map is data** (F06-R17): the owner asked that the mechanics work with any map design, so the layout lives in one file and any layout that follows the rules plays.
 - **The objective card** closes on the player's first tap or swipe after the guard, and that swipe does not move Bob.
 - **"Scram"** is American slang of about 1928, too late for 1881, so Frank's last card says the same thing in period words.
-- **Music and sound are ours to pick.** The owner first set music aside (2026-12-13, "We can work on the music later"), then left the soundtrack and the effects to us the same evening (quoted in F06's Music). So the level ships with its own piece, *Brush and Rail* (AU-16), one piece through the intro, play and outro; the woods (AU-17); footsteps (AU-18); the snap (AU-15); and the buzz of Bob's mind (AU-19). All are his to change at the phone check.
+- **Music and sound are ours to pick.** The owner first set music aside (2026-12-13, "We can work on the music later"), then left the soundtrack and the effects to us the same evening (quoted in F06's Music). So the level ships with its own piece, _Brush and Rail_ (AU-16), one piece through the intro, play and outro; the woods (AU-17); footsteps (AU-18); the snap (AU-15); and the buzz of Bob's mind (AU-19). All are his to change at the phone check.
 
 ## Waiting on the owner
 
@@ -52,17 +52,17 @@ On Android and iPhone, held sideways, at `https://codetothepoint.github.io/jesse
 
 ## Spec scope
 
-| Document | Change in this pass |
-|---|---|
-| [01-design-rules.md](../01-design-rules.md) | G-03: a level may ask for swipes in the four directions |
-| [02-game-flow.md](../02-game-flow.md) | LV-03 built; the stakeout first in the picker and the game |
-| [features/F06](../features/F06-level-stakeout.md) | Written in full from the owner's design |
-| [features/F03](../features/F03-cards.md) | F03-R14 the title card standard (proposed), F03-R15 the portrait card |
-| [features/F13](../features/F13-main-menu.md) | The picker lists two levels |
-| [03-art-direction.md](../03-art-direction.md) | AR-28 the stakeout scene, AR-29 portraits on cards, AR-30 the map from above, AR-31 the thought bubble |
-| [04-audio.md](../04-audio.md) | AU-15 the snap, AU-16 *Brush and Rail*, AU-17 the woods, AU-18 footsteps, AU-19 Bob's mind |
-| [05-text.md](../05-text.md) | TX-36 to TX-48, the stakeout's words |
-| [open-questions.md](../open-questions.md) | OQ-19 to OQ-21 |
+| Document                                          | Change in this pass                                                                                    |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [01-design-rules.md](../01-design-rules.md)       | G-03: a level may ask for swipes in the four directions                                                |
+| [02-game-flow.md](../02-game-flow.md)             | LV-03 built; the stakeout first in the picker and the game                                             |
+| [features/F06](../features/F06-level-stakeout.md) | Written in full from the owner's design                                                                |
+| [features/F03](../features/F03-cards.md)          | F03-R14 the title card standard (proposed), F03-R15 the portrait card                                  |
+| [features/F13](../features/F13-main-menu.md)      | The picker lists two levels                                                                            |
+| [03-art-direction.md](../03-art-direction.md)     | AR-28 the stakeout scene, AR-29 portraits on cards, AR-30 the map from above, AR-31 the thought bubble |
+| [04-audio.md](../04-audio.md)                     | AU-15 the snap, AU-16 _Brush and Rail_, AU-17 the woods, AU-18 footsteps, AU-19 Bob's mind             |
+| [05-text.md](../05-text.md)                       | TX-36 to TX-48, the stakeout's words                                                                   |
+| [open-questions.md](../open-questions.md)         | OQ-19 to OQ-21                                                                                         |
 
 Out of scope: restyling the frame (P03); every other level.
 
@@ -101,16 +101,31 @@ Out of scope: restyling the frame (P03); every other level.
 ### P04-W7 The level's music and sounds
 
 - **Read:** AU-14 to AU-19, F06-R18.
-- **Deliverables:** *Brush and Rail* in `app/src/game/music/`; the woods, the shuffle and the buzz in `app/src/game/sounds.ts`, with the voices they need in the synthesiser; the flow's cues for the level's piece and the woods; a second channel in the player for the woods. Tests named by ID.
+- **Deliverables:** _Brush and Rail_ in `app/src/game/music/`; the woods, the shuffle and the buzz in `app/src/game/sounds.ts`, with the voices they need in the synthesiser; the flow's cues for the level's piece and the woods; a second channel in the player for the woods. Tests named by ID.
 - **Covers:** AU-14 to AU-19, F06-R18, F06-AC12, F06-AC13.
 
 ### P04-W6 Review fixes
 
 From the adversarial review below.
 
+- **Read:** the review's findings.
+- **Deliverables:** the tests that were missing (F06-AC2 with real snaps, F06-AC3 through the flow, F06-R16 on a second start); the vignette's mask, the pop-up card and wrapped words worked out once instead of every frame; the bubble placed under Bob when there is no room above (AR-31); a sound played again starts over (AU-19); the spec made to say what the code does where the review found it silent (AR-28, AR-30, AR-31, F03-R14, F06-R5, F06-R7, F06-R17).
+- **Covers:** F06-AC2, F06-AC3, F06-R16, AR-28, AR-30, AR-31, F03-R14, AU-19, F06-R5, F06-R7, F06-R17.
+
 ## Review
 
-Not run yet.
+Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No break of a requirement at runtime; `check`, `check-docs` and a rebuild of the generated files all clean. Findings and what was done (P04-W6):
+
+1. F06-AC2, F06-AC3, F06-R16 not really tested: fixed, tests added.
+2. Work every frame on the phone (a new pop-up framebuffer, the vignette's maths, re-wrapping words): fixed, each worked out once.
+3. The bubble covered Bob's head near the top of the map, and AR-31 said 4 px where the code left 12: AR-31 now gives the 12 px and puts the bubble under Bob when there is no room above; coded.
+4. The objective card's rule 4 px in and its dissolve over the map were not in F03-R14: written into F03-R14 and AR-31.
+5. Frank's turn at 1.5 s was not in the spec, and "face the way Bob came" asked for a front view the scene does not have: AR-28 and F06-R7 now say what is drawn.
+6. Swipe length measured on the larger axis: F06-R2 already says so; no change.
+7. Two buzzes could overlap: a sound played again now starts over (AU-19).
+8. A bubble may run out during the end hold: allowed, written into F06-R5.
+9. A bad layout throws at start-up: F06-R17 now says the unit tests are what stop it reaching a player.
+10. Figures stood 1 px above their square's bottom row: now on it (AR-30).
 
 ## Phone check
 

@@ -27,8 +27,20 @@ export function cardLight(since: number, time: number): number {
 }
 
 // The words wrapped to `width`; a blank line stays blank.
-export function wrapCard(text: readonly string[], width: number): string[] {
-  return text.flatMap((line) => (line === '' ? [''] : wrapText(CARD_FONT, line, width)))
+// Worked out once for each card and width, since a card is drawn every frame.
+const wrapped = new WeakMap<readonly string[], Map<number, string[]>>()
+export function wrapCard(text: readonly string[], width: number): readonly string[] {
+  let byWidth = wrapped.get(text)
+  if (!byWidth) {
+    byWidth = new Map()
+    wrapped.set(text, byWidth)
+  }
+  let lines = byWidth.get(width)
+  if (!lines) {
+    lines = text.flatMap((line) => (line === '' ? [''] : wrapText(CARD_FONT, line, width)))
+    byWidth.set(width, lines)
+  }
+  return lines
 }
 
 export const blockHeight = (lines: readonly string[]): number =>
@@ -92,9 +104,32 @@ export function drawPopupCard(
   h: number,
   light: number,
 ): void {
-  const card = new Framebuffer(w, h)
-  card.clear(CARD_DARK_TEAL)
-  rule(card, POPUP_RULE_INSET, POPUP_RULE_INSET, w - 2 * POPUP_RULE_INSET, h - 2 * POPUP_RULE_INSET)
-  drawBlock(card, wrapCard(text, w - 2 * POPUP_RULE_INSET - 16), w / 2, h / 2)
+  const card = popupSprite(text, w, h)
   drawDissolved(fb, card, Math.round((WIDTH - w) / 2), Math.round((HEIGHT - h) / 2), light)
+}
+
+// The pop-up drawn once off screen, then only copied each frame.
+const popups = new WeakMap<readonly string[], Map<string, Framebuffer>>()
+function popupSprite(text: readonly string[], w: number, h: number): Framebuffer {
+  let bySize = popups.get(text)
+  if (!bySize) {
+    bySize = new Map()
+    popups.set(text, bySize)
+  }
+  const key = `${String(w)}x${String(h)}`
+  let card = bySize.get(key)
+  if (!card) {
+    card = new Framebuffer(w, h)
+    card.clear(CARD_DARK_TEAL)
+    rule(
+      card,
+      POPUP_RULE_INSET,
+      POPUP_RULE_INSET,
+      w - 2 * POPUP_RULE_INSET,
+      h - 2 * POPUP_RULE_INSET,
+    )
+    drawBlock(card, wrapCard(text, w - 2 * POPUP_RULE_INSET - 16), w / 2, h / 2)
+    bySize.set(key, card)
+  }
+  return card
 }

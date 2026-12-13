@@ -24,7 +24,7 @@ import {
   stakeoutShot,
   title,
 } from '../../src/game/shots.ts'
-import { STEP_TIME } from '../../src/game/stakeout.ts'
+import { END_HOLD, STEP_TIME } from '../../src/game/stakeout.ts'
 import { STEPS } from '../../src/game/swipe.ts'
 import { placement } from '../../src/game/stand-in.ts'
 import * as TEXT from '../../src/game/text.ts'
@@ -265,6 +265,52 @@ describe('F13 the main menu and the level picker', () => {
     expect(game.screen).toBe('cut')
     expect(game.runKind).toBe('level-intro')
     expect(game.run.shots).toBe(LEVEL_LIST[0]?.intro)
+  })
+})
+
+describe('F06 the stakeout in the flow', () => {
+  it('F06-AC3 F06-R5 the outro begins 1.0 s after the objective is met, with its four shots', () => {
+    const game = new Game(seeded(11))
+    toMenu(game)
+    press(game, 'start')
+    skipRun(game)
+    winStakeout(game)
+    run(game, END_HOLD - 0.05)
+    expect(game.screen).toBe('stakeout')
+    run(game, 0.1)
+    expect(game.screen).toBe('cut')
+    expect(game.runKind).toBe('level-outro')
+    expect(game.run.shots).toBe(LEVEL_LIST[0]?.outro)
+  })
+
+  it('F06-R16 every start of the stakeout is fresh', () => {
+    const game = new Game(seeded(12))
+    toMenu(game)
+    press(game, 'start')
+    skipRun(game)
+    winStakeout(game)
+    const played = game.stakeout
+    expect(played.snaps + played.steps).toBeGreaterThan(0)
+    // Through the outro and the next level to the credits, back to the menu, and START again.
+    runUntil(game, 'cut')
+    skipRun(game)
+    skipRun(game)
+    winLevel(game)
+    runUntil(game, 'credits')
+    game.update(GUARD)
+    game.tap(1, 1)
+    expect(game.screen).toBe('menu')
+    game.update(GUARD)
+    press(game, 'start')
+    skipRun(game)
+    const s = game.stakeout
+    expect(s).not.toBe(played)
+    expect(s.bob).toEqual(s.map.start)
+    expect(s.snaps).toBe(0)
+    expect(s.broken.size).toBe(0)
+    expect(s.frankOffset).toBe(0)
+    expect(s.objective).toBe(true)
+    expect(s.met).toBe(false)
   })
 })
 

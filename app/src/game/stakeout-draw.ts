@@ -56,7 +56,7 @@ function drawStanding(fb: Framebuffer, col: number, row: number, game: Stakeout)
 
 // A figure standing in the square whose top-left is (x, y): centred, feet on the square's bottom.
 function figureTop(picture: Picture, y: number): number {
-  return y + TILE - 1 - picture.height
+  return y + TILE - picture.height
 }
 function drawFigure(fb: Framebuffer, picture: Picture, x: number, y: number): void {
   picture.drawAt(fb, x + Math.floor((TILE - picture.width) / 2), figureTop(picture, y))
@@ -72,18 +72,41 @@ function disc(fb: Framebuffer, cx: number, cy: number, rx: number, ry: number, c
   }
 }
 
-// AR-31: the thought bubble over Bob's head, kept on the screen.
+// AR-31: the thought bubble over Bob's head, or under his feet when there is no room above.
 export const BUBBLE_WIDTH = 120
-function drawBubble(fb: Framebuffer, phrase: string, bobX: number, hatTop: number): void {
-  const lines = wrapText(CARD_FONT, phrase, BUBBLE_WIDTH - 12)
+export const BUBBLE_GAP = 12 // px between the bubble and Bob: 4 px, and 8 for the three circles
+const bubbleLines = new Map<string, readonly string[]>()
+function bubbleLinesOf(phrase: string): readonly string[] {
+  let lines = bubbleLines.get(phrase)
+  if (!lines) {
+    lines = wrapText(CARD_FONT, phrase, BUBBLE_WIDTH - 12)
+    bubbleLines.set(phrase, lines)
+  }
+  return lines
+}
+
+// Where the bubble goes, for Bob's figure from `hatTop` to `feet` (the rows of his top and lowest
+// pixels): its top row and whether it is above him.
+export function bubblePlace(
+  h: number,
+  hatTop: number,
+  feet: number,
+): { top: number; above: boolean } {
+  const top = hatTop - BUBBLE_GAP - h
+  return top >= 2 ? { top, above: true } : { top: feet + 1 + BUBBLE_GAP, above: false }
+}
+
+function drawBubble(
+  fb: Framebuffer,
+  phrase: string,
+  bobX: number,
+  hatTop: number,
+  feet: number,
+): void {
+  const lines = bubbleLinesOf(phrase)
   const w = Math.max(...lines.map((l) => Math.ceil(textWidthOf(l)))) + 12
   const h = lines.length * 14 + 6
-  let bottom = hatTop - 4 - 8 // room for the three falling circles
-  let top = bottom - h
-  if (top < 2) {
-    top = 2
-    bottom = top + h
-  }
+  const { top, above } = bubblePlace(h, hatTop, feet)
   const left = Math.min(Math.max(2, bobX + 8 - Math.round(w / 2)), WIDTH - 2 - w)
   // the box: a rounded white box with a 1 px black outline
   fb.rect(left + 1, top, w - 2, h, CARD_BLACK)
@@ -93,15 +116,15 @@ function drawBubble(fb: Framebuffer, phrase: string, bobX: number, hatTop: numbe
   lines.forEach((line, i) => {
     drawText(fb, CARD_FONT, line, left + w / 2, top + 4 + i * 14, CARD_BLACK, 'center')
   })
-  // three small circles falling toward Bob
+  // three small circles from the bubble toward Bob, largest at the bubble
   const sx = bobX + 8
-  if (bottom < hatTop) {
-    disc(fb, sx + 2, bottom + 3, 2.5, 2.5, CARD_BLACK)
-    disc(fb, sx + 2, bottom + 3, 1.5, 1.5, CARD_WHITE)
-    disc(fb, sx + 1, bottom + 7, 1.5, 1.5, CARD_BLACK)
-    fb.set(sx + 1, bottom + 7, CARD_WHITE)
-    fb.set(sx, bottom + 9, CARD_BLACK)
-  }
+  const edge = above ? top + h : top - 1 // the bubble's row next to Bob
+  const toward = above ? 1 : -1
+  disc(fb, sx + 2, edge + toward * 3, 2.5, 2.5, CARD_BLACK)
+  disc(fb, sx + 2, edge + toward * 3, 1.5, 1.5, CARD_WHITE)
+  disc(fb, sx + 1, edge + toward * 7, 1.5, 1.5, CARD_BLACK)
+  fb.set(sx + 1, edge + toward * 7, CARD_WHITE)
+  fb.set(sx, edge + toward * 9, CARD_BLACK)
 }
 
 const textWidthOf = (line: string): number =>
@@ -130,7 +153,10 @@ export function drawStakeoutPlay(fb: Framebuffer, game: Stakeout): void {
     if (row === bobRow) drawFigure(fb, bobPicture, bob.x, bob.y)
   }
   vignette(fb)
-  if (game.bubble) drawBubble(fb, game.bubble.phrase, bob.x, figureTop(bobPicture, bob.y))
+  if (game.bubble) {
+    const hatTop = figureTop(bobPicture, bob.y)
+    drawBubble(fb, game.bubble.phrase, bob.x, hatTop, hatTop + bobPicture.height - 1)
+  }
   if (game.objective)
     drawPopupCard(
       fb,

@@ -10,6 +10,7 @@ import {
   STEP_TIME,
 } from '../../src/game/stakeout.ts'
 import { STAKEOUT_LAYOUT } from '../../src/game/stakeout-layout.ts'
+import { BUBBLE_GAP, bubblePlace } from '../../src/game/stakeout-draw.ts'
 import { StakeoutMap } from '../../src/game/stakeout-map.ts'
 import { GUARD } from '../../src/game/shots.ts'
 import { type Direction, swipeOf } from '../../src/game/swipe.ts'
@@ -188,12 +189,25 @@ describe('F06 the stakeout', () => {
   })
 
   it('F06-AC2 any number of snaps never ends the level', () => {
-    const s = ready()
-    for (let i = 0; i < 40; i += 1) {
-      walk(s, 'left')
-      walk(s, 'right')
+    // A field of twigs far from Frank: Bob snaps every one of them and the level goes on.
+    const field = new StakeoutMap(['F....', '.....', '.....', 'wwwww', 'wwwww', 'wwSww'])
+    const s = new Stakeout(field)
+    s.update(GUARD)
+    expect(s.closeObjective()).toBe(true)
+    const tour: Direction[] = ['left', 'left', 'up', 'right', 'right', 'right', 'right', 'up']
+    tour.push('left', 'left', 'left', 'left', 'down', 'down', 'right', 'right', 'right', 'right')
+    for (const dir of tour) {
+      walk(s, dir)
+      s.update(BUBBLE_TIME) // let each bubble go, so the next snap is its own
     }
+    expect(s.snaps).toBe(14)
     expect(s.met).toBe(false)
+    expect(s.over).toBe(false)
+  })
+
+  it('AR-31 the bubble sits 12 px over Bob, or under him when there is no room above', () => {
+    expect(bubblePlace(34, 100, 120)).toEqual({ top: 100 - BUBBLE_GAP - 34, above: true })
+    expect(bubblePlace(34, 20, 40)).toEqual({ top: 40 + 1 + BUBBLE_GAP, above: false })
   })
 
   it('F06-R17 the layout in the code is the layout in the spec', () => {

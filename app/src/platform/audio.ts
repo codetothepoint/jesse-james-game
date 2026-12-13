@@ -99,6 +99,7 @@ export class MusicPlayer {
   readonly #buffers = new Map<string, AudioBuffer>()
   readonly #music = new Channel()
   readonly #bed = new Channel()
+  readonly #playingOnce = new Map<string, AudioBufferSourceNode>() // one-shot sounds still sounding
   #context: AudioContext | null = null
 
   constructor(sampleRate: number) {
@@ -175,13 +176,17 @@ export class MusicPlayer {
       buffer.getChannelData(0).set(samples)
       this.#buffers.set(name, buffer)
     }
+    // AU-19: a sound started again before it ends starts over, so two never overlap.
+    this.#playingOnce.get(name)?.stop()
     const source = context.createBufferSource()
     source.buffer = buffer
+    this.#playingOnce.set(name, source)
     const gain = context.createGain()
     gain.gain.value = volume
     source.connect(gain)
     gain.connect(context.destination)
     source.addEventListener('ended', () => {
+      if (this.#playingOnce.get(name) === source) this.#playingOnce.delete(name)
       source.disconnect()
       gain.disconnect()
     })

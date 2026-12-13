@@ -198,6 +198,20 @@ describe('MusicPlayer', () => {
     expect(context().sources.at(-1)?.stopped ?? 0).toBe(0) // the frame plays on
   })
 
+  it('AU-19 a sound played again before it ends starts over; others play on', () => {
+    const player = music()
+    player.unlock()
+    const sound = new Float32Array(10)
+    player.playOnce('buzz', sound, 0.25)
+    const first = context().sources.at(-1)
+    player.playOnce('snap', sound, 0.8)
+    const snap = context().sources.at(-1)
+    player.playOnce('buzz', sound, 0.25)
+    expect(first?.stopped).toBe(1)
+    expect(snap?.stopped ?? 0).toBe(0)
+    expect(context().sources.at(-1)?.started).toBe(1)
+  })
+
   it('AU-10 hidden, the music pauses; back, it resumes', () => {
     const player = music()
     player.unlock()
