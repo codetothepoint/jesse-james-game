@@ -1,0 +1,17 @@
+{
+  "character": "CH-02",
+  "image": "full-front.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_core__default",
+  "size": [64, 64],
+  "num_images": 2,
+  "kept": "image 0 of 2",
+  "remove_bg": true,
+  "seed": null,
+  "reference_images": ["portrait.png, reduced to 32 colours (median cut, no dither) to send it"],
+  "prompt": "full-length standing man, 34, lean and upright, facing the viewer, arms relaxed at his sides, same face and hat as the reference: lean bearded face, close-cropped dark beard; a slightly worn wide-brimmed black felt cowboy hat with a pinched crown and dark band; a creased, worn black frock coat to the knees, open over a black waistcoat, white shirt collar and black tie; worn black trousers and scuffed black boots; Missouri 1881; the figure occupying about 85% of canvas height, whole body visible from hat to boots, never cropped; on a plain white background, no ground, no shadow under feet",
+  "request_id": "76095ef6-8df1-4f79-8241-d043d0c556b8",
+  "figure_height_px": 62,
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}

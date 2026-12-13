@@ -1,0 +1,9 @@
+{
+  "character": "CH-02",
+  "image": "portrait.png",
+  "made": "2026-12-13",
+  "locked_by_owner": "2026-12-13 (\"The first portion with the second hat. Proceed with a full character build\")",
+  "made_by": "app/scripts/swap-hat.py: the face of docs/samples/cast-tests/jesse-2026-12-13-a.png with the hat of jesse-2026-12-13-b.png",
+  "record_of_how_the_sources_were_made": "docs/samples/cast-tests/jesse-2026-12-13.json (request 61f1d291-8c2e-4075-ae80-362d8201de4e)",
+  "size": [128, 128]
+}

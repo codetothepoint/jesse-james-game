@@ -20,7 +20,7 @@ So ([AR-25](../03-art-direction.md)):
 
 ## The image set for each character
 
-Made one character at a time, in this order, with Retro Diffusion (AR-26). The owner chose film-style dress over the photos' dress (2026-12-13: "Dress: film-style"). First tests: two portraits of Bob and a second round with a crumpled hat and worn clothes, 2026-12-13, in the [cast test samples](../../docs/samples/cast-tests/README.md). Bob's portrait was locked on 2026-12-13 and his set is in [app/assets/art/ch-01-bob/](../../app/assets/art/ch-01-bob/README.md).
+Made one character at a time, in this order, with Retro Diffusion (AR-26). The owner chose film-style dress over the photos' dress (2026-12-13: "Dress: film-style"). First tests: two portraits of Bob and a second round with a crumpled hat and worn clothes, 2026-12-13, in the [cast test samples](../../docs/samples/cast-tests/README.md). Bob's portrait was locked on 2026-12-13 and his set is in [app/assets/art/ch-01-bob/](../../app/assets/art/ch-01-bob/README.md). Jesse's portrait, the face of one test with the hat of the other, was locked the same day and his set is in [app/assets/art/ch-02-jesse/](../../app/assets/art/ch-02-jesse/README.md).
 
 1. **Description:** the character's file here.
 2. **Portrait, 128 x 128 px:** head and shoulders, for title cards and cut scenes. Made with the reference photo as a reference image. The owner locks it before anything else is made.
@@ -31,16 +31,16 @@ How the images are kept is set by AR-26 ([OQ-18](../open-questions.md), answered
 
 ## The cast
 
-| ID | Character | Who he is | Levels | Reference photo |
-|---|---|---|---|---|
-| [CH-01](CH-01-bob-ford.md) | Robert (Bob) Ford | Jesse's killer, 20 in 1882 | LV-03 (the player), LV-05, LV-08, LV-09 (his message); LV-01 (reflected) | Yes, 1882 to 1892 |
-| [CH-02](CH-02-jesse-james.md) | Jesse James | The outlaw, 34 in 1882 | LV-01, LV-02, LV-04 to LV-08 | Yes, 1882 (or 1876) |
-| [CH-03](CH-03-frank-james.md) | Frank James | Jesse's elder brother, 38 in 1881 | LV-03, LV-04; LV-02 (proposed) | Yes, 1883 |
-| [CH-04](CH-04-charley-ford.md) | Charley Ford | Bob's elder brother, 24 in 1881 | LV-04 | Yes, before 1884 |
-| [CH-05](CH-05-ed-miller.md) | Ed Miller | A gang member Jesse visits, about 25 in 1881 | LV-06 (the player) | No reliable photo |
-| [CH-06](CH-06-wood-hite.md) | Wood Hite | The James brothers' cousin, about 31 when killed in 1881 | LV-05 (only as a still shape; non-graphic, OQ-12) | No public-domain photo found |
-| [CH-07](CH-07-dick-liddil.md) | Dick Liddil | Gang member, 29 in 1881 | LV-05; proposed LV-04, LV-02 | Yes, but who it shows is in doubt |
-| [CH-08](CH-08-telegraph-operator.md) | The telegraph operator | Fictional | LV-09 (the player) | None (not a real person) |
+| ID                                   | Character              | Who he is                                                | Levels                                                                   | Reference photo                   |
+| ------------------------------------ | ---------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------- |
+| [CH-01](CH-01-bob-ford.md)           | Robert (Bob) Ford      | Jesse's killer, 20 in 1882                               | LV-03 (the player), LV-05, LV-08, LV-09 (his message); LV-01 (reflected) | Yes, 1882 to 1892                 |
+| [CH-02](CH-02-jesse-james.md)        | Jesse James            | The outlaw, 34 in 1882                                   | LV-01, LV-02, LV-04 to LV-08                                             | Yes, 1882 (or 1876)               |
+| [CH-03](CH-03-frank-james.md)        | Frank James            | Jesse's elder brother, 38 in 1881                        | LV-03, LV-04; LV-02 (proposed)                                           | Yes, 1883                         |
+| [CH-04](CH-04-charley-ford.md)       | Charley Ford           | Bob's elder brother, 24 in 1881                          | LV-04                                                                    | Yes, before 1884                  |
+| [CH-05](CH-05-ed-miller.md)          | Ed Miller              | A gang member Jesse visits, about 25 in 1881             | LV-06 (the player)                                                       | No reliable photo                 |
+| [CH-06](CH-06-wood-hite.md)          | Wood Hite              | The James brothers' cousin, about 31 when killed in 1881 | LV-05 (only as a still shape; non-graphic, OQ-12)                        | No public-domain photo found      |
+| [CH-07](CH-07-dick-liddil.md)        | Dick Liddil            | Gang member, 29 in 1881                                  | LV-05; proposed LV-04, LV-02                                             | Yes, but who it shows is in doubt |
+| [CH-08](CH-08-telegraph-operator.md) | The telegraph operator | Fictional                                                | LV-09 (the player)                                                       | None (not a real person)          |
 
 "Proposed" means the channel's draft cast placed him there; the level's own pass decides.
 
@@ -55,7 +55,7 @@ No designed level shows these people. Each gets a file if a level needs them.
 
 Read 2026-12-13. Photo sources are in [refs/README.md](refs/README.md).
 
-- Wikipedia: [Jesse James](https://en.wikipedia.org/wiki/Jesse_James), [Robert Ford (outlaw)](https://en.wikipedia.org/wiki/Robert_Ford_(outlaw)), [Frank James](https://en.wikipedia.org/wiki/Frank_James), [Charles Ford (outlaw)](https://en.wikipedia.org/wiki/Charles_Ford_(outlaw)), [Dick Liddil](https://en.wikipedia.org/wiki/Dick_Liddil), [Wood Hite](https://en.wikipedia.org/wiki/Wood_Hite), [Edward T. Miller (outlaw)](https://en.wikipedia.org/wiki/Edward_T._Miller_(outlaw)): dates of birth and death, and Wood Hite's description (citing Bill O'Neal).
+- Wikipedia: [Jesse James](https://en.wikipedia.org/wiki/Jesse_James), [Robert Ford (outlaw)](<https://en.wikipedia.org/wiki/Robert_Ford_(outlaw)>), [Frank James](https://en.wikipedia.org/wiki/Frank_James), [Charles Ford (outlaw)](<https://en.wikipedia.org/wiki/Charles_Ford_(outlaw)>), [Dick Liddil](https://en.wikipedia.org/wiki/Dick_Liddil), [Wood Hite](https://en.wikipedia.org/wiki/Wood_Hite), [Edward T. Miller (outlaw)](<https://en.wikipedia.org/wiki/Edward_T._Miller_(outlaw)>): dates of birth and death, and Wood Hite's description (citing Bill O'Neal).
 - PBS American Experience, [Frank James](https://www.pbs.org/wgbh/americanexperience/features/james-frank): born 10 January 1843; "shy, studious, a lover of Shakespeare".
 - History Hit, [10 facts about Jesse James](https://www.historyhit.com/facts-about-jesse-james/): the tip of a finger shot off while cleaning a pistol.
 - HistoryNet, [Liddil rode beside the James brothers](https://historynet.com/liddil-rode-beside-james-brothers/): Liddil was "blond-haired"; he and Bob Ford killed Hite in December 1881.
