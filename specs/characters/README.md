@@ -19,14 +19,14 @@ So ([AR-25](../03-art-direction.md)):
 
 ## The image set for each character
 
-Made one character at a time, in this order. Not started: no image is made in this document's pass.
+Made one character at a time, in this order, with Retro Diffusion (AR-26). The owner chose film-style dress over the photos' dress (2026-12-13: "Dress: film-style"). First test: two portraits of Bob, 2026-12-13, in the [cast test samples](../../docs/samples/cast-tests/README.md).
 
 1. **Description:** the character's file here.
 2. **Portrait, 128 x 128 px:** head and shoulders, for title cards and cut scenes. Made with the reference photo as a reference image. The owner locks it before anything else is made.
 3. **Turnaround at sprite size (about 48 to 64 px tall):** front, back and side views of the full figure, made with the locked portrait as the reference, with a rotate tool so the views agree (Retro Diffusion's rotate style; its exact name is checked when the work starts).
 4. **Poses:** walking, kneeling, ladling and the rest, made in each level's own pass, only as that level needs them.
 
-How these images are made and kept in the repository is open ([OQ-18](../open-questions.md)).
+How the images are kept is set by AR-26 ([OQ-18](../open-questions.md), answered).
 
 ## The cast
 
@@ -35,7 +35,7 @@ How these images are made and kept in the repository is open ([OQ-18](../open-qu
 | [CH-01](CH-01-bob-ford.md) | Robert (Bob) Ford | Jesse's killer, 20 in 1882 | LV-03 (the player), LV-05, LV-08, LV-09 (his message); LV-01 (reflected) | Yes, 1882 to 1892 |
 | [CH-02](CH-02-jesse-james.md) | Jesse James | The outlaw, 34 in 1882 | LV-01, LV-02, LV-04 to LV-08 | Yes, 1882 (or 1876) |
 | [CH-03](CH-03-frank-james.md) | Frank James | Jesse's elder brother, 38 in 1881 | LV-03, LV-04; LV-02 (proposed) | Yes, 1883 |
-| [CH-04](CH-04-charley-ford.md) | Charley Ford | Bob's elder brother, 24 in 1881 | Proposed: LV-04, LV-02, LV-08 | Yes, before 1884 |
+| [CH-04](CH-04-charley-ford.md) | Charley Ford | Bob's elder brother, 24 in 1881 | LV-04 | Yes, before 1884 |
 | [CH-05](CH-05-ed-miller.md) | Ed Miller | A gang member Jesse visits, about 25 in 1881 | LV-06 (the player) | No reliable photo |
 | [CH-06](CH-06-wood-hite.md) | Wood Hite | The James brothers' cousin, about 31 when killed in 1881 | LV-05 (only as a still shape; non-graphic, OQ-12) | No public-domain photo found |
 | [CH-07](CH-07-dick-liddil.md) | Dick Liddil | Gang member, 29 in 1881 | LV-05; proposed LV-04, LV-02 | Yes, but who it shows is in doubt |
