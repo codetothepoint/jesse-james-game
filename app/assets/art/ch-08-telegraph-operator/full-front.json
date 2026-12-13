@@ -1,0 +1,19 @@
+{
+  "character": "CH-08",
+  "image": "full-front.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_core__default",
+  "size": [64, 64],
+  "num_images": 2,
+  "kept": "image 0 of 2; image 1 came out bald",
+  "remove_bg": true,
+  "seed": null,
+  "reference_images": [
+    "portrait.png, scaled to 96 x 96 and reduced to 16 colours (median cut, no dither) to send it"
+  ],
+  "prompt": "full-length standing telegraph operator of 40, soft round shoulders, slightly hunched, bareheaded, facing the viewer, arms relaxed at his sides, same face as the reference: plain patient face, small round wire-rimmed spectacles, thin greying brown hair combed flat, greying mutton-chop side whiskers, clean-shaven chin; a worn off-white cotton shirt with a detachable collar and a narrow black tie, dark teal sleeve garters on the upper arms, a faded black wool waistcoat with a brass watch chain; worn dark grey wool trousers and scuffed black boots; ink on his fingers; Missouri 1882; the figure occupying about 85% of canvas height, whole body visible from head to boots, never cropped; on a plain white background, no ground, no shadow under feet",
+  "request_id": "59898cbd-d345-4a0f-959f-05d57e7c6564",
+  "figure_height_px": 61,
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}

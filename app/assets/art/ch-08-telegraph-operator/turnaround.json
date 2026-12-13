@@ -1,0 +1,16 @@
+{
+  "character": "CH-08",
+  "image": "turnaround-sheet.png",
+  "made": "2026-12-13",
+  "tool": "Retro Diffusion API, create_inference",
+  "style": "rd_advanced_animation__rotate",
+  "size": [96, 96],
+  "return_spritesheet": true,
+  "input_image": "turnaround-input.png (full-front.png placed at 16,16 on a 96 x 96 transparent canvas, so no pixel touches the edge)",
+  "prompt": "bareheaded telegraph operator with spectacles and side whiskers, white shirt, teal sleeve garters, black waistcoat, grey trousers, black boots",
+  "seed": null,
+  "request_id": "d25cf207-ca65-4625-a7d7-b45c3d4385de",
+  "layout": "3 x 3 grid of 96 x 96 cells, the views facing the centre: top row front three-quarter (left), front (middle), front three-quarter (right); middle row side views (left cell faces right, right cell faces left), centre empty; bottom row back three-quarter (left), back (middle), back three-quarter (right)",
+  "known_issues": "The mutton-chop whiskers barely show at sprite size, and the turned views read as more balding than the portrait.",
+  "cost": "plan usage (Starter plan)"
+}
