@@ -1,0 +1,18 @@
+{
+  "character": "CH-03",
+  "date": "2026-12-13",
+  "tool": "Retro Diffusion API",
+  "prompt_style": "rd_core__default",
+  "width": 128,
+  "height": 128,
+  "num_images": 2,
+  "seed": null,
+  "request_id": "cd0864f2-0606-4668-909e-87e75c80a01f",
+  "reference_images": [
+    "specs/characters/refs/frank-james-1883.jpg, cropped to the box 180,70,500,390, greyscale, contrast stretched (1% cut-off), scaled to 96 x 96 and reduced to 10 colours"
+  ],
+  "prompt": "head and shoulders portrait of a tall, spare man in his late thirties in 1880s Missouri, weathered but not old, firm skin, few lines; the face from the reference photo: a long, narrow face, a long straight nose, deep-set watchful light eyes, ears that stand out, a high forehead where light brown hair recedes a little and is combed back; a long brown moustache with curled ends, no beard; quiet, guarded expression; a slightly worn, dusty dark brown felt hat with a pinched crown and a wide brim; a creased, worn long black coat with its collar turned up, a white stand collar and a dark tie; soft light from the upper left, detailed painterly shading, cold muted greys and slate teal tones, on a plain grey-blue background",
+  "outputs": ["frank-2026-12-13-a.png", "frank-2026-12-13-b.png"],
+  "not_kept": "An earlier request (c82ff1ed-8c3e-42eb-b22e-8083b61c762d, the same reference, the prompt saying 38-year-old and greying hair) gave two gaunt faces that looked about 55, too old for CH-03, so they were not kept.",
+  "cost": "plan usage (Starter plan); listed price $0.10 per image"
+}
