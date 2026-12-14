@@ -2,6 +2,8 @@
 // every word is a placeholder until P03 and the level passes.
 
 export const NAME = 'Jesse James Adventures' // TX-01
+// TX-53: the title over the main menu's scene, in two lines.
+export const TITLE = ['The Adventures of', 'Jesse James'] as const
 
 // The intro (F12)
 export const INTRO_SHOT = 'Intro: animation (placeholder)' // TX-15

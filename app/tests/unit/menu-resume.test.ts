@@ -8,12 +8,16 @@ import { INTRO, LEVEL_LIST } from '../../src/game/levels.ts'
 import {
   type Box,
   drawButton,
+  drawMenuItem,
   levelButton,
   MENU_BUTTON,
   MENU_BUTTONS,
   menuButtonAt,
+  MENU_SCENE_AT,
   RESUME_MENU_BUTTONS,
 } from '../../src/game/menu.ts'
+import { MENU_SCENE } from '../../src/game/art.ts'
+import { CARD_FONT } from '../../src/game/fonts.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
 import { GUARD } from '../../src/game/shots.ts'
 import { STEP_TIME } from '../../src/game/stakeout.ts'
@@ -79,18 +83,19 @@ describe('F13-R10 to F13-R13 MENU, RESUME, START NEW GAME', () => {
   it('TX-17 TX-51 TX-52 F13-R2 F13-R10 the layouts, and every word fits its button', () => {
     expect(MENU_BUTTON).toEqual({ x: 8, y: 8, w: 64, h: 20 })
     expect(Object.values(RESUME_MENU_BUTTONS).map((b) => [b.x, b.y, b.w, b.h])).toEqual([
-      [100, 40, 120, 20],
-      [100, 66, 120, 20],
-      [100, 92, 120, 20],
-      [100, 118, 120, 20],
-      [100, 144, 120, 20],
+      [6, 48, 112, 16],
+      [6, 64, 112, 16],
+      [6, 80, 112, 16],
+      [6, 96, 112, 16],
+      [6, 112, 112, 16],
     ])
-    expect(textWidth(FONT, START)).toBeLessThanOrEqual(120 - 8)
-    expect(textWidth(FONT, RESUME)).toBeLessThanOrEqual(120 - 8)
+    // AR-32: each word, drawn from x = 12 with its 1 px edge, stays inside its 112 px box.
+    for (const word of [START, RESUME, 'MUSIC: OFF', 'MUSIC: ON', 'LEVELS', 'CREDITS'])
+      expect(textWidth(CARD_FONT, word) + 6 + 1, word).toBeLessThanOrEqual(112)
     expect(textWidth(FONT, MENU)).toBeLessThanOrEqual(64 - 8)
-    expect(menuButtonAt(160, 44, false)).toBe(null) // above START NEW GAME's four-button place
-    expect(menuButtonAt(160, 44, true)).toBe('resume')
-    expect(menuButtonAt(160, 58, false)).toBe('start')
+    expect(menuButtonAt(60, 50, false)).toBe(null) // above START NEW GAME's four-button place
+    expect(menuButtonAt(60, 50, true)).toBe('resume')
+    expect(menuButtonAt(60, 58, false)).toBe('start')
   })
 
   it('F13-AC10 F13-R11 MENU in the intro opens the menu with no RESUME', () => {
@@ -136,7 +141,8 @@ describe('F13-R10 to F13-R13 MENU, RESUME, START NEW GAME', () => {
     const fb = new Framebuffer(WIDTH, HEIGHT)
     game.draw(fb)
     const ref = new Framebuffer(WIDTH, HEIGHT)
-    drawButton(ref, RESUME_MENU_BUTTONS.resume, RESUME)
+    MENU_SCENE.draw(ref, MENU_SCENE_AT.x, MENU_SCENE_AT.y)
+    drawMenuItem(ref, RESUME_MENU_BUTTONS.resume, RESUME)
     expect(region(fb, RESUME_MENU_BUTTONS.resume)).toBe(region(ref, RESUME_MENU_BUTTONS.resume))
     run(game, 5) // nothing moves while paused
     game.update(GUARD)

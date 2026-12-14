@@ -120,6 +120,22 @@ Asked by the owner on 2026-12-13, after the stakeout went live: "We need a way t
 - **Deliverables:** the MENU button on every screen of play; the pause, RESUME and START NEW GAME in the flow and the menu; unit tests and an end-to-end check named by ID.
 - **Covers:** F13-R2, F13-R4, F13-R9 to F13-R13, F13-AC7 to F13-AC10, FL-28, FL-29.
 
+### P04-W9 The main menu's scene
+
+Asked by the owner on 2026-12-13: an exciting main-menu picture of Jesse in a shoot-out, then "go ahead and add this straight into the game. I want to see it in context". It rides in this pass, like P04-W8, and is the first part of "We'll have to adjust the design".
+
+- **Read:** F13-R1, F13-R2, AR-32, TX-53.
+- **Deliverables:** the scene in `app/assets/art/menu/` with its record; the scene, the outlined title and the menu's words down the left in the main menu; tests named by ID.
+- **Covers:** F13-R1, F13-R2, F13-AC1, AR-32, TX-53.
+
+### P04-W10 The scene widened (to come)
+
+The owner wants the picture to fill his Pixel 10 Pro Fold held sideways while folded (its outer screen is 2364 x 1080, 20:9, wider than 16:9) with room at the top for the title. A widened copy of the scene (512 x 256, made with Retro Diffusion's outpainting, request d3fb6bb8-3766-5814-8754-60a59bf130a9) is to be drawn past the 320 x 180 frame's sides while the main menu shows. Spec change to A-02 first.
+
+### P04-W11 The train's steam moving (to come)
+
+The owner: "let's make the steam from the train slowly billow out on a loop so the image has some motion". Spec change to AR-32 first.
+
 ## Review
 
 Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No break of a requirement at runtime; `check`, `check-docs` and a rebuild of the generated files all clean. Findings and what was done (P04-W6):

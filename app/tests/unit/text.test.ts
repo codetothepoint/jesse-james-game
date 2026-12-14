@@ -49,6 +49,10 @@ describe('TX the text matches specs/05-text.md', () => {
     for (const [id, text] of Object.entries(lines)) expect(quoted(id), id).toEqual([text])
   })
 
+  it('TX-53 the main menu title, two lines', () => {
+    expect(quoted('TX-53')).toEqual([...TEXT.TITLE])
+  })
+
   it('TX-16, TX-23, TX-26, TX-30, TX-32 title cards, TX-33 the credits roll', () => {
     const blocks: Record<string, readonly string[]> = {
       'TX-16': TEXT.INTRO_CARD,

@@ -13,6 +13,7 @@ Run: npm run art   (Python 3 with Pillow; the output is committed, so only an ar
   play matches the intro and outro. The ground is darkened and the twig lightened so a twig can be
   seen; the ground tiles are turned and flipped into eight looks; the broken twig is the whole one
   split in two; the edge is the rails tile far below a lit lip.
+- The shoot-out scene behind the main menu (AR-32), whole, in its own colours.
 
 Each image is stored as a palette (0xrrggbb numbers) and one palette index a pixel, base64, row by
 row; index 255 is see-through.
@@ -402,6 +403,7 @@ def main():
         encode("STAKEOUT_FRANK", "AR-28: Frank's figure", *layer(scene, frank)),
         encode("PORTRAIT_BOB", "AR-29: Bob's portrait on AR-19", *to_ar19(Image.open(ART / "ch-01-bob" / "portrait.png"))),
         encode("PORTRAIT_FRANK", "AR-29: Frank's portrait on AR-19", *to_ar19(Image.open(ART / "ch-03-frank" / "portrait.png"))),
+        encode("MENU_SCENE", "AR-32: the shoot-out behind the main menu", *whole(Image.open(ART / "menu" / "scene.png").convert("RGB"))),
     ]
     parts += map_parts(scene)
     OUT.write_text("\n".join(parts))

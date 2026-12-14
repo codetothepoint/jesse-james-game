@@ -7,11 +7,13 @@ import { FINAL_SCENES, INTRO, LEVEL_LIST } from '../../src/game/levels.ts'
 import {
   BACK_BUTTON,
   type Box,
-  drawButton,
+  drawMenuItem,
   levelButton,
   MENU_BUTTONS,
+  MENU_SCENE_AT,
   type MenuButton,
 } from '../../src/game/menu.ts'
+import { MENU_SCENE } from '../../src/game/art.ts'
 import { CREDITS_SPEED, creditsTop } from '../../src/game/screens.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
 import {
@@ -182,23 +184,38 @@ describe('F12 the intro', () => {
 })
 
 describe('F13 the main menu and the level picker', () => {
-  it('F13-AC1 F13-R1 F13-R2 the name and four buttons; the music button reads its state', () => {
+  it('F13-AC1 F13-R1 F13-R2 AR-32 the scene, the title and four buttons; the music button reads its state', () => {
     for (const on of [true, false]) {
       const game = new Game(seeded(2), { musicOn: on })
       toMenu(game)
       const fb = new Framebuffer(WIDTH, HEIGHT)
       game.draw(fb)
-      expect(whiteIn(fb, 12, 32)).toBeGreaterThan(20) // the name
-      expect(whiteIn(fb, 0, 12)).toBe(0)
-      const ref = new Framebuffer(WIDTH, HEIGHT)
-      drawButton(ref, MENU_BUTTONS.music, on ? MUSIC_ON : MUSIC_OFF)
-      expect(region(fb, MENU_BUTTONS.music)).toBe(region(ref, MENU_BUTTONS.music))
+      const scene = new Framebuffer(WIDTH, HEIGHT)
+      MENU_SCENE.draw(scene, MENU_SCENE_AT.x, MENU_SCENE_AT.y)
+      // AR-32: the scene shows where nothing is drawn over it (the lower right).
+      const corner = { x: 200, y: 140, w: 120, h: 40 }
+      expect(region(fb, corner)).toBe(region(scene, corner))
+      expect(whiteIn(fb, 3, 16) - whiteIn(scene, 3, 16)).toBeGreaterThan(100) // the title's first line
+      expect(whiteIn(fb, 16, 40) - whiteIn(scene, 16, 40)).toBeGreaterThan(200) // its second, twice the size
+      const words: Record<MenuButton, string> = {
+        start: TEXT.START,
+        levels: TEXT.LEVELS,
+        credits: TEXT.CREDITS,
+        music: on ? MUSIC_ON : MUSIC_OFF,
+      }
+      for (const [name, box] of Object.entries(MENU_BUTTONS) as [MenuButton, Box][]) {
+        const word = words[name]
+        const ref = new Framebuffer(WIDTH, HEIGHT)
+        MENU_SCENE.draw(ref, MENU_SCENE_AT.x, MENU_SCENE_AT.y)
+        drawMenuItem(ref, box, word)
+        expect(region(fb, box), name).toBe(region(ref, box))
+      }
     }
     expect(Object.values(MENU_BUTTONS).map((b) => [b.x, b.y, b.w, b.h])).toEqual([
-      [100, 48, 120, 20],
-      [100, 76, 120, 20],
-      [100, 104, 120, 20],
-      [100, 132, 120, 20],
+      [6, 52, 112, 16],
+      [6, 70, 112, 16],
+      [6, 88, 112, 16],
+      [6, 106, 112, 16],
     ])
   })
 
@@ -221,11 +238,15 @@ describe('F13 the main menu and the level picker', () => {
   it('F13-AC3 a tap between buttons does nothing', () => {
     const game = new Game(seeded(3))
     toMenu(game)
-    for (const y of [40, 70, 98, 126, 160]) {
-      game.tap(160, y)
+    for (const y of [40, 60, 78, 96, 114, 160]) {
+      game.tap(160, y) // right of the words
       expect(game.screen).toBe('menu')
     }
-    game.tap(60, 58) // beside START
+    game.tap(60, 50) // just above START NEW GAME
+    expect(game.screen).toBe('menu')
+    game.tap(60, 122) // just below the music button
+    expect(game.screen).toBe('menu')
+    game.tap(120, 58) // just right of START NEW GAME's box
     expect(game.screen).toBe('menu')
     expect(game.musicOn).toBe(true)
   })
@@ -476,9 +497,8 @@ describe('the whole frame', () => {
     game.update(GUARD)
     game.tap(1, 1)
     game.update(GUARD)
-    check(game, 'menu, music off')
+    // The menu is in its scene's own colours (AR-32).
     press(game, 'music')
-    check(game, 'menu, music on')
     press(game, 'levels')
     check(game, 'picker')
     game.update(GUARD)

@@ -1,29 +1,32 @@
 import { expect, test, type Page } from '@playwright/test'
 import { SCREEN } from '../../src/app.ts'
-import { BLACK, DARK, GREY } from '../../src/game/colors.ts'
-import { BUTTON, openPaused, pixelAt, tapAt, tapPastGuard, toMenu } from './helpers.ts'
+import { BLACK, GREY } from '../../src/game/colors.ts'
+import {
+  BUTTON,
+  expectMenu,
+  isMenu,
+  openPaused,
+  pixelAt,
+  tapAt,
+  tapPastGuard,
+  toMenu,
+} from './helpers.ts'
 
 // Pass 2, W4 (specs/passes/P02-game-frame.md): the frame in a real browser held sideways: the intro
 // to the menu, the music toggle remembered across a reload, the picker into the stand-in level, and
 // the screen held upright.
 
-// The music button's pixels (F13-R2: 120 x 20, top-left at (100, 132)).
+// The music button's pixels (F13-R2: 112 x 16, top-left at (6, 106)).
 const musicButton = (page: Page) =>
   page
     .locator('canvas#screen')
     .evaluate((el: HTMLCanvasElement) =>
-      Array.from(el.getContext('2d')?.getImageData(100, 132, 120, 20).data ?? []).join(','),
+      Array.from(el.getContext('2d')?.getImageData(6, 106, 112, 16).data ?? []).join(','),
     )
-
-// Shows the main menu: START's grey outline and dark fill (AR-18).
-async function expectMenu(page: Page): Promise<void> {
-  expect(await pixelAt(page, 100, 58)).toEqual([...GREY])
-  expect(await pixelAt(page, 102, 66)).toEqual([...DARK])
-}
 
 test('FL-11 FL-12 F12-AC3 the intro ends on the main menu', async ({ page }) => {
   await openPaused(page)
-  expect(await pixelAt(page, 100, 58)).not.toEqual([...GREY]) // F12-AC1: not the menu yet
+  expect(await isMenu(page)).toBe(false) // F12-AC1: not the menu yet
   await toMenu(page)
   await page.clock.runFor(100)
   await expectMenu(page)

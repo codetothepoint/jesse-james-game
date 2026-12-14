@@ -14,7 +14,8 @@ Apart from the game's name (TX-01, the owner's), every word below is a **placeho
 
 ## The game's name
 
-- **TX-01** Name: `Jesse James Adventures` (OQ-02). On the main menu, on one line ([F13](features/F13-main-menu.md)).
+- **TX-01** Name: `Jesse James Adventures` (OQ-02). On the main menu until P04-W9, which shows TX-53 there instead; the credits still name the game so (TX-33).
+- **TX-53** The title over the main menu's scene, the owner's words (2026-12-13), in two lines (F13-R1): `The Adventures of` / `Jesse James`.
 
 ## Intro ([F12](features/F12-intro.md))
 

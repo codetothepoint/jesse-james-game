@@ -13,6 +13,7 @@ import {
   MAP_TREE,
   MAP_TWIG,
   MAP_TWIG_BROKEN,
+  MENU_SCENE as MENU_SCENE_DATA,
   PORTRAIT_BOB,
   PORTRAIT_FRANK,
   STAKEOUT_BOB,
@@ -53,3 +54,6 @@ export const MAP = {
   } satisfies Record<Direction, Picture>,
   frank: new Picture(MAP_FRANK),
 } as const
+
+// AR-32: the shoot-out scene behind the main menu.
+export const MENU_SCENE = new Picture(MENU_SCENE_DATA)

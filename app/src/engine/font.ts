@@ -41,7 +41,7 @@ export function textWidth(font: BitmapFont, text: string): number {
 }
 
 // Draws one line of text with its top at y. Centred text is centred on x. Alpha (0..1) fades it
-// toward what is behind it.
+// toward what is behind it. Scale (a whole number) draws each font pixel as a scale x scale block.
 export function drawText(
   fb: Framebuffer,
   font: BitmapFont,
@@ -51,19 +51,22 @@ export function drawText(
   color: Rgb,
   align: Align = 'left',
   alpha = 1,
+  scale = 1,
 ): void {
-  let pen = Math.round(align === 'center' ? x - textWidth(font, text) / 2 : x)
+  let pen = Math.round(align === 'center' ? x - (textWidth(font, text) * scale) / 2 : x)
   const top = Math.round(y)
   for (const ch of text) {
     const [advance, left, glyphTop, width, rows] = glyphOf(font, ch)
     rows.forEach((bits, j) => {
       for (let i = 0; i < width; i += 1) {
         if ((bits >> (width - 1 - i)) & 1) {
-          fb.blend(pen + left + i, top + glyphTop + j, color, alpha)
+          for (let v = 0; v < scale; v += 1)
+            for (let u = 0; u < scale; u += 1)
+              fb.blend(pen + (left + i) * scale + u, top + (glyphTop + j) * scale + v, color, alpha)
         }
       }
     })
-    pen += advance
+    pen += advance * scale
   }
 }
 

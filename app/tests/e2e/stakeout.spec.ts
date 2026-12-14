@@ -1,7 +1,15 @@
 import { expect, test, type Page } from '@playwright/test'
 import { SCREEN } from '../../src/app.ts'
 import { CARD_DARK_TEAL, CARD_GREY, GREY } from '../../src/game/colors.ts'
-import { blockAt, openPaused, pixelAt, startLevel, tapPastGuard } from './helpers.ts'
+import {
+  blockAt,
+  BUTTON,
+  expectMenu,
+  openPaused,
+  pixelAt,
+  startLevel,
+  tapPastGuard,
+} from './helpers.ts'
 
 // Pass 4 (specs/passes/P04-level-stakeout.md): the stakeout in a real browser: START opens its
 // intro, Bob's title card, the map with the objective card, and a swipe that moves Bob.
@@ -65,9 +73,9 @@ test('F13-AC7 F13-AC8 FL-28 FL-29 MENU pauses the stakeout; RESUME brings it bac
   expect(await pixelAt(page, 8, 18)).toEqual([...GREY])
   await tapPastGuard(page, 40, 18)
   await page.clock.runFor(100)
-  // F13-R2: the menu with RESUME first, its outline at y = 40.
-  expect(await pixelAt(page, 100, 50)).toEqual([...GREY])
-  await tapPastGuard(page, 160, 50)
+  // F13-R2: the menu, with RESUME first.
+  await expectMenu(page)
+  await tapPastGuard(page, BUTTON.resume.x, BUTTON.resume.y)
   await page.clock.runFor(100)
   expect(await blockAt(page, 152, 170, 6)).toEqual(map)
 })

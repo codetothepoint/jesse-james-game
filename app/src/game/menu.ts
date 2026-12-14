@@ -1,12 +1,16 @@
 import { drawText } from '../engine/font.ts'
 import type { Framebuffer } from '../engine/framebuffer.ts'
+import type { BitmapFont } from '../engine/font.ts'
+import type { Rgb } from '../engine/color.ts'
+import { MENU_SCENE } from './art.ts'
 import { BLACK, DARK, GREY, WHITE } from './colors.ts'
-import { FONT } from './fonts.ts'
+import { CARD_FONT, FONT } from './fonts.ts'
 import { LEVEL_LIST } from './levels.ts'
 import { WIDTH } from './screen.ts'
-import { BACK, CREDITS, LEVELS, MENU, MUSIC_OFF, MUSIC_ON, NAME, RESUME, START } from './text.ts'
+import { BACK, CREDITS, LEVELS, MENU, MUSIC_OFF, MUSIC_ON, RESUME, START, TITLE } from './text.ts'
 
-// specs/features/F13-main-menu.md: the main menu and the level picker, in the placeholder look.
+// specs/features/F13-main-menu.md: the main menu over the shoot-out scene (AR-32), and the level
+// picker, in the placeholder look.
 
 export interface Box {
   readonly x: number
@@ -23,27 +27,40 @@ export type MenuButton = 'start' | 'levels' | 'credits' | 'music'
 // What a tap on the menu can press: the four buttons, or RESUME while a game is paused (F13-R11).
 export type MenuChoice = MenuButton | 'resume'
 
-// F13-R2: four 120 x 20 buttons, centred, tops at y = 48, 76, 104, 132.
+// F13-R2: the menu's words down the left, each in a 112 x 16 box at x = 6; the word is drawn
+// from x = 12, 3 px below the box's top (AR-32).
+const ITEM_X = 6
+const ITEM_W = 112
+const ITEM_H = 16
+const ITEM_TEXT_X = 12
+const ITEM_TEXT_DOWN = 3
+const item = (y: number): Box => ({ x: ITEM_X, y, w: ITEM_W, h: ITEM_H })
+// F13-R2: four, tops at y = 52, 70, 88, 106.
 export const MENU_BUTTONS: Readonly<Record<MenuButton, Box>> = {
-  start: centred(120, 48),
-  levels: centred(120, 76),
-  credits: centred(120, 104),
-  music: centred(120, 132),
+  start: item(52),
+  levels: item(70),
+  credits: item(88),
+  music: item(106),
 }
-// F13-R2: with a game to resume, five, RESUME first, tops at y = 40, 66, 92, 118, 144.
+// F13-R2: with a game to resume, five, RESUME first, tops at y = 48, 64, 80, 96, 112.
 export const RESUME_MENU_BUTTONS: Readonly<Record<MenuChoice, Box>> = {
-  resume: centred(120, 40),
-  start: centred(120, 66),
-  levels: centred(120, 92),
-  credits: centred(120, 118),
-  music: centred(120, 144),
+  resume: item(48),
+  start: item(64),
+  levels: item(80),
+  credits: item(96),
+  music: item(112),
 }
 const menuButtons = (canResume: boolean): Readonly<Partial<Record<MenuChoice, Box>>> =>
   canResume ? RESUME_MENU_BUTTONS : MENU_BUTTONS
 
 // F13-R10: MENU on every screen of play, top left, 64 x 20.
 export const MENU_BUTTON: Box = { x: 8, y: 8, w: 64, h: 20 }
-export const NAME_Y = 12 // F13-R1
+// F13-R1, AR-32: the title's two lines, centred: the first at 1x with its top at y = 4, the
+// second at 2x with its top at y = 16.
+export const TITLE_TOPS = [4, 16] as const
+export const TITLE_SCALES = [1, 2] as const
+// AR-32: where the scene's top-left corner sits on the screen.
+export const MENU_SCENE_AT = { x: 0, y: 0 } as const
 
 // F13-R8: BACK at (8, 8), 64 x 20; level buttons 200 x 20, tops at y = 40, 66, 92, 118, 144.
 export const BACK_BUTTON: Box = { x: 8, y: 8, w: 64, h: 20 }
@@ -75,15 +92,49 @@ export function drawButton(fb: Framebuffer, box: Box, word: string): void {
   drawText(fb, FONT, word, box.x + box.w / 2, box.y, WHITE, 'center')
 }
 
+// AR-32: white words with a 1 px black edge all round (the 8 pixels around each of the word's
+// pixels), so they read over the scene.
+const OUTLINE: readonly (readonly [number, number])[] = [
+  [-1, -1],
+  [0, -1],
+  [1, -1],
+  [-1, 0],
+  [1, 0],
+  [-1, 1],
+  [0, 1],
+  [1, 1],
+]
+export function drawOutlined(
+  fb: Framebuffer,
+  font: BitmapFont,
+  text: string,
+  x: number,
+  y: number,
+  align: 'left' | 'center' = 'left',
+  scale = 1,
+  color: Rgb = WHITE,
+): void {
+  for (const [dx, dy] of OUTLINE) drawText(fb, font, text, x + dx, y + dy, BLACK, align, 1, scale)
+  drawText(fb, font, text, x, y, color, align, 1, scale)
+}
+
+// AR-32: one of the menu's words in its box.
+export function drawMenuItem(fb: Framebuffer, box: Box, word: string): void {
+  drawOutlined(fb, CARD_FONT, word, box.x + ITEM_TEXT_X - ITEM_X, box.y + ITEM_TEXT_DOWN)
+}
+
 export function drawMenu(fb: Framebuffer, musicOn: boolean, canResume = false): void {
   fb.clear(BLACK)
-  drawText(fb, FONT, NAME, WIDTH / 2, NAME_Y, WHITE, 'center')
+  MENU_SCENE.draw(fb, MENU_SCENE_AT.x, MENU_SCENE_AT.y) // AR-32
+  TITLE.forEach((line, i) => {
+    drawOutlined(fb, CARD_FONT, line, WIDTH / 2, TITLE_TOPS[i] ?? 0, 'center', TITLE_SCALES[i])
+  }) // F13-R1
   const buttons = canResume ? RESUME_MENU_BUTTONS : MENU_BUTTONS
-  if (canResume) drawButton(fb, RESUME_MENU_BUTTONS.resume, RESUME) // F13-R12
-  drawButton(fb, buttons.start, START)
-  drawButton(fb, buttons.levels, LEVELS)
-  drawButton(fb, buttons.credits, CREDITS)
-  drawButton(fb, buttons.music, musicOn ? MUSIC_ON : MUSIC_OFF) // F13-R5
+  if (canResume) drawMenuItem(fb, RESUME_MENU_BUTTONS.resume, RESUME) // F13-R12
+  drawMenuItem(fb, buttons.start, START)
+  drawMenuItem(fb, buttons.levels, LEVELS)
+  drawMenuItem(fb, buttons.credits, CREDITS)
+  drawMenuItem(fb, buttons.music, musicOn ? MUSIC_ON : MUSIC_OFF) // F13-R5
 }
 
 // F13-R10: the MENU button, drawn over a screen of play.

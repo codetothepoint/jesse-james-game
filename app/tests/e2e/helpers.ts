@@ -1,5 +1,7 @@
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 import { SCREEN } from '../../src/app.ts'
+import { Framebuffer } from '../../src/engine/framebuffer.ts'
+import { drawMenu } from '../../src/game/menu.ts'
 
 // Shared steps for the browser tests. Coordinates are game pixels (320 x 180).
 
@@ -61,10 +63,11 @@ export async function toMenu(page: Page): Promise<void> {
 // The centres of the menu's buttons (F13-R2) and the picker's levels (F13-R8): the stakeout
 // first, the stand-in picture level second.
 export const BUTTON = {
-  start: { x: 160, y: 58 },
-  levels: { x: 160, y: 86 },
-  credits: { x: 160, y: 114 },
-  music: { x: 160, y: 142 },
+  start: { x: 62, y: 60 },
+  levels: { x: 62, y: 78 },
+  credits: { x: 62, y: 96 },
+  music: { x: 62, y: 114 },
+  resume: { x: 62, y: 56 },
   firstLevel: { x: 160, y: 50 },
   secondLevel: { x: 160, y: 76 },
   back: { x: 40, y: 18 },
@@ -81,4 +84,22 @@ export async function startPictureLevel(page: Page): Promise<void> {
   await toMenu(page)
   await tapPastGuard(page, BUTTON.levels.x, BUTTON.levels.y)
   await tapPastGuard(page, BUTTON.secondLevel.x, BUTTON.secondLevel.y)
+}
+
+// The main menu as the game draws it (F13-R1, AR-32), and points on it that no button covers:
+// the scene's lower right, the title, Jesse.
+const MENU = new Framebuffer(SCREEN.width, SCREEN.height)
+drawMenu(MENU, true, false)
+const MENU_POINTS = [
+  [300, 170],
+  [160, 20],
+  [250, 100],
+] as const
+export async function isMenu(page: Page): Promise<boolean> {
+  for (const [x, y] of MENU_POINTS)
+    if ((await pixelAt(page, x, y)).join() !== MENU.get(x, y).join()) return false
+  return true
+}
+export async function expectMenu(page: Page): Promise<void> {
+  expect(await isMenu(page)).toBe(true)
 }
