@@ -1,9 +1,6 @@
-import { drawText } from '../engine/font.ts'
 import type { Framebuffer } from '../engine/framebuffer.ts'
 import type { Random } from '../engine/random.ts'
-import { BLACK, WHITE } from './colors.ts'
-import { FONT } from './fonts.ts'
-import { Level } from './level.ts'
+import { BLACK } from './colors.ts'
 import { FINAL_SCENES, INTRO, LEVEL_LIST } from './levels.ts'
 import {
   drawMenu,
@@ -18,20 +15,17 @@ import {
 import type { PieceName } from './music/index.ts'
 import type { Scene } from './scene.ts'
 import { creditsHeldAt, drawCredits } from './screens.ts'
-import { WIDTH } from './screen.ts'
 import { EPSILON, GUARD, Run } from './shots.ts'
 import { WOODS_VOLUME } from './sounds.ts'
 import { Stakeout } from './stakeout.ts'
 import { drawStakeoutPlay } from './stakeout-draw.ts'
 import { swipeOf } from './swipe.ts'
-import { drawStandIn } from './stand-in.ts'
-import { PICTURE_HINT } from './text.ts'
 
 // specs/02-game-flow.md: the frame. The intro, the main menu, the level picker, each level with
 // its cut scenes, the final cut scenes and the credits, the moves between them, and the music
 // each one asks for.
 
-export type Screen = 'cut' | 'menu' | 'picker' | 'level' | 'stakeout' | 'credits'
+export type Screen = 'cut' | 'menu' | 'picker' | 'stakeout' | 'credits'
 // A one-shot sound the game asks for (specs/04-audio.md AU-15, AU-18, AU-19).
 export type Sound = 'snap' | 'step' | 'buzz'
 // Which cut scene run is playing: the intro (F12), a level's intro or outro (F02-R16, F02-R17),
@@ -54,7 +48,6 @@ export interface BedCue {
   readonly take: number
 }
 
-export const LEVEL_HOLDS = 1.4 // F02-R14: the level stays on screen, level, before its outro
 // AU-05
 export const FRAME_VOLUME = 0.9
 export const ENDING_VOLUME = 0.95
@@ -80,9 +73,7 @@ interface Paused {
   readonly run: Run
   readonly runKind: RunKind
   readonly levelIndex: number
-  readonly level: Level
   readonly stakeout: Stakeout
-  readonly settledAt: number | null
   readonly stepsHeard: number
   readonly ending: boolean
 }
@@ -93,12 +84,9 @@ export class Game implements Scene {
   run: Run = new Run(INTRO) // F12-R1: the game opens on the intro
   runKind: RunKind = 'intro'
   levelIndex = 0 // the level in game order being played, or about to be
-  level: Level
   stakeout = new Stakeout()
   musicOn: boolean
-  readonly #random: Random
   readonly #onMusicChange: ((on: boolean) => void) | undefined
-  #settledAt: number | null = null // when the winning swing settled, in seconds on the level
   // Each take is one start of a piece from its beginning (AU-14).
   #frameTakes = 0
   #endingTakes = 0
@@ -115,9 +103,9 @@ export class Game implements Scene {
   #buzzAge = Infinity // AU-20: seconds since the last buzz began
   #dip = 0 // AU-20: how far the music has dipped, 0 (none) to 1 (down to DIP_TO)
 
+  // `random` is for levels that play by chance; the stakeout needs none.
   constructor(random: Random, options: GameOptions = {}) {
-    this.#random = random
-    this.level = new Level(random)
+    void random
     this.musicOn = options.musicOn ?? true
     this.#onMusicChange = options.onMusicChange
   }
@@ -129,7 +117,7 @@ export class Game implements Scene {
 
   // F13-R10: the screens of play, which show MENU.
   get #showsMenuButton(): boolean {
-    return this.screen === 'cut' || this.screen === 'level' || this.screen === 'stakeout'
+    return this.screen === 'cut' || this.screen === 'stakeout'
   }
 
   // FL-28, F13-R11, F13-R13: MENU pauses the game where it is (not the intro) and opens the menu.
@@ -141,9 +129,7 @@ export class Game implements Scene {
         run: this.run,
         runKind: this.runKind,
         levelIndex: this.levelIndex,
-        level: this.level,
         stakeout: this.stakeout,
-        settledAt: this.#settledAt,
         stepsHeard: this.#stepsHeard,
         ending: this.#ending,
       }
@@ -160,9 +146,7 @@ export class Game implements Scene {
     this.run = p.run
     this.runKind = p.runKind
     this.levelIndex = p.levelIndex
-    this.level = p.level
     this.stakeout = p.stakeout
-    this.#settledAt = p.settledAt
     this.#stepsHeard = p.stepsHeard
     if (p.ending) this.#startEnding() // AU-06
     this.screen = p.screen
@@ -221,16 +205,9 @@ export class Game implements Scene {
         return
       case 'level-intro':
         // F06-R16: the stakeout starts fresh.
-        if (LEVEL_LIST[this.levelIndex]?.kind === 'stakeout') {
-          this.stakeout = new Stakeout()
-          this.#stepsHeard = 0
-          this.#go('stakeout')
-          return
-        }
-        // F02-R16: the level starts fresh, with a new starting tilt and winning nudge.
-        this.level = new Level(this.#random)
-        this.#settledAt = null
-        this.#go('level')
+        this.stakeout = new Stakeout()
+        this.#stepsHeard = 0
+        this.#go('stakeout')
         return
       case 'level-outro': {
         // AU-14, F06-R18: after a level with its own piece, Dust on the Frame starts over.
@@ -299,10 +276,6 @@ export class Game implements Scene {
         }
         return
       }
-      case 'level':
-        if (this.since < GUARD - EPSILON) return // FL-27, F02-R5
-        this.level.tap(x, y)
-        return
       case 'stakeout':
         // F06-R12: a tap past the guard closes the objective card; its touch moves nobody.
         if (this.stakeout.closeObjective()) this.#swallowRelease = true
@@ -342,19 +315,6 @@ export class Game implements Scene {
       case 'cut':
         if (this.run.update(dt)) this.#afterRun()
         return
-      case 'level': {
-        const event = this.level.update(dt)
-        if (event?.kind === 'settled') this.#settledAt = this.since
-        // F02-R14: 1.4 s after the winning swing settles, the outro starts.
-        const entry = LEVEL_LIST[this.levelIndex]
-        if (
-          entry &&
-          this.#settledAt !== null &&
-          this.since - this.#settledAt >= LEVEL_HOLDS - EPSILON
-        )
-          this.#play('level-outro', new Run(entry.outro))
-        return
-      }
       case 'stakeout': {
         if (this.stakeout.update(dt)) {
           this.#sounds.push('snap', 'buzz') // F06-R4, AU-15, AU-19
@@ -448,14 +408,6 @@ export class Game implements Scene {
       case 'picker':
         drawPicker(fb)
         return
-      case 'level': {
-        const level = this.level
-        drawStandIn(fb, level.tilt, level.fingertip())
-        // F02-R4: the hint shows until the first tap.
-        if (level.firstTap === null)
-          drawText(fb, FONT, PICTURE_HINT, WIDTH / 2, 152, WHITE, 'center')
-        return
-      }
       case 'stakeout':
         drawStakeoutPlay(fb, this.stakeout)
         return

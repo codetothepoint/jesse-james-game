@@ -26,7 +26,7 @@ function block(id: string): string[] {
 }
 
 describe('TX the text matches specs/05-text.md', () => {
-  it('TX-01, TX-15, TX-17 to TX-22, TX-24, TX-25, TX-27 to TX-29, TX-31, TX-34, TX-51, TX-52 single lines', () => {
+  it('TX-01, TX-15, TX-17 to TX-21, TX-28, TX-29, TX-31, TX-34, TX-51, TX-52 single lines', () => {
     const lines: Record<string, string> = {
       'TX-01': TEXT.NAME,
       'TX-15': TEXT.INTRO_SHOT,
@@ -35,10 +35,6 @@ describe('TX the text matches specs/05-text.md', () => {
       'TX-19': TEXT.CREDITS,
       'TX-20': TEXT.MUSIC_ON,
       'TX-21': TEXT.MUSIC_OFF,
-      'TX-22': TEXT.PICTURE_HINT,
-      'TX-24': TEXT.PICTURE_INTRO_SHOT,
-      'TX-25': TEXT.PICTURE_OUTRO_SHOT,
-      'TX-27': TEXT.PICTURE_NAME,
       'TX-28': TEXT.BACK,
       'TX-29': TEXT.FINAL_1_SHOT,
       'TX-31': TEXT.FINAL_2_SHOT,
@@ -53,11 +49,9 @@ describe('TX the text matches specs/05-text.md', () => {
     expect(quoted('TX-53')).toEqual([...TEXT.TITLE])
   })
 
-  it('TX-16, TX-23, TX-26, TX-30, TX-32 title cards, TX-33 the credits roll', () => {
+  it('TX-16, TX-30, TX-32 title cards, TX-33 the credits roll', () => {
     const blocks: Record<string, readonly string[]> = {
       'TX-16': TEXT.INTRO_CARD,
-      'TX-23': TEXT.PICTURE_INTRO_CARD,
-      'TX-26': TEXT.PICTURE_OUTRO_CARD,
       'TX-30': TEXT.FINAL_1_CARD,
       'TX-32': TEXT.FINAL_2_CARD,
       'TX-33': TEXT.CREDITS_ROLL,

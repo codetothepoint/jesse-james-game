@@ -7,7 +7,7 @@ Each level has one file, `Fnn-level-short-name.md`, made from the [level templat
 | ID | Feature | Pass | Status |
 |---|---|---|---|
 | [F01](F01-title.md) | Title screen | P01 | Withdrawn (P02): replaced by F12 and F13 |
-| [F02](F02-picture-level.md) | The picture level: tilt, arm, nudge, winning; a stand-in with placeholder intro and outro from P02 | P01, P02 | Draft |
+| [F02](F02-picture-level.md) | The picture level: tilt, arm, nudge, winning; a stand-in with placeholder intro and outro from P02 | P01, P02, P04 | Withdrawn (taken out 2026-12-13) |
 | [F03](F03-cards.md) | Cut scenes and title cards: shots, timing, skipping | P01, P02 | Draft |
 | [F04](F04-ending.md) | Ending: the final cut scenes and the credits | P01, P02 | Draft |
 | [F05](F05-level-blue-cut.md) | Level LV-02, Blue Cut: stack the ties so Jesse can stop the train; its intro and outro | P04 | Draft (P04) |

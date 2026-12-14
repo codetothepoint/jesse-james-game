@@ -41,14 +41,14 @@ From the level picker, the stakeout plays whole on the phone: Bob inches forward
 
 On Android and iPhone, held sideways, at `https://codetothepoint.github.io/jesse-james-game/`:
 
-1. Tap LEVELS. The picker lists "The stakeout" first, then the stand-in picture level. Tap "The stakeout".
+1. Tap LEVELS. The picker lists "The stakeout" (the only level since P04-W12). Tap it.
 2. The intro: the woods from behind Bob, Frank crouched far off at the edge of the cut. Bob inches forward; Frank shifts. Tap after half a second to skip to the next shot.
 3. Bob's card: his portrait and his two lines. Tap to move on, or wait.
 4. The map from above, with the objective card over it. Swipe once: the card closes and Bob stays.
 5. Swipe up, down, left and right: Bob steps one square each time. Swipe into a rock, bush or tree: he turns and stays.
 6. Step on a twig: a snap, the twig breaks, Frank shifts, and Bob's first phrase rises over him, with a low buzz. Snap more twigs: the phrases go round in order. Each step shuffles through leaves; the woods and the level's own piece play throughout.
 7. Come within two squares of Frank: everything stops, and a second later the outro plays: Frank turns, then his card, Bob's card and Frank's last card.
-8. Play goes straight on to the stand-in picture level's intro. Tap START on the menu: the stakeout plays first.
+8. Play goes straight on to the final cut scenes and the credits. Tap START on the menu: the stakeout plays first.
 
 ## Spec scope
 
@@ -143,6 +143,14 @@ The owner: "let's make the steam from the train slowly billow out on a loop so t
 - **Read:** AR-32.
 - **Deliverables:** the steam cut from the scene by `build-art.py`; its slow ripple in the main menu; a unit test.
 - **Covers:** AR-32.
+
+### P04-W12 The stand-in picture level taken out
+
+The owner (2026-12-13): "remove the place holder picture frame level".
+
+- **Read:** F02, FL-22, F13-R8, F13-R10.
+- **Deliverables:** the stand-in level, its screen, its words and its drawing gone from the app; the stakeout's outro goes straight on to the final cut scenes; tests that played through the stand-in play through the stakeout instead.
+- **Covers:** F02, FL-22, FL-23, F13-R8, F13-R10, F13-AC7, TX-22 to TX-27, AR-15.
 
 ## Review
 

@@ -60,8 +60,7 @@ export async function toMenu(page: Page): Promise<void> {
   await tapPastGuard(page, 1, 1) // the intro's title card: the main menu opens
 }
 
-// The centres of the menu's buttons (F13-R2) and the picker's levels (F13-R8): the stakeout
-// first, the stand-in picture level second.
+// The centres of the menu's buttons (F13-R2) and the picker's one level, the stakeout (F13-R8).
 export const BUTTON = {
   start: { x: 62, y: 60 },
   levels: { x: 62, y: 78 },
@@ -69,7 +68,6 @@ export const BUTTON = {
   music: { x: 62, y: 114 },
   resume: { x: 62, y: 56 },
   firstLevel: { x: 160, y: 50 },
-  secondLevel: { x: 160, y: 76 },
   back: { x: 40, y: 18 },
 } as const
 
@@ -77,13 +75,6 @@ export const BUTTON = {
 export async function startLevel(page: Page): Promise<void> {
   await toMenu(page)
   await tapPastGuard(page, BUTTON.start.x, BUTTON.start.y)
-}
-
-// From the intro, through the menu and the picker, into the stand-in picture level's intro.
-export async function startPictureLevel(page: Page): Promise<void> {
-  await toMenu(page)
-  await tapPastGuard(page, BUTTON.levels.x, BUTTON.levels.y)
-  await tapPastGuard(page, BUTTON.secondLevel.x, BUTTON.secondLevel.y)
 }
 
 // The main menu as the game draws it (F13-R1, AR-32), and points on it that no button covers:

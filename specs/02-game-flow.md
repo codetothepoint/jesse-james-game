@@ -30,7 +30,7 @@ Intro --> Main menu --start--> L1 intro > L1 > L1 outro > L2 intro > L2 > ... > 
 | FL-19 | **Runs of cut scenes.** Where several cut scenes come in a row, a tap moves to the next one, never past the whole run. | P02 |
 | FL-20 | **The picker grows.** Each pass that adds a level adds it to the level picker in its place in the order (FL-15). | One level per pass |
 | FL-21 | **Music.** Every level, and the cut scenes around it, has its own original 8-bit music, and one main theme runs through all of it ([04-audio.md](04-audio.md) AU-11, AU-12). | P03 and each level |
-| FL-22 | **The final level.** The picture level ([F02](features/F02-picture-level.md)) is the last level. Now in question: the telegraph comes after it in the film ([OQ-16](open-questions.md)). | P02 |
+| FL-22 | **The final level.** The last built level in game order (FL-15) is the last level, and the final cut scenes follow it (FL-17). The stand-in picture level ([F02](features/F02-picture-level.md)) was last until the owner had it taken out on 2026-12-13: "remove the place holder picture frame level". Which level ends the finished game is open ([OQ-16](open-questions.md)). | P02; P04-W12 |
 | FL-23 | **Straight on.** Finishing a level goes on to its outro and then straight into the next level's intro, wherever play started; after the last level come the final cut scenes (FL-17) ([OQ-10](open-questions.md), answered). | P02 |
 
 ## Levels
@@ -46,15 +46,15 @@ The game's levels, in game order (FL-15). A level gets a row here when the owner
 | LV-06 | Ed Miller's shack (the fifth level) | Jesse looks around Ed Miller's cluttered shack while Ed, pale with fear, tidies; Jesse offers to take him to town for dinner | [F08](features/F08-level-ed-miller.md) | Its own level pass, after P03 | Picked 2026-12-06; intro undecided ([OQ-13](open-questions.md)) |
 | LV-07 | The frozen lake (the sixth level; order to confirm) | Jesse fires into a frozen lake; the player is the fish beneath | [F09](features/F09-level-frozen-lake.md) | Its own level pass, after P03 | Picked 2026-12-06; intro and outro undecided ([OQ-14](open-questions.md)) |
 | LV-08 | The shoe box (the seventh level; order to confirm) | Bob Ford's box of Jesse James keepsakes, hidden under his bed | [F10](features/F10-level-shoe-box.md) | Its own level pass, after P03 | Picked 2026-12-06; intro and outro undecided ([OQ-14](open-questions.md)) |
-| LV-01 | Straightening the picture | Jesse straightens a picture while Robert Ford, reflected in its glass, aims at his back | [F02](features/F02-picture-level.md) | P01; a stand-in from P02; its real version in its own level pass | Built as a stand-in, with placeholder intro and outro (the owner, 2026-12-06: "just a placeholder"). The only level in the picker until the level passes |
+| LV-01 | Straightening the picture | Jesse straightens a picture while Robert Ford, reflected in its glass, aims at his back | [F02](features/F02-picture-level.md) | P01; a stand-in from P02; taken out in P04-W12 | Taken out 2026-12-13 (the owner: "remove the place holder picture frame level"); not in the picker. Its real version, if it comes back, in its own level pass |
 | LV-09 | The telegraph (after the picture level; order to confirm) | After the assassination, the news that Jesse is dead goes out by telegraph; the player is the operator | [F11](features/F11-level-telegraph.md) | Its own level pass, after P03 | Picked 2026-12-06; place and cut scenes undecided ([OQ-16](open-questions.md)) |
 
 ## Built so far
 
-The flow the game has from P02: the frame, with the stand-in picture level as its one level. From P04 the stakeout (LV-03) comes first, so START plays the stakeout's intro and the stakeout's outro goes straight on to the picture level's intro (FL-20, FL-23). FL-11 to FL-13, FL-17 to FL-19, FL-22 and FL-23 above are built; the moves below fill in the rest. Every screen is a placeholder ([P02](passes/P02-game-frame.md), Plumbing only).
+The flow the game has from P02: the frame, with one level. From P04 that level is the stakeout (LV-03): START plays its intro, and its outro goes straight on to the final cut scenes (FL-22, FL-23). The stand-in picture level was the one level from P02 and came after the stakeout until P04-W12 took it out. FL-11 to FL-13, FL-17 to FL-19, FL-22 and FL-23 above are built; the moves below fill in the rest. Every screen is a placeholder ([P02](passes/P02-game-frame.md), Plumbing only).
 
 ```
-Intro --> Main menu --START NEW GAME--> Picture intro > Picture level > Picture outro > Final cut scenes > Credits --tap--> Main menu
+Intro --> Main menu --START NEW GAME--> Stakeout intro > Stakeout > Stakeout outro > Final cut scenes > Credits --tap--> Main menu
             |  ^  |                 ^
             |  |  +--LEVELS--> Level picker --pick--+
             |  |                    |
@@ -71,7 +71,7 @@ Any screen of play --MENU--> Main menu --RESUME--> back where it was (FL-28, FL-
 | FL-26 | Level picker | Main menu | BACK is tapped | [F13](features/F13-main-menu.md) |
 | FL-28 | Any screen of play: a cut scene, a title card, a level | Main menu | MENU, top left, is tapped past the guard. The game is paused where it was (except in the intro) | [F13](features/F13-main-menu.md) F13-R10, F13-R11 |
 | FL-29 | Main menu | The paused screen, as it was | RESUME, shown only while a game is paused, is tapped. START NEW GAME, or a level from the picker, drops the pause instead | [F13](features/F13-main-menu.md) F13-R12 |
-| FL-27 | Main menu, level picker, a level | – | A tap in a screen's first 0.5 s is ignored, as on a card (FL-18), so the tap that ended the screen before cannot press a button or send the arm (added in P02's review) | [F13](features/F13-main-menu.md), [F02](features/F02-picture-level.md) |
+| FL-27 | Main menu, level picker, a level | – | A tap in a screen's first 0.5 s is ignored, as on a card (FL-18), so the tap that ended the screen before cannot press a button or play a move (added in P02's review) | [F13](features/F13-main-menu.md) |
 
 - **FL-01 to FL-10** Withdrawn in P02: the P01 flow (title, picture level, monologue cards, the cut, win card, credits, title).
-- Every start of a level, from START or the picker, is a fresh level: a new starting tilt and a new winning nudge ([F02](features/F02-picture-level.md)).
+- Every start of a level, from START or the picker, is a fresh level ([F06](features/F06-level-stakeout.md) F06-R16 for the stakeout).

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { SCREEN } from '../../src/app.ts'
-import { BLACK, GREY } from '../../src/game/colors.ts'
+import { BLACK, CARD_DARK_TEAL, GREY } from '../../src/game/colors.ts'
 import {
   BUTTON,
   expectMenu,
@@ -13,7 +13,7 @@ import {
 } from './helpers.ts'
 
 // Pass 2, W4 (specs/passes/P02-game-frame.md): the frame in a real browser held sideways: the intro
-// to the menu, the music toggle remembered across a reload, the picker into the stand-in level, and
+// to the menu, the music toggle remembered across a reload, the picker into the stakeout, and
 // the screen held upright.
 
 // The music button's pixels (F13-R2: its box's top-left is (6, 106)), left of the moving steam (AR-32).
@@ -60,26 +60,25 @@ test('A-01 F13-AC4 F13-R6 music off is remembered after a reload', async ({ page
   expect(await page.evaluate(() => localStorage.getItem('jjg-music'))).toBe('on')
 })
 
-test('FL-13 F13-AC6 the picker opens the stand-in level, its second, from its intro', async ({
+test('FL-13 F13-AC6 the picker lists the stakeout alone and opens it from its intro', async ({
   page,
 }) => {
   await openPaused(page)
   await toMenu(page)
   await tapPastGuard(page, BUTTON.levels.x, BUTTON.levels.y)
   await page.clock.runFor(100)
-  // F13-R8: BACK's outline at (8, 8) and the levels' at (60, 40) and (60, 66).
+  // F13-R8: BACK's outline at (8, 8), the one level's at (60, 40), and no second level (P04-W12).
   expect(await pixelAt(page, 8, 18)).toEqual([...GREY])
   expect(await pixelAt(page, 60, 50)).toEqual([...GREY])
-  expect(await pixelAt(page, 60, 76)).toEqual([...GREY])
-  await tapPastGuard(page, BUTTON.secondLevel.x, BUTTON.secondLevel.y)
+  expect(await pixelAt(page, 60, 76)).toEqual([...BLACK])
+  await tapPastGuard(page, BUTTON.firstLevel.x, BUTTON.firstLevel.y)
   await page.clock.runFor(100)
-  expect(await pixelAt(page, 8, 90)).toEqual([...GREY]) // F02-R16: the intro's title card (AR-16)
+  expect(await isMenu(page)).toBe(false)
+  // F06-R8, F06-R9: the stakeout scene, then Bob's title card in dark teal.
+  expect(await pixelAt(page, 4, 4)).not.toEqual([...CARD_DARK_TEAL])
   await tapPastGuard(page, 1, 1)
-  await tapPastGuard(page, 1, 1)
-  await page.clock.runFor(100)
-  // AR-15: the stand-in level, with the white nail at (160, 30).
-  expect(await pixelAt(page, 160, 30)).toEqual([255, 255, 255])
-  expect(await pixelAt(page, 8, 90)).toEqual([...BLACK])
+  await page.clock.runFor(700)
+  expect(await pixelAt(page, 4, 4)).toEqual([...CARD_DARK_TEAL])
 })
 
 test('A-02 held upright, the landscape screen fills the phone width, letterboxed, and plays on', async ({

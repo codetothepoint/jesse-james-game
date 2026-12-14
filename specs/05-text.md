@@ -36,10 +36,12 @@ Apart from the game's name (TX-01, the owner's), every word below is a **placeho
 - **TX-19** `CREDITS`
 - **TX-20** `MUSIC: ON`
 - **TX-21** `MUSIC: OFF`
-- **TX-27** The stand-in picture level's button: `The picture (stand-in)`
+- **TX-27** Withdrawn (P04-W12): the stand-in picture level's button, `The picture (stand-in)`.
 - **TX-28** `BACK`
 
 ## The stand-in picture level ([F02](features/F02-picture-level.md))
+
+TX-22 to TX-26 are withdrawn (P04-W12): the owner had the stand-in taken out on 2026-12-13, "remove the place holder picture frame level". Kept as the record.
 
 - **TX-22** Hint: `Tap the picture to level it`
 - **TX-23** Intro title card:

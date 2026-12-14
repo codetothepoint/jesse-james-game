@@ -10,19 +10,14 @@ import {
   FRANK_OUTRO_CARD,
   INTRO_CARD,
   INTRO_SHOT,
-  PICTURE_INTRO_CARD,
-  PICTURE_INTRO_SHOT,
-  PICTURE_NAME,
-  PICTURE_OUTRO_CARD,
-  PICTURE_OUTRO_SHOT,
   STAKEOUT_NAME,
 } from './text.ts'
 
 // specs/02-game-flow.md: the built levels in game order (FL-13, FL-15, FL-22), each with its
 // intro and outro cut scene, and the cut scenes around them. From P04 the stakeout comes first
-// (F13); the stand-in picture level stays after it until its own pass.
+// (F13); the stand-in picture level was taken out in P04-W12 (FL-22).
 
-export type LevelKind = 'stakeout' | 'picture'
+export type LevelKind = 'stakeout'
 
 export interface LevelEntry {
   readonly kind: LevelKind
@@ -42,12 +37,6 @@ export const LEVEL_LIST: readonly LevelEntry[] = [
       title(BOB_OUTRO_CARD, 'bob'),
       title(FRANK_LAST_CARD, 'frank'),
     ],
-  },
-  {
-    kind: 'picture',
-    name: PICTURE_NAME, // TX-27
-    intro: [card(PICTURE_INTRO_CARD), animated(PICTURE_INTRO_SHOT)], // F02-R16
-    outro: [animated(PICTURE_OUTRO_SHOT), card(PICTURE_OUTRO_CARD)], // F02-R17
   },
 ]
 

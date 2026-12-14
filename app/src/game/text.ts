@@ -17,15 +17,7 @@ export const LEVELS = 'LEVELS' // TX-18
 export const CREDITS = 'CREDITS' // TX-19
 export const MUSIC_ON = 'MUSIC: ON' // TX-20
 export const MUSIC_OFF = 'MUSIC: OFF' // TX-21
-export const PICTURE_NAME = 'The picture (stand-in)' // TX-27
 export const BACK = 'BACK' // TX-28
-
-// The stand-in picture level and its cut scenes (F02)
-export const PICTURE_HINT = 'Tap the picture to level it' // TX-22
-export const PICTURE_INTRO_CARD = ['The picture', '', 'Intro card (placeholder)'] as const // TX-23
-export const PICTURE_INTRO_SHOT = 'Picture intro: animation (placeholder)' // TX-24
-export const PICTURE_OUTRO_SHOT = 'Picture outro: animation (placeholder)' // TX-25
-export const PICTURE_OUTRO_CARD = ['The picture', '', 'Outro card (placeholder)'] as const // TX-26
 
 // The final cut scenes and the credits (F04)
 export const FINAL_1_SHOT = 'Final scene 1: animation (placeholder)' // TX-29

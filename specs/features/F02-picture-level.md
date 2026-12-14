@@ -1,12 +1,14 @@
 # F02 Picture level
 
-Status: Draft (P01; a stand-in from P02)
+Status: Withdrawn (taken out of the game in P04-W12, 2026-12-13)
 
 ## Purpose
 
 The last level (FL-22): a crooked picture. The player taps it to straighten it; it overshoots, again and again; in the end it hangs true.
 
 **A stand-in from P02.** The owner (2026-12-06): "For now, the reference level (leveling the painting) is just a placeholder." P02 keeps the level's rules so the frame has a level to play through, and draws it in placeholder shapes (AR-15). Its real look, Robert Ford in the glass, its cards and its cut scenes come in its own [level pass](../passes/README.md#a-level-pass).
+
+**Taken out (2026-12-13).** The owner: "remove the place holder picture frame level". The stand-in, its words (TX-22 to TX-27) and its look (AR-15) left the game in [P04-W12](../passes/P04-level-stakeout.md#p04-w12-the-stand-in-picture-level-taken-out). This file stays as the record of the level's rules, for its own level pass if it comes back (LV-01). F02-R16 to F02-R18, the cut scenes round a level, are what every level does: FL-23 and each level's feature say it for their own level.
 
 ## Requirements
 

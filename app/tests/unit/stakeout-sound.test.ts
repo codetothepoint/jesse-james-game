@@ -153,12 +153,17 @@ describe('F06-R18 the level sound in the flow', () => {
     expect(game.music()).toEqual(cue)
     expect(game.bed()).toEqual(bed)
     skipRun(game)
-    expect(game.runKind).toBe('level-intro')
-    expect(LEVEL_LIST[game.levelIndex]?.kind).toBe('picture')
+    // FL-22: the stakeout is the last level, so the final cut scenes follow, with their piece.
+    expect(game.runKind).toBe('final')
+    expect(game.music().piece).toBe('credits') // AU-06
+    expect(game.bed().piece).toBeNull()
+    for (let i = 0; i < 60 * 300 && game.screen !== 'credits'; i += 1) game.update(1 / 60)
+    game.update(1)
+    game.tap(1, 1)
+    expect(game.screen).toBe('menu')
     const after = game.music()
     expect(after.piece).toBe('frame')
     expect(after.take).toBeGreaterThan(frameBefore.take) // AU-14: from its beginning
-    expect(game.bed().piece).toBeNull()
   })
 
   it('F06-AC12 with the music off, the woods still play and no piece does', () => {

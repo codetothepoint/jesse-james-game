@@ -5,13 +5,11 @@ import { ENDING_VOLUME, FRAME_VOLUME, Game } from '../../src/game/flow.ts'
 import { INTRO, LEVEL_LIST } from '../../src/game/levels.ts'
 import { levelButton, MENU_BUTTONS, type MenuButton } from '../../src/game/menu.ts'
 import { GUARD } from '../../src/game/shots.ts'
-import { placement } from '../../src/game/stand-in.ts'
 import { loadMusicOn, MUSIC_KEY, saveMusicOn } from '../../src/platform/storage.ts'
 
 // P02-W3: the music each screen asks for, and the menu's music toggle (specs/04-audio.md,
 // specs/06-architecture.md A-01, F13-R5, F13-R6).
 
-const STEP = 1 / 60
 const press = (game: Game, button: MenuButton): void => {
   const b = MENU_BUTTONS[button]
   game.tap(b.x + b.w / 2, b.y + b.h / 2)
@@ -29,19 +27,22 @@ function skipRun(game: Game): void {
     game.tap(1, 1)
   }
 }
-function winLevel(game: Game): void {
-  for (let i = 0; i < 30 && !game.level.won; i += 1) {
-    const p = placement(game.level.tilt)
-    game.tap(p.cx, p.cy)
-    for (let t = 0; t < 3 && !game.level.won; t += STEP) game.update(STEP)
-  }
-  for (let i = 0; i < 600 && game.screen === 'level'; i += 1) game.update(STEP)
+// Starts the stakeout from the picker and has its objective met, so its outro comes next.
+function intoStakeoutOutro(game: Game): void {
+  press(game, 'levels')
+  game.update(GUARD)
+  const b = levelButton(0)
+  game.tap(b.x + 1, b.y + 1)
+  skipRun(game)
+  expect(game.screen).toBe('stakeout')
+  game.stakeout.metAt = 0
+  game.update(1.5)
+  expect(game.runKind).toBe('level-outro')
 }
-const PICTURE = LEVEL_LIST.findIndex((l) => l.kind === 'picture')
 const frame = (take: number) => ({ piece: 'frame', volume: FRAME_VOLUME, loop: true, take })
 
 describe('AU-04 AU-14 Dust on the Frame runs through the frame without starting over', () => {
-  it('AU-04 AU-05 AU-14 intro, menu, picker, level cut scenes and level share one take', () => {
+  it('AU-04 AU-05 AU-14 intro, menu and picker share one take', () => {
     const game = new Game(seeded(1))
     expect([FRAME_VOLUME, ENDING_VOLUME]).toEqual([0.9, 0.95]) // AU-05
     const cue = game.music()
@@ -52,14 +53,6 @@ describe('AU-04 AU-14 Dust on the Frame runs through the frame without starting 
     press(game, 'levels')
     seen.push(game.music())
     game.update(GUARD)
-    const b = levelButton(PICTURE)
-    game.tap(b.x + 1, b.y + 1)
-    seen.push(game.music())
-    skipRun(game)
-    expect(game.screen).toBe('level')
-    seen.push(game.music())
-    winLevel(game)
-    expect(game.runKind).toBe('level-outro')
     seen.push(game.music())
     for (const c of seen) expect(c).toEqual(cue)
   })
@@ -70,12 +63,7 @@ describe('AU-06 AU-09 The Picture Hangs True', () => {
     const game = new Game(seeded(2))
     const before = game.music().take
     toMenu(game)
-    press(game, 'levels')
-    game.update(GUARD)
-    const b = levelButton(PICTURE)
-    game.tap(b.x + 1, b.y + 1)
-    skipRun(game)
-    winLevel(game)
+    intoStakeoutOutro(game)
     skipRun(game) // the outro
     expect(game.runKind).toBe('final')
     const ending = game.music()

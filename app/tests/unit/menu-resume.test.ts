@@ -24,7 +24,6 @@ import { CARD_FONT } from '../../src/game/fonts.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
 import { GUARD } from '../../src/game/shots.ts'
 import { STEP_TIME } from '../../src/game/stakeout.ts'
-import { placement } from '../../src/game/stand-in.ts'
 import { STEPS } from '../../src/game/swipe.ts'
 import { MENU, RESUME, START } from '../../src/game/text.ts'
 import { pathTo } from './stakeout-way.ts'
@@ -182,9 +181,9 @@ describe('F13-R10 to F13-R13 MENU, RESUME, START NEW GAME', () => {
     tapBox(game, RESUME_MENU_BUTTONS.levels) // the pause stays through the picker
     expect(game.canResume).toBe(true)
     game.update(GUARD)
-    const picture = LEVEL_LIST.findIndex((l) => l.kind === 'picture')
-    tapBox(game, levelButton(picture))
-    expect(game.levelIndex).toBe(picture)
+    tapBox(game, levelButton(0))
+    expect(game.runKind).toBe('level-intro')
+    expect(game.levelIndex).toBe(0)
     expect(game.canResume).toBe(false)
   })
 
@@ -213,18 +212,13 @@ describe('F13-R10 to F13-R13 MENU, RESUME, START NEW GAME', () => {
     const game = new Game(seeded(6))
     toMenu(game)
     const last = LEVEL_LIST.length - 1
-    expect(LEVEL_LIST[last]?.kind).toBe('picture')
+    expect(LEVEL_LIST[last]?.kind).toBe('stakeout') // FL-22, P04-W12
     tapBox(game, MENU_BUTTONS.levels)
     game.update(GUARD)
     tapBox(game, levelButton(last))
     skipRun(game)
-    expect(game.screen).toBe('level')
-    game.update(GUARD)
-    for (let i = 0; i < 30 && !game.level.won; i += 1) {
-      const p = placement(game.level.tilt)
-      game.tap(p.cx, p.cy)
-      for (let t = 0; t < 3 && !game.level.won; t += STEP) game.update(STEP)
-    }
+    expect(game.screen).toBe('stakeout')
+    game.stakeout.metAt = 0 // the objective met: the outro is due
     for (let i = 0; i < 60 * 120 && game.runKind !== 'final'; i += 1) game.update(STEP)
     expect(game.runKind).toBe('final')
     const ending = game.music()

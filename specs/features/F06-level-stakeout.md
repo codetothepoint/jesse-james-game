@@ -82,7 +82,7 @@ Row 0 is the top. `=` the edge of the cut, `.` open ground, `R` a rock, `B` a bu
 
 The owner first said (2026-12-13) "We can work on the music later", then the same evening left it to us: "I'll leave it to you to pick a mood appropriate sound track. You also pick the sound effects to go along with the action - twigs snapping, shuffling through the space, and some light ambient sounds. A subtle buzzing when one of the thought bubbles shows indicating we are in Bob's mind."
 
-- **F06-R18** **The level's sound.** From the start of the intro cut scenes to the end of the outro, the stakeout's own piece, *Brush and Rail*, plays and loops (AU-16), from its beginning each time the level is entered, while the music toggle is on. Under it, the woods loop (AU-17), toggle or not. A step begins with a shuffle (AU-18); a snap (AU-15) comes with the buzz of Bob's mind (AU-19). When the outro ends, *Dust on the Frame* comes back from its beginning (AU-14).
+- **F06-R18** **The level's sound.** From the start of the intro cut scenes to the end of the outro, the stakeout's own piece, *Brush and Rail*, plays and loops (AU-16), from its beginning each time the level is entered, while the music toggle is on. Under it, the woods loop (AU-17), toggle or not. A step begins with a shuffle (AU-18); a snap (AU-15) comes with the buzz of Bob's mind (AU-19). When the outro ends, *Dust on the Frame* comes back from its beginning (AU-14); while the stakeout is the last level (FL-22, since P04-W12), the final cut scenes follow it and *The Picture Hangs True* starts with them instead (AU-06), and *Dust on the Frame* comes back from its beginning after that piece.
 
 ## Acceptance criteria
 
@@ -96,7 +96,7 @@ The owner first said (2026-12-13) "We can work on the music later", then the sam
 - **F06-AC8** Given nine snaps, then the bubbles show TX-39 to TX-44, TX-49, TX-50 and then TX-39 again, and Frank's figure has moved right, left, right, left, right, left, right, left, right.
 - **F06-AC9** Given a touch that moves 7 game pixels, then it is a tap; given one that moves 8 or more, it is a swipe in the direction of its larger movement.
 - **F06-AC11** Given another layout that the level can use, such as a 5 x 6 map, then it is centred on the screen and Bob can walk it to its end; given one that breaks a rule of F06-R17, then the game names what is wrong and does not start.
-- **F06-AC12** Given the stakeout is entered, with the music on, then *Brush and Rail* plays from its beginning through the intro, the level and the outro, and the woods loop under it; with the music off, the woods still play and no piece does; after the outro, *Dust on the Frame* plays from its beginning.
+- **F06-AC12** Given the stakeout is entered, with the music on, then *Brush and Rail* plays from its beginning through the intro, the level and the outro, and the woods loop under it; with the music off, the woods still play and no piece does; after the outro, *Dust on the Frame* plays from its beginning, or, while the stakeout is the last level, *The Picture Hangs True* with the final cut scenes, then *Dust on the Frame* from its beginning back on the menu.
 - **F06-AC13** Given Bob begins a step, then a shuffle sounds; given a swipe into a rock, then none does; given a snap, then the buzz sounds with it.
 - **F06-AC10** Given a swipe during a step, then Bob takes it as soon as the step ends; given two, only the second is taken.
 
