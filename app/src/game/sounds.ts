@@ -27,10 +27,10 @@ export const STEP: Score = {
   fadeOut: 0,
 }
 
-// AU-19: Bob's mind: two square waves a hair apart (110 Hz and 111.2 Hz), beating slowly, for the
+// AU-19: Bob's mind: two square waves a hair apart (220 Hz and 221.6 Hz), beating slowly, for the
 // bubble's 2.5 s.
 const A2 = 45
-export const BUZZ_HZ = [110, 111.2] as const
+export const BUZZ_HZ = [220, 221.6] as const
 export const BUZZ: Score = {
   events: BUZZ_HZ.map((hz) => ({
     voice: 'buzz' as const,
@@ -76,7 +76,7 @@ export const WOODS: Score = { events: woods(), length: WOODS_LOOP, fadeIn: 0, fa
 export const WOODS_VOLUME = 0.2 // AU-17
 
 // AU-15, AU-18, AU-19
-export const SOUND_VOLUME: Readonly<Record<Sound, number>> = { snap: 0.8, step: 0.25, buzz: 0.25 }
+export const SOUND_VOLUME: Readonly<Record<Sound, number>> = { snap: 0.8, step: 0.25, buzz: 0.5 }
 
 export function renderSounds(rate: number): Record<Sound, Float32Array> {
   return {

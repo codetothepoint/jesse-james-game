@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { seeded } from '../../src/engine/random.ts'
 import { midiToHz, PEAK, renderScore } from '../../src/engine/synth.ts'
-import { FRAME_VOLUME, Game, STAKEOUT_VOLUME } from '../../src/game/flow.ts'
+import { DIP_TO, FRAME_VOLUME, Game, STAKEOUT_VOLUME } from '../../src/game/flow.ts'
 import { INTRO, LEVEL_LIST } from '../../src/game/levels.ts'
 import { MENU_BUTTONS, type MenuButton } from '../../src/game/menu.ts'
 import { PROGRESSION } from '../../src/game/music/brush-and-rail.ts'
@@ -113,7 +113,7 @@ describe('AU-15 AU-17 AU-18 AU-19 the stakeout sounds', () => {
     expect(STEP.length).toBeCloseTo(0.2)
   })
 
-  it('AU-19 the buzz: two square waves at 110 and 111.2 Hz, 2.5 s, the bubble time', () => {
+  it('AU-19 the buzz: two square waves at 220 and 221.6 Hz, 2.5 s, the bubble time', () => {
     expect(BUZZ.events.map((e) => e.voice)).toEqual(['buzz', 'buzz'])
     expect(BUZZ.events.map((e) => midiToHz(e.note))).toEqual([
       expect.closeTo(BUZZ_HZ[0], 3),
@@ -123,7 +123,7 @@ describe('AU-15 AU-17 AU-18 AU-19 the stakeout sounds', () => {
   })
 
   it('AU-15 AU-18 AU-19 their volumes; each renders to its length', () => {
-    expect(SOUND_VOLUME).toEqual({ snap: 0.8, step: 0.25, buzz: 0.25 })
+    expect(SOUND_VOLUME).toEqual({ snap: 0.8, step: 0.25, buzz: 0.5 })
     const sounds = renderSounds(RATE)
     expect(sounds.step.length).toBe(Math.floor(0.2 * RATE))
     expect(sounds.buzz.length).toBe(Math.floor(2.5 * RATE))
@@ -187,5 +187,26 @@ describe('F06-R18 the level sound in the flow', () => {
     expect(game.takeSounds()).toEqual([])
     swipe(game, 0, -40) // onto the twig
     expect(game.takeSounds()).toEqual(['step', 'snap', 'buzz'])
+  })
+
+  it('AU-20 the music ramps down to 35% as the buzz swells in, holds, and comes back', () => {
+    const game = new Game(seeded(5))
+    toMenu(game)
+    intoPlay(game)
+    game.stakeout = new Stakeout(SMALL)
+    game.stakeout.update(GUARD)
+    game.stakeout.closeObjective()
+    expect(game.music().volume).toBeCloseTo(STAKEOUT_VOLUME)
+    swipe(game, 0, -40)
+    swipe(game, 0, -40) // onto the twig: the snap and the buzz, part way through the step
+    expect(game.takeSounds()).toContain('buzz')
+    const at = (seconds: number): number => {
+      for (let t = 0; t < seconds - 1e-9; t += 1 / 60) game.update(1 / 60)
+      return game.music().volume
+    }
+    expect(at(1)).toBeCloseTo(STAKEOUT_VOLUME * DIP_TO, 3) // down by now, held
+    expect(game.bed().volume).toBe(WOODS_VOLUME) // the woods do not dip
+    expect(at(1.5)).toBeCloseTo(STAKEOUT_VOLUME, 3) // back after the buzz's 2.5 s
+    expect(DIP_TO).toBe(0.35)
   })
 })

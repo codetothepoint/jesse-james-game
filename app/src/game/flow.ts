@@ -59,6 +59,12 @@ export const LEVEL_HOLDS = 1.4 // F02-R14: the level stays on screen, level, bef
 export const FRAME_VOLUME = 0.9
 export const ENDING_VOLUME = 0.95
 export const STAKEOUT_VOLUME = 0.7 // AU-16
+// AU-20: under the buzz the music falls to 35% of its volume over the buzz's 0.4 s swell in, holds,
+// and comes back over its 0.8 s swell away (AU-19's 2.5 s).
+export const DIP_TO = 0.35
+export const DIP_IN = 0.4
+export const DIP_OUT = 0.8
+export const DIP_HOLD_UNTIL = 2.5 - DIP_OUT
 
 export interface GameOptions {
   // F13-R6: whether music is on when the game opens (the remembered choice, A-01).
@@ -106,6 +112,8 @@ export class Game implements Scene {
   #touchOn: number | null = null
   #swallowRelease = false
   #paused: Paused | null = null
+  #buzzAge = Infinity // AU-20: seconds since the last buzz began
+  #dip = 0 // AU-20: how far the music has dipped, 0 (none) to 1 (down to DIP_TO)
 
   constructor(random: Random, options: GameOptions = {}) {
     this.#random = random
@@ -329,6 +337,7 @@ export class Game implements Scene {
 
   update(dt: number): void {
     this.since += dt
+    this.#updateDip(dt)
     switch (this.screen) {
       case 'cut':
         if (this.run.update(dt)) this.#afterRun()
@@ -347,7 +356,10 @@ export class Game implements Scene {
         return
       }
       case 'stakeout': {
-        if (this.stakeout.update(dt)) this.#sounds.push('snap', 'buzz') // F06-R4, AU-15, AU-19
+        if (this.stakeout.update(dt)) {
+          this.#sounds.push('snap', 'buzz') // F06-R4, AU-15, AU-19
+          this.#buzzAge = 0 // AU-20
+        }
         if (this.stakeout.steps > this.#stepsHeard) {
           this.#stepsHeard = this.stakeout.steps
           this.#sounds.push('step') // AU-18
@@ -361,6 +373,13 @@ export class Game implements Scene {
       case 'credits':
         return
     }
+  }
+
+  // AU-20: the dip follows the buzz, from wherever it is when a new buzz begins.
+  #updateDip(dt: number): void {
+    this.#buzzAge += dt
+    if (this.#buzzAge < DIP_HOLD_UNTIL) this.#dip = Math.min(1, this.#dip + dt / DIP_IN)
+    else this.#dip = Math.max(0, this.#dip - dt / DIP_OUT)
   }
 
   // F04-R11: the roll has stopped with its last line at y = 80.
@@ -385,7 +404,12 @@ export class Game implements Scene {
       return { piece: 'credits', volume: ENDING_VOLUME, loop: false, take: this.#endingTakes }
     // AU-16, F06-R18: the stakeout's own piece, from its intro through its outro.
     if (this.#inStakeout)
-      return { piece: 'stakeout', volume: STAKEOUT_VOLUME, loop: true, take: this.#stakeoutTakes }
+      return {
+        piece: 'stakeout',
+        volume: STAKEOUT_VOLUME * (1 - (1 - DIP_TO) * this.#dip), // AU-20
+        loop: true,
+        take: this.#stakeoutTakes,
+      }
     // AU-04, AU-14: one loop through the intro, menu, picker, levels and their cut scenes.
     return { piece: 'frame', volume: FRAME_VOLUME, loop: true, take: this.#frameTakes }
   }
