@@ -31,7 +31,7 @@ Asked in this pass, one at a time; the build goes on with what does not depend o
 - **The title card standard** ([OQ-20](../open-questions.md)): answered 2026-12-13 (F03-R14); the face is ours to pick, now the Book face (AR-21).
 - **Bob's thought bubble phrases** (TX-39 to TX-44, TX-49, TX-50): eight placeholders, which the owner will rewrite (2026-12-13).
 - **The top-down art** ([OQ-21](../open-questions.md), answered): the owner said "Yes, up to $2" of Retro Diffusion; the map is drawn from generated tiles and the figures from the locked turnarounds (AR-30).
-- **The outro's words** (TX-45 to TX-47): drafted for his review.
+- **The outro's words** (TX-45 to TX-47): drafted for his review; reviewed 2026-12-14, with "grit" for "sand" in TX-46.
 
 ## Goal
 

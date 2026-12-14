@@ -75,6 +75,6 @@ export const FRANK_OUTRO_CARD = [
   'I heard you coming clear back at the creek, boy. A hog in a corncrib makes less racket.',
 ] as const
 export const BOB_OUTRO_CARD = [
-  "I aim to ride with the James Gang, Mr. James. I've got sand, and I'm handy.",
+  "I aim to ride with the James Gang, Mr. James. I've got grit, and I'm handy.",
 ] as const
 export const FRANK_LAST_CARD = ["Git on home, boy. And don't come creeping back."] as const
