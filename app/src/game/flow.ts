@@ -16,6 +16,7 @@ import {
   menuShift,
   pickerButtonAt,
 } from './menu.ts'
+import type { Box } from './menu.ts'
 import type { PieceName } from './music/index.ts'
 import type { Scene } from './scene.ts'
 import { HEIGHT, WIDTH } from './screen.ts'
@@ -245,7 +246,7 @@ export class Game implements Scene {
     this.#touchOn = this.#shown
     this.#swallowRelease = false
     // F13-R10: MENU, past the guard (FL-27), opens the menu and does nothing else.
-    if (this.#showsMenuButton && inBox(MENU_BUTTON, x, y)) {
+    if (this.#showsMenuButton && inBox(this.menuButton(), x, y)) {
       this.#swallowRelease = true
       if (this.since >= GUARD - EPSILON) this.#pause()
       return
@@ -404,6 +405,19 @@ export class Game implements Scene {
     return this.screen === 'menu' ? 'left' : 'center'
   }
 
+  // F13-R10: the MENU button's tap area, counted from the safe area's top-left corner: with
+  // housing beside the centred screen it sits in the housing.
+  menuButton(): Box {
+    return { ...MENU_BUTTON, x: MENU_BUTTON.x - this.#side }
+  }
+
+  // A-02, F13-R10: a tap on the housing, in game pixels from the screen's top-left corner (so x
+  // is below 0 or past the screen). Only the MENU button is there to press.
+  tapHousing(x: number, y: number): void {
+    if (!this.#showsMenuButton || !inBox(this.menuButton(), x, y)) return
+    if (this.since >= GUARD - EPSILON) this.#pause() // FL-27, FL-28
+  }
+
   // A-02: the housing each side of the (centred) screen, in game pixels.
   get #side(): number {
     return Math.round(this.#housing / 2)
@@ -431,14 +445,21 @@ export class Game implements Scene {
       case 'menu':
         return Math.floor(this.since * FIRE_RATE)
       case 'map':
-        return 0
+        return this.#showsMenuButton ? 1 : 0
       default:
-        return this.#sourceKey
+        return (this.#sourceKey ^ (this.#showsMenuButton ? 0x9e3779b9 : 0)) >>> 0
     }
   }
 
   // A-02: draws the housing's picture, the screen's top-left corner at (frameX, frameY) in fb.
   drawBackdrop(fb: Framebuffer, frameX: number, frameY: number): void {
+    this.#drawHousing(fb, frameX, frameY)
+    // F13-R10, AR-33: the MENU chevron at the safe area's top-left corner, over the housing.
+    if (this.#showsMenuButton && this.backdrop() !== 'menu')
+      drawMenuButton(fb, frameX - this.#side, frameY)
+  }
+
+  #drawHousing(fb: Framebuffer, frameX: number, frameY: number): void {
     switch (this.backdrop()) {
       case 'menu':
         drawMenuBackdrop(
@@ -468,7 +489,7 @@ export class Game implements Scene {
   draw(fb: Framebuffer): void {
     this.#drawScreen(fb)
     this.#keepSource(fb)
-    if (this.#showsMenuButton) drawMenuButton(fb) // F13-R10
+    if (this.#showsMenuButton) drawMenuButton(fb, -this.#side) // F13-R10, AR-33
   }
 
   // A-02: keeps what the housing goes on with, before the MENU button is drawn on the screen.

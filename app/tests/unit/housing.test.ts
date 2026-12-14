@@ -8,7 +8,7 @@ import { Game } from '../../src/game/flow.ts'
 import { drawExtended, extendedFrom, frameKey } from '../../src/game/housing.ts'
 import { INTRO } from '../../src/game/levels.ts'
 import type { MenuButton } from '../../src/game/menu.ts'
-import { MENU_BUTTON, MENU_BUTTONS } from '../../src/game/menu.ts'
+import { drawMenuButton, MENU_BUTTON, MENU_BUTTONS } from '../../src/game/menu.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
 import { GUARD } from '../../src/game/shots.ts'
 import { TILE } from '../../src/game/stakeout.ts'
@@ -127,7 +127,10 @@ describe('A-02 the housing goes on with every screen', () => {
     expect(game.backdropStep()).toBe(held)
     skipRun(game) // through the cards into play: the field, which never moves
     window(game)
-    expect(game.backdropStep()).toBe(0)
+    const field = game.backdropStep()
+    game.update(1)
+    window(game)
+    expect(game.backdropStep()).toBe(field)
   })
 
   it('A-02: frameKey tells two pictures apart and gives one picture one key', () => {
@@ -172,6 +175,7 @@ describe('A-02 AR-20 AR-28 the stakeout shots round the screen', () => {
     const wide = new Framebuffer(WIDTH + HOUSING, HEIGHT)
     drawExtended(wide, scene, SIDE, 0, 'mirror')
     vignette(wide)
+    drawMenuButton(wide) // F13-R10: the chevron at the window's top-left corner, in the housing
     expect(frameKey(back)).toBe(frameKey(wide))
     // The screen and its housing meet with no line: the screen's vignette is the wide one's middle.
     for (let y = 0; y < HEIGHT; y += 5)
@@ -217,5 +221,57 @@ describe('A-02 AR-30 the map round the screen', () => {
     if (map.top > 0) expect(back.get(0, 0)).toEqual(CARD_BLACK)
     const bottom = map.top + map.rows * TILE
     if (bottom < HEIGHT) expect(back.get(0, HEIGHT - 1)).toEqual(CARD_BLACK)
+  })
+})
+
+// F13-R10, AR-33: on a wide phone the MENU chevron sits at the safe area's top-left corner, in the
+// housing, and a tap there opens the menu.
+describe('F13-R10 AR-33 the MENU chevron at the top-left corner', () => {
+  const onStakeout = (housing: number): Game => {
+    const game = new Game(seeded(1))
+    game.setHousing(housing)
+    toMenu(game)
+    press(game, 'start')
+    game.update(1)
+    return game
+  }
+
+  it('F13-R10: the tap area moves left by half the housing; with none it stays at (4, 4)', () => {
+    expect(onStakeout(0).menuButton()).toEqual(MENU_BUTTON)
+    expect(onStakeout(HOUSING).menuButton()).toEqual({ ...MENU_BUTTON, x: MENU_BUTTON.x - SIDE })
+  })
+
+  it('AR-33: the chevron is drawn in the housing, not on the screen', () => {
+    const game = onStakeout(HOUSING)
+    const { screen, back } = window(game)
+    const bare = new Framebuffer(WIDTH, HEIGHT)
+    game.run.draw(bare, SIDE)
+    expect(frameKey(screen)).toBe(frameKey(bare)) // nothing of it on the screen
+    const chevron = new Framebuffer(40, 30)
+    drawMenuButton(chevron)
+    for (let y = 0; y < 30; y += 1)
+      for (let x = 0; x < 40; x += 1) {
+        const c = chevron.get(x, y)
+        if (c.join() !== '0,0,0') expect(back.get(x, y)).toEqual(c)
+      }
+  })
+
+  it('F13-R10: a tap on it in the housing opens the menu; elsewhere in the housing, nothing', () => {
+    const game = onStakeout(HOUSING)
+    const b = game.menuButton()
+    game.tapHousing(b.x + b.w + 5, b.y + 5) // beside it
+    expect(game.screen).toBe('cut')
+    game.tapHousing(b.x + b.w / 2, b.y + b.h / 2)
+    expect(game.screen).toBe('menu')
+    expect(game.canResume).toBe(true)
+  })
+
+  it('F13-R10: where the chevron is not shown, a tap in the housing does nothing', () => {
+    const game = new Game(seeded(1))
+    game.setHousing(HOUSING)
+    toMenu(game)
+    const b = game.menuButton()
+    game.tapHousing(b.x + b.w / 2, b.y + b.h / 2)
+    expect(game.screen).toBe('menu')
   })
 })

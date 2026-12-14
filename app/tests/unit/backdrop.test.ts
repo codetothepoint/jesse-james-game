@@ -161,7 +161,6 @@ describe('AR-32 the fire and smoke on the main menu', () => {
 
   it('A-02 AR-32: the housing is redrawn a step at a time while the menu shows, and the screen agrees', () => {
     const game = new Game(seeded(1))
-    expect(game.backdropStep()).toBe(0)
     for (let i = 0; i < INTRO.length; i += 1) {
       game.update(GUARD)
       game.tap(1, 1)

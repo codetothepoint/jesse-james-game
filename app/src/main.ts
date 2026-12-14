@@ -10,7 +10,7 @@ import { renderSteps } from './engine/synth.ts'
 import { HEIGHT, WIDTH } from './game/screen.ts'
 import { MusicPlayer } from './platform/audio.ts'
 import { Backdrop } from './platform/backdrop.ts'
-import { fitToWindow, onGestureEnd, onRelease, onTap } from './platform/input.ts'
+import { fitToWindow, onGestureEnd, onHousingTap, onRelease, onTap } from './platform/input.ts'
 import { registerServiceWorker } from './platform/service-worker.ts'
 import { loadMusicOn, saveMusicOn } from './platform/storage.ts'
 
@@ -82,6 +82,12 @@ onTap(canvas, SCREEN, (x, y) => {
   game.tap(x, y)
   withSound(() => {
     music.unlock() // AU-07: the tap is the gesture that lets sound play
+  })
+})
+onHousingTap(canvas, SCREEN, (x, y) => {
+  game.tapHousing(x, y) // F13-R10: the MENU chevron sits in the housing on a wide phone
+  withSound(() => {
+    music.unlock()
   })
 })
 onRelease(canvas, SCREEN, (dx, dy) => {

@@ -208,6 +208,22 @@ The owner (2026-12-14): "Just to be clear, the intro, outro, and game play shoul
 - **Deliverables:** the housing round the screen goes on with every screen's picture: the map's ground field and rails during the stakeout's play, the stakeout shots mirrored under one wide vignette, and every other screen's edge colours carried out; redrawn only when that picture changes; unit tests.
 - **Covers:** A-02, AR-20.
 
+### P04-W20 The MENU chevron at the phone's top-left corner
+
+The owner (2026-12-14): "One thing we can change now is the position of the return to menu chevron. It should float to the top left instead of sitting at a fixed position."
+
+- **Read:** F13-R10, AR-33, A-02.
+- **Deliverables:** the chevron and its tap area counted from the safe area's top-left corner, so with housing beside the centred screen they sit in the housing, drawn over its picture, and a tap there opens the menu; unit tests.
+- **Covers:** F13-R10, AR-33, A-02.
+
+## Later: the owner's notes of 2026-12-14
+
+Recorded, not yet worked on. The owner (2026-12-14): "Getting better. I'm not terribly happy with how those changes turned out ... It's fine for now and we can come back to this later."
+
+- **Smearing on the left edge.** "The intro and game play of the stakeout level didn't turn out great. There is a smearing along the left edge." Likely the housing fill of P04-W19 (A-02): the stakeout shots mirrored at the screen's edges, Bob's coat reflected on the left, and the map's ground field carried on past its 400 px. A painted scene wider than 320 x 180 for the shots, and a wider map, would replace the mirror and the carried edges.
+- **The map, reimagined.** "The map needs a complete reimagining ... I might draw out a map by hand and have you work from that. But that can wait for later." The layout is data (F06-R17, `stakeout-layout.ts`), so a hand-drawn map can be worked from when it comes.
+- **Jesse's face on the menu.** "The menu background is better, but Jesse's face is way off. It looks like a zombie face!" The repaint of P04-W17 (AR-32) changed his face; a later pass repaints or restores it, from his locked portrait (CH-02).
+
 ## Review
 
 Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No break of a requirement at runtime; `check`, `check-docs` and a rebuild of the generated files all clean. Findings and what was done (P04-W6):

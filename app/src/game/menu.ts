@@ -319,13 +319,13 @@ export function drawMenuBackdrop(
 }
 
 // F13-R10, AR-33: the MENU button, drawn over a screen of play: a light grey chevron pointing
-// left with a 1 px black edge, no box and no word.
-export function drawMenuButton(fb: Framebuffer): void {
+// left with a 1 px black edge, no box and no word, moved by (ox, oy) (into the housing, A-02).
+export function drawMenuButton(fb: Framebuffer, ox = 0, oy = 0): void {
   const stroke = chevronPixels()
   for (const [x, y] of stroke)
     for (let dy = -1; dy <= 1; dy += 1)
-      for (let dx = -1; dx <= 1; dx += 1) fb.set(x + dx, y + dy, BLACK)
-  for (const [x, y] of stroke) fb.set(x, y, LIGHT)
+      for (let dx = -1; dx <= 1; dx += 1) fb.set(x + ox + dx, y + oy + dy, BLACK)
+  for (const [x, y] of stroke) fb.set(x + ox, y + oy, LIGHT)
 }
 
 export function drawPicker(fb: Framebuffer): void {

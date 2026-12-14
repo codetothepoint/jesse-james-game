@@ -46,6 +46,25 @@ export function onTap(
   })
 }
 
+// A-02, F13-R10: a touch or click on the page outside the canvas (the housing round the screen),
+// in game pixels from the canvas's top-left corner, so x or y is below 0 or past the screen.
+export function onHousingTap(
+  canvas: HTMLCanvasElement,
+  size: Size,
+  handler: (x: number, y: number) => void,
+): void {
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target === canvas) return
+    const box = canvas.getBoundingClientRect()
+    if (box.width <= 0 || box.height <= 0) return
+    event.preventDefault()
+    handler(
+      ((event.clientX - box.left) / box.width) * size.width,
+      ((event.clientY - box.top) / box.height) * size.height,
+    )
+  })
+}
+
 // Calls `handler` when a touch or click on the canvas ends, with how far it moved from where it
 // began, in game pixels (G-03: swipes). The pointer is captured, so a swipe that ends off the
 // canvas still ends. A cancelled touch reports nothing.
