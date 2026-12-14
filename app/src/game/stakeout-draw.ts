@@ -1,27 +1,28 @@
 import { drawText, wrapText } from '../engine/font.ts'
 import type { Rgb } from '../engine/color.ts'
 import type { Framebuffer } from '../engine/framebuffer.ts'
-import { type Picture, vignette } from '../engine/image.ts'
+import type { Picture } from '../engine/image.ts'
 import { MAP } from './art.ts'
 import { CARD_BLACK, CARD_WHITE } from './colors.ts'
 import { CARD_FONT } from './fonts.ts'
 import { HEIGHT, WIDTH } from './screen.ts'
 import { OBJECTIVE_TIME, type Stakeout, TILE } from './stakeout.ts'
+import { twigShape } from './stakeout-twig.ts'
 import { OBJECTIVE_CARD } from './text.ts'
 import { cardLight, drawPopupCard } from './title-card.ts'
 
 // specs/03-art-direction.md AR-30, AR-31: the stakeout's map from above in the Retro Diffusion
 // art on the scene's colours (AR-30, OQ-19), with Bob, Frank, the thought bubble and the objective
-// card.
+// card. The map has no vignette (AR-20).
 
-// Which of the ground's looks a square takes: fixed per square, so the ground never changes.
-function lookAt(col: number, row: number): number {
-  let n = (col * 374761393 + row * 668265263) | 0
+// A number fixed per square, so the map looks the same every time: `salt` picks which.
+function hashAt(col: number, row: number, salt: number): number {
+  let n = (col * 374761393 + row * 668265263 + salt * 1274126177) | 0
   n = Math.imul(n ^ (n >>> 13), 1274126177)
-  return ((n ^ (n >>> 16)) >>> 0) % MAP.ground.length
+  return (n ^ (n >>> 16)) >>> 0
 }
 
-// The flat layer: the ground, the edge and the twigs, which Bob walks over.
+// The ground under a square: the part of the one ground field under it (AR-30), or the edge.
 function drawFloor(fb: Framebuffer, col: number, row: number, game: Stakeout): void {
   const x = game.map.left + col * TILE
   const y = game.map.top + row * TILE
@@ -30,28 +31,36 @@ function drawFloor(fb: Framebuffer, col: number, row: number, game: Stakeout): v
     MAP.edge.drawAt(fb, x, y)
     return
   }
-  MAP.ground[lookAt(col, row)]?.drawAt(fb, x, y)
-  if (cell === 'twig') (game.twigWhole({ col, row }) ? MAP.twig : MAP.twigBroken).drawAt(fb, x, y)
+  MAP.field.drawPart(fb, x - MAP.field.left, y - MAP.field.top, TILE, TILE, x, y)
 }
 
-// The standing layer: rocks, bushes and trees. A tree is two squares tall, its foot in its own
-// square and its crown over the square above.
-function drawStanding(fb: Framebuffer, col: number, row: number, game: Stakeout): void {
+// A twig, each its own (stakeout-twig.ts), drawn after all the ground so none of it is covered.
+function drawTwig(fb: Framebuffer, col: number, row: number, game: Stakeout): void {
+  if (game.map.cellAt(col, row) !== 'twig') return
   const x = game.map.left + col * TILE
   const y = game.map.top + row * TILE
-  switch (game.map.cellAt(col, row)) {
-    case 'rock':
-      MAP.rock.drawAt(fb, x, y)
-      return
-    case 'bush':
-      MAP.bush.drawAt(fb, x, y)
-      return
-    case 'tree':
-      MAP.tree.drawAt(fb, x, y + TILE - MAP.tree.height)
-      return
-    default:
-      return
+  for (const p of twigShape({ col, row }, !game.twigWhole({ col, row }))) {
+    const color = MAP.twigShades[p.shade]
+    if (color) fb.set(x + p.x, y + p.y, color)
   }
+}
+
+// The standing layer: rocks, bushes and trees, each nudged up to 2 px across and 1 px up or down
+// and some mirrored, fixed per square, so they do not stand in rows. A tree is two squares tall,
+// its foot in its own square and its crown over the square above.
+export function nudgeAt(col: number, row: number): { dx: number; dy: number; mirrored: boolean } {
+  const h = hashAt(col, row, 7)
+  return { dx: (h % 5) - 2, dy: ((h >>> 3) % 3) - 1, mirrored: ((h >>> 6) & 1) === 1 }
+}
+function drawStanding(fb: Framebuffer, col: number, row: number, game: Stakeout): void {
+  const cell = game.map.cellAt(col, row)
+  const picture =
+    cell === 'rock' ? MAP.rock : cell === 'bush' ? MAP.bush : cell === 'tree' ? MAP.tree : null
+  if (!picture) return
+  const { dx, dy, mirrored } = nudgeAt(col, row)
+  const x = game.map.left + col * TILE + dx
+  const y = game.map.top + row * TILE + TILE - picture.height + dy
+  picture.drawAt(fb, x, y, mirrored)
 }
 
 // A figure standing in the square whose top-left is (x, y): centred, feet on the square's bottom.
@@ -139,6 +148,9 @@ export function drawStakeoutPlay(fb: Framebuffer, game: Stakeout): void {
   for (let row = 0; row < map.rows; row += 1) {
     for (let col = 0; col < map.cols; col += 1) drawFloor(fb, col, row, game)
   }
+  for (let row = 0; row < map.rows; row += 1) {
+    for (let col = 0; col < map.cols; col += 1) drawTwig(fb, col, row, game)
+  }
   // Row by row, top to bottom, so what is nearer the bottom of the screen stands in front. Each
   // figure is drawn after the row its feet are in.
   const bob = game.bobAt()
@@ -152,7 +164,6 @@ export function drawStakeoutPlay(fb: Framebuffer, game: Stakeout): void {
     }
     if (row === bobRow) drawFigure(fb, bobPicture, bob.x, bob.y)
   }
-  vignette(fb)
   if (game.bubble) {
     const hatTop = figureTop(bobPicture, bob.y)
     drawBubble(fb, game.bubble.phrase, bob.x, hatTop, hatTop + bobPicture.height - 1)

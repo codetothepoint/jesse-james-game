@@ -11,6 +11,6 @@ Tiles for the stakeout's map seen from above ([AR-30](../../../../specs/03-art-d
 | `twig.png`                     | A fallen stick, 16 x 16                                            | `twig.json`                      |
 | `rails.png`                    | Rails on ballast from above, 16 x 16                               | `rails.json`                     |
 
-[`scripts/build-art.py`](../../../scripts/build-art.py) puts them on the stakeout scene's colours, darkens and lightens them as AR-30 says, makes the eight looks of the ground, the edge and the snapped twig, and scales Bob and Frank down from their turnarounds; the result goes to `src/generated/art.ts`.
+[`scripts/build-art.py`](../../../scripts/build-art.py) puts them on the stakeout scene's colours, darkens and lightens them as AR-30 says, lays the two ground tiles into one continuous field of ground, makes the edge and the twig's colours, and scales Bob and Frank down from their turnarounds with an outline round each; the result goes to `src/generated/art.ts`. The game draws each twig from its own seed in those colours (`src/game/stakeout-twig.ts`).
 
 Licence: generated for this game from its own descriptions, with no reference images.

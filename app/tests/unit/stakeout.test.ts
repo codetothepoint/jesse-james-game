@@ -11,7 +11,8 @@ import {
 } from '../../src/game/stakeout.ts'
 import { STAKEOUT_LAYOUT } from '../../src/game/stakeout-layout.ts'
 import { BUBBLE_GAP, bubblePlace } from '../../src/game/stakeout-draw.ts'
-import { StakeoutMap } from '../../src/game/stakeout-map.ts'
+import { StakeoutMap, TILE } from '../../src/game/stakeout-map.ts'
+import { twigShape } from '../../src/game/stakeout-twig.ts'
 import { GUARD } from '../../src/game/shots.ts'
 import { type Direction, swipeOf } from '../../src/game/swipe.ts'
 import { BUBBLE_PHRASES } from '../../src/game/text.ts'
@@ -37,18 +38,41 @@ const walk = (s: Stakeout, dir: Direction): void => {
 }
 
 describe('F06 the stakeout', () => {
-  it('F06-AC4 F06-R11 F06-R3 the layout: its size, Frank, the start, the edge, a twig-free way', () => {
+  it('F06-AC4 F06-R11 F06-R3 the layout: its size, Frank, the start, the edge, no twig-free way', () => {
     const map = STAKEOUT_MAP
     expect([map.cols, map.rows, map.left, map.top]).toEqual([20, 11, 0, 2])
     expect(map.frank).toEqual({ col: 10, row: 1 })
     expect(map.start).toEqual({ col: 9, row: 10 })
     for (let c = 0; c < map.cols; c += 1) expect(map.cellAt(c, 0)).toBe('edge')
-    const quiet = pathTo(notTwig)
-    const shortest = pathTo(() => true)
-    expect(quiet).not.toBeNull()
-    expect(shortest).not.toBeNull()
-    // The shortest way crosses a twig, so the quiet way is longer.
-    expect((shortest as Direction[]).length).toBeLessThan((quiet as Direction[]).length)
+    // Every way to Frank crosses a twig: there is a way, but none through open ground alone.
+    expect(pathTo(() => true)).not.toBeNull()
+    expect(pathTo(notTwig)).toBeNull()
+  })
+
+  it('AR-30 every twig on the layout is drawn unlike the others, whole and snapped', () => {
+    const twigs: Square[] = []
+    STAKEOUT_LAYOUT.forEach((line, row) => {
+      ;[...line].forEach((ch, col) => {
+        if (ch === 'w') twigs.push({ col, row })
+      })
+    })
+    expect(twigs.length).toBeGreaterThan(5)
+    const looks = (broken: boolean): Set<string> =>
+      new Set(twigs.map((q) => JSON.stringify(twigShape(q, broken))))
+    expect(looks(false).size).toBe(twigs.length)
+    expect(looks(true).size).toBe(twigs.length)
+    for (const q of twigs) {
+      const whole = twigShape(q, false)
+      const snapped = twigShape(q, true)
+      expect(snapped).not.toEqual(whole)
+      // 9 to 13 px of stick, in the square but for a pixel of shadow or shoot at its side.
+      for (const p of [...whole, ...snapped]) {
+        expect(p.x).toBeGreaterThanOrEqual(-1)
+        expect(p.x).toBeLessThanOrEqual(TILE)
+        expect(p.y).toBeGreaterThanOrEqual(-1)
+        expect(p.y).toBeLessThanOrEqual(TILE)
+      }
+    }
   })
 
   it('F06-AC9 a touch under 8 px is a tap; 8 or more is a swipe along its larger movement', () => {
@@ -124,15 +148,16 @@ describe('F06 the stakeout', () => {
 
   it('F06-AC1 F06-R4 F06-R14 F06-R15 a twig snaps once: broken, Frank shifts, the next phrase', () => {
     const s = ready()
-    // Three squares left of the start is a twig, at (6, 10).
+    // Two up and two left of the start is a twig, at (7, 8).
+    walk(s, 'up')
+    walk(s, 'up')
     walk(s, 'left')
-    walk(s, 'left')
-    expect(s.bob).toEqual({ col: 7, row: 10 })
+    expect(s.bob).toEqual({ col: 8, row: 8 })
     s.swipe('left')
     let snapped = s.update(STEP_TIME)
-    expect(cellAt(6, 10)).toBe('twig')
+    expect(cellAt(7, 8)).toBe('twig')
     expect(snapped).toBe(true)
-    expect(s.twigWhole({ col: 6, row: 10 })).toBe(false)
+    expect(s.twigWhole({ col: 7, row: 8 })).toBe(false)
     expect(s.frankOffset).toBe(2)
     expect(s.bubble?.phrase).toBe(BUBBLE_PHRASES[0])
     // F06-AC7: back and onto it again, nothing more.

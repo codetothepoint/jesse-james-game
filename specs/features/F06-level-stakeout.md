@@ -41,13 +41,13 @@ The player is Robert Ford, creeping toward the man he wants to impress. Nothing 
 - **F06-R12** **The objective card.** When the level begins, the objective card (TX-38) shows over the map, centred. It is a card, so it follows the title card standard's time and fade (F03-R14): it closes on the player's first tap or swipe after the 0.5 s guard (FL-27), which only closes it (Bob does not move on that swipe), or else fades out when its time is up. While it shows, nothing else on the map moves.
 - **F06-R2** **Swipes.** A swipe up, down, left or right (G-03, the four cardinal directions) moves Bob one square that way. A swipe is a touch that moves at least 8 game pixels between where it starts and where it lifts; its direction is the larger of its movement across and its movement down (a tie goes across). A shorter touch is a tap and does nothing on the map. A step takes 0.2 s, and Bob is drawn moving smoothly between the two squares, facing the way he steps. A swipe during a step is kept and taken when the step ends; only one is kept, the latest.
 - **F06-R13** **What blocks.** Bob cannot step off the map, into the edge row, into a rock, a bush or a tree, or onto Frank's square. A swipe toward one of them does nothing: Bob turns to face that way and stays.
-- **F06-R3** **Twigs.** A twig can be stepped on. The layout leaves a way to Frank that crosses no twig, but the shortest way crosses at least one: a quiet approach takes care and a longer walk.
+- **F06-R3** **Twigs.** A twig can be stepped on. Every way to Frank crosses at least one twig: the owner (2026-12-14): "there should not be a path that avoids twigs entirely. You should always step on at least one twig to get to Frank." The layout does this with a line of brush across the map, rocks, bushes and trees touching at their corners, whose only gaps are twigs.
 - **F06-R4** **A snap.** When Bob steps onto a whole twig, as the step ends: a snap sounds (AU-15), the twig is drawn broken from then on, Frank shifts (F06-R14), and a thought bubble rises over Bob (F06-R15). A broken twig is quiet: stepping on it again does nothing more. Nothing else happens: there is no way to lose (G-01).
 - **F06-R14** **Frank shifts.** Frank's figure moves 2 px sideways, to the right after the first snap, back to the left after the second, and so on. His square, and so the end of the level, does not change.
 - **F06-R15** **The thought bubble.** A bubble over Bob's head shows one of the eight phrases TX-39 to TX-44, TX-49 and TX-50, in that order: the first snap shows the first phrase, the next snap the next, and after the last the list starts again. The bubble stays 2.5 s and follows Bob as he moves. A new snap replaces it with the next phrase at once, for a new 2.5 s.
 - **F06-R5** **The end.** When a step ends with Bob two squares or fewer from Frank (counting squares across plus squares down), the objective is met. The level ends without fanfare: no words, no sound of its own (the music and the woods go on), nothing more moves; a thought bubble already showing runs out its time (F06-R15). Swipes do nothing from then on. 1.0 s later the outro begins.
 - **F06-R6** Withdrawn (P04): its questions are answered by F06-R2 and F06-R11 to F06-R15.
-- **F06-R17** **The map is data.** The owner (2026-12-13): "The level mechanics should work with any map design, so we should be able to redesign the map easily." The rules and the drawing read the map only from its layout (below, and the same rows in `app/src/game/stakeout-layout.ts`), so a redesign changes the layout and nothing else. Any layout the level can use plays: one character a square from the legend below; rows of equal length, at most 20 squares across and 11 down, the map centred on the screen; exactly one `F` and one `S`, both on open ground; `S` more than two squares from `F`; and some way from `S` to within two squares of `F` through open ground and twigs. A layout that breaks one of these is turned down when the game starts, naming what is wrong, and the unit tests load the layout, so a bad one fails the checks and is never deployed to a player. Edge squares (`=`) may be anywhere. F06-R3's quiet way is a rule for a good layout, checked by the tests, not by the game.
+- **F06-R17** **The map is data.** The owner (2026-12-13): "The level mechanics should work with any map design, so we should be able to redesign the map easily." The rules and the drawing read the map only from its layout (below, and the same rows in `app/src/game/stakeout-layout.ts`), so a redesign changes the layout and nothing else. Any layout the level can use plays: one character a square from the legend below; rows of equal length, at most 20 squares across and 11 down, the map centred on the screen; exactly one `F` and one `S`, both on open ground; `S` more than two squares from `F`; and some way from `S` to within two squares of `F` through open ground and twigs. A layout that breaks one of these is turned down when the game starts, naming what is wrong, and the unit tests load the layout, so a bad one fails the checks and is never deployed to a player. Edge squares (`=`) may be anywhere. F06-R3's every-way-crosses-a-twig is a rule for a good layout, checked by the tests, not by the game.
 - **F06-R16** Every start of the level, from START, the picker or the run from the level before, is fresh: Bob at his start, every twig whole, Frank in his place, the phrases from the first, and the objective card showing.
 
 ### The layout
@@ -56,16 +56,16 @@ Row 0 is the top. `=` the edge of the cut, `.` open ground, `R` a rock, `B` a bu
 
 ```
 ====================
-.T..B.w...F.w.B..R.T
-..R..w.B.w.w..T..B..
-.T..B..w..R..w..B...
-...w..T.B..w..R..T..
-.B..w....w..T..w..B.
-..T..R.w..B...w..R..
-.w..B...T..w.B..T.w.
-..R..w....w....w..B.
-.T..B..w.T..R.w..T..
-...R..w..S..w..B..R.
+.T........F.......T.
+....R..w........B...
+...B.........w......
+....................
+BRwB...BTwRB........
+...BRwBB...BBwR..BTw
+..............RBwB..
+.....R.w...B........
+..T.........w.T.w...
+TB.......S........BT
 ```
 
 ## Outro cut scene
@@ -89,7 +89,7 @@ The owner first said (2026-12-13) "We can work on the music later", then the sam
 - **F06-AC1** Given Bob steps onto a whole twig, then as the step ends a snap sounds, the twig is broken, Frank's figure is 2 px to the side, a thought bubble shows the next phrase, and the level goes on.
 - **F06-AC2** Given any number of snaps, then the level never ends except by Bob coming within two squares of Frank.
 - **F06-AC3** Given Bob ends a step two squares or fewer from Frank, then 1.0 s later the outro begins, and its cards are TX-45, TX-46 and TX-47 in that order.
-- **F06-AC4** Given the layout, then there is a way from Bob's start to within two squares of Frank that crosses no twig, the shortest way is shorter and crosses a twig, every way to there is through open ground or twigs, and Bob's start, Frank's square and the edge row are as F06-R11 says.
+- **F06-AC4** Given the layout, then there is a way from Bob's start to within two squares of Frank through open ground and twigs, there is none through open ground alone, and Bob's start, Frank's square and the edge row are as F06-R11 says.
 - **F06-AC5** Given a swipe toward a rock, a bush, a tree, the edge, Frank or the map's side, then Bob stays on his square.
 - **F06-AC6** Given the objective card shows, when the player swipes at 0.4 s, then nothing happens; at 0.5 s or later, the card closes and Bob does not move; the next swipe moves him.
 - **F06-AC7** Given a broken twig, when Bob steps on it again, then no snap sounds, Frank does not move, and no new bubble shows.

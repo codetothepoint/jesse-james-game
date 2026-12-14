@@ -61,6 +61,26 @@ export class Picture {
     this.drawAt(fb, this.left + dx, this.top + dy, mirrored)
   }
 
+  // Draws the part of the image from (sx, sy), w by h pixels, with that part's top-left at (x, y).
+  drawPart(
+    fb: Framebuffer,
+    sx: number,
+    sy: number,
+    w: number,
+    h: number,
+    x: number,
+    y: number,
+  ): void {
+    for (let j = 0; j < h; j += 1) {
+      if (sy + j < 0 || sy + j >= this.height) continue
+      for (let i = 0; i < w; i += 1) {
+        if (sx + i < 0 || sx + i >= this.width) continue
+        const color = this.at(sx + i, sy + j)
+        if (color) fb.set(x + i, y + j, color)
+      }
+    }
+  }
+
   // Draws the image with its top-left corner at (x, y).
   drawAt(fb: Framebuffer, x: number, y: number, mirrored = false): void {
     for (let j = 0; j < this.height; j += 1) {
