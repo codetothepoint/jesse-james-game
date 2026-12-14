@@ -95,9 +95,9 @@ describe('A-02 AR-32 the menu scene round the screen', () => {
     expect(game.frameAlign()).toBe('left')
   })
 
-  it('A-02: only the main menu has a backdrop', () => {
+  it("A-02: the main menu's housing is its scene; the intro's goes on with the intro", () => {
     const game = new Game(seeded(1))
-    expect(game.backdrop()).toBeNull()
+    expect(game.backdrop()).toBe('edges')
     for (let i = 0; i < INTRO.length; i += 1) {
       game.update(GUARD)
       game.tap(1, 1)

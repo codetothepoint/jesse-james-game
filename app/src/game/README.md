@@ -6,6 +6,7 @@ Scenes and the rules the spec describes. Everything is drawn in placeholder shap
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `flow.ts`                   | `Game`: the frame from the intro through the menu, picker, levels and cut scenes to the credits, with taps, guards and the music each screen asks for (FL-11 to FL-27) |
 | `screens.ts`                | The credits roll and its hold (F04-R10, F04-R11)                                                                                                                       |
+| `housing.ts`                | The housing round the screen going on with the screen's picture: edge colours, a mirror, a picture's edges (A-02)                                                      |
 | `card.ts`                   | A title card's look (AR-16)                                                                                                                                            |
 | `shots.ts`                  | Cut scenes as runs of shots, title cards and animated shots, with their times and the tap guard (F03, AR-17)                                                           |
 | `levels.ts`                 | The built levels in game order with their intro and outro cut scenes, the intro and the final cut scenes (FL-13, FL-22, F04, F12)                                      |

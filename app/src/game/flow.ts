@@ -1,6 +1,8 @@
-import type { Framebuffer } from '../engine/framebuffer.ts'
+import { Framebuffer } from '../engine/framebuffer.ts'
+import { vignette } from '../engine/image.ts'
 import type { Random } from '../engine/random.ts'
 import { BLACK } from './colors.ts'
+import { drawExtended, frameKey } from './housing.ts'
 import { FINAL_SCENES, INTRO, LEVEL_LIST } from './levels.ts'
 import {
   drawMenu,
@@ -16,11 +18,13 @@ import {
 } from './menu.ts'
 import type { PieceName } from './music/index.ts'
 import type { Scene } from './scene.ts'
+import { HEIGHT, WIDTH } from './screen.ts'
 import { creditsHeldAt, drawCredits } from './screens.ts'
 import { EPSILON, GUARD, Run } from './shots.ts'
 import { WOODS_VOLUME } from './sounds.ts'
 import { Stakeout } from './stakeout.ts'
-import { drawStakeoutPlay } from './stakeout-draw.ts'
+import { drawStakeoutHousing, drawStakeoutPlay } from './stakeout-draw.ts'
+import { drawStakeoutScene, shotVignette } from './stakeout-scenes.ts'
 import { swipeOf } from './swipe.ts'
 
 // specs/02-game-flow.md: the frame. The intro, the main menu, the level picker, each level with
@@ -32,6 +36,11 @@ export type Screen = 'cut' | 'menu' | 'picker' | 'stakeout' | 'credits'
 export type Sound = 'snap' | 'step' | 'buzz'
 // Which cut scene run is playing: the intro (F12), a level's intro or outro (F02-R16, F02-R17),
 // or the final cut scenes (F04-R8).
+// A-02: what fills the housing round the screen. 'menu': the menu scene's wider surroundings
+// (AR-32); 'map': the stakeout's ground field (AR-30); 'scene': a stakeout shot's picture mirrored
+// at its edges, under one vignette (AR-20, AR-28); 'edges': the screen's edge colours carried out
+// to the window's edges (cards, the picker, the credits).
+export type Backdrop = 'menu' | 'map' | 'scene' | 'edges'
 export type RunKind = 'intro' | 'level-intro' | 'level-outro' | 'final'
 
 // What should be playing (specs/04-audio.md). `take` changes when a piece must start over.
@@ -105,6 +114,8 @@ export class Game implements Scene {
   #buzzAge = Infinity // AU-20: seconds since the last buzz began
   #dip = 0 // AU-20: how far the music has dipped, 0 (none) to 1 (down to DIP_TO)
   #housing = 0 // A-02: the width of the housing round the screen, in game pixels
+  readonly #source = new Framebuffer(WIDTH, HEIGHT) // A-02: what the housing goes on with
+  #sourceKey = 0 // its fingerprint: the housing is redrawn when it changes
 
   // `random` is for levels that play by chance; the stakeout needs none.
   constructor(random: Random, options: GameOptions = {}) {
@@ -393,40 +404,88 @@ export class Game implements Scene {
     return this.screen === 'menu' ? 'left' : 'center'
   }
 
-  // A-02: what fills the housing round the screen: 'menu' (the menu scene's wider surroundings,
-  // AR-32) while the main menu shows, or null for black.
-  backdrop(): 'menu' | null {
-    return this.screen === 'menu' ? 'menu' : null
+  // A-02: the housing each side of the (centred) screen, in game pixels.
+  get #side(): number {
+    return Math.round(this.#housing / 2)
+  }
+
+  // A-02: what fills the housing round the screen, so every screen fills the window edge to edge.
+  backdrop(): Backdrop {
+    switch (this.screen) {
+      case 'menu':
+        return 'menu'
+      case 'stakeout':
+        return 'map'
+      case 'cut':
+        return this.run.kind === 'stakeout' ? 'scene' : 'edges'
+      default:
+        return 'edges'
+    }
   }
 
   // A-02, AR-32: which step of the backdrop's movement shows (the menu's fire and smoke move
-  // FIRE_RATE steps a second); the housing is redrawn only when this changes.
+  // FIRE_RATE steps a second; a screen the housing goes on with, each time it changes); the housing
+  // is redrawn only when this changes.
   backdropStep(): number {
-    return this.backdrop() === 'menu' ? Math.floor(this.since * FIRE_RATE) : 0
+    switch (this.backdrop()) {
+      case 'menu':
+        return Math.floor(this.since * FIRE_RATE)
+      case 'map':
+        return 0
+      default:
+        return this.#sourceKey
+    }
   }
 
   // A-02: draws the housing's picture, the screen's top-left corner at (frameX, frameY) in fb.
   drawBackdrop(fb: Framebuffer, frameX: number, frameY: number): void {
-    if (this.backdrop() === 'menu')
-      drawMenuBackdrop(
-        fb,
-        frameX,
-        frameY,
-        menuShift(this.#housing),
-        this.backdropStep() / FIRE_RATE,
-      )
-    else fb.clear(BLACK)
+    switch (this.backdrop()) {
+      case 'menu':
+        drawMenuBackdrop(
+          fb,
+          frameX,
+          frameY,
+          menuShift(this.#housing),
+          this.backdropStep() / FIRE_RATE,
+        )
+        return
+      case 'map':
+        fb.clear(BLACK)
+        drawStakeoutHousing(fb, frameX, frameY, this.stakeout)
+        return
+      case 'scene': {
+        drawExtended(fb, this.#source, frameX, frameY, 'mirror')
+        const area = shotVignette(this.#side)
+        vignette(fb, { ...area, left: frameX + area.left, top: frameY + area.top })
+        return
+      }
+      case 'edges':
+        drawExtended(fb, this.#source, frameX, frameY, 'edges')
+        return
+    }
   }
 
   draw(fb: Framebuffer): void {
     this.#drawScreen(fb)
+    this.#keepSource(fb)
     if (this.#showsMenuButton) drawMenuButton(fb) // F13-R10
+  }
+
+  // A-02: keeps what the housing goes on with, before the MENU button is drawn on the screen.
+  #keepSource(fb: Framebuffer): void {
+    const backdrop = this.backdrop()
+    if (backdrop === 'edges') this.#source.pixels.set(fb.pixels)
+    else if (backdrop === 'scene') {
+      const shot = this.run.shot
+      if (shot.kind === 'stakeout') drawStakeoutScene(this.#source, shot.beat, this.run.since)
+    } else return
+    this.#sourceKey = frameKey(this.#source)
   }
 
   #drawScreen(fb: Framebuffer): void {
     switch (this.screen) {
       case 'cut':
-        this.run.draw(fb)
+        this.run.draw(fb, this.#side)
         return
       case 'menu':
         drawMenu(fb, this.musicOn, this.canResume, this.since, menuShift(this.#housing))

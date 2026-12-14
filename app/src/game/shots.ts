@@ -87,7 +87,14 @@ export class Run {
     this.since = 0
   }
 
-  draw(fb: Framebuffer): void {
+  // What kind of shot is up, or null once the run is over.
+  get kind(): Shot['kind'] | null {
+    return this.shots[this.index]?.kind ?? null
+  }
+
+  // `side`: how many px of housing there are each side of the screen (A-02), for the stakeout
+  // shots' vignette.
+  draw(fb: Framebuffer, side = 0): void {
     if (this.over) {
       fb.clear(BLACK)
       return
@@ -104,7 +111,7 @@ export class Run {
         drawTitleCard(fb, shot.lines, shot.speaker, this.since, shotTime(shot))
         return
       case 'stakeout':
-        drawStakeoutShot(fb, shot.beat, this.since)
+        drawStakeoutShot(fb, shot.beat, this.since, side)
         return
     }
   }

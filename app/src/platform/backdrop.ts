@@ -1,8 +1,9 @@
 import { Framebuffer } from '../engine/framebuffer.ts'
 
-// A-02: behind the game's canvas, a second canvas can fill the housing round the screen (the main
-// menu's wider scene, AR-32). It is drawn in game pixels at the screen's own scale and placed so its
-// pixels line up with the screen's, the screen's top-left corner at (frameX, frameY) inside it.
+// A-02: behind the game's canvas, a second canvas fills the housing round the screen (the main
+// menu's wider scene, AR-32, or what the game draws to go on with its screen). It is drawn in game
+// pixels at the screen's own scale and placed so its pixels line up with the screen's, the screen's
+// top-left corner at (frameX, frameY) inside it.
 
 interface Size {
   readonly width: number

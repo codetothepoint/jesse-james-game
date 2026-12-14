@@ -140,21 +140,35 @@ export function drawDissolved(
 export const VIGNETTE_START = 0.9
 export const VIGNETTE_FULL = 1.25
 
-// Which pixels the vignette turns black, worked out once for each screen size: their indices.
+// Where the vignette's ellipse is measured, in the framebuffer's own pixels: a box `width` by
+// `height` with its top-left corner at (left, top). By default the framebuffer itself; a screen
+// widened by its housing (A-02) measures it over the whole window, so the screen and the housing
+// darken as one picture.
+export interface VignetteArea {
+  readonly left: number
+  readonly top: number
+  readonly width: number
+  readonly height: number
+}
+
+// Which pixels the vignette turns black, worked out once for each size and area: their indices.
+// Rows above or below the area count as its top or bottom row.
 const vignettes = new Map<string, Uint32Array>()
-function vignetteMask(width: number, height: number): Uint32Array {
-  const key = `${String(width)}x${String(height)}`
+function vignetteMask(width: number, height: number, area: VignetteArea): Uint32Array {
+  const key = [width, height, area.left, area.top, area.width, area.height].join()
   const known = vignettes.get(key)
   if (known) return known
-  const cx = width / 2
-  const cy = height / 2
+  const cx = area.width / 2
+  const cy = area.height / 2
   const dark: number[] = []
   for (let y = 0; y < height; y += 1) {
+    const ay = Math.min(area.height - 1, Math.max(0, y - area.top))
     for (let x = 0; x < width; x += 1) {
-      const r = Math.hypot((x + 0.5 - cx) / cx, (y + 0.5 - cy) / cy)
+      const ax = Math.min(area.width - 1, Math.max(0, x - area.left))
+      const r = Math.hypot((ax + 0.5 - cx) / cx, (ay + 0.5 - cy) / cy)
       if (r <= VIGNETTE_START) continue
       const density = (r - VIGNETTE_START) / (VIGNETTE_FULL - VIGNETTE_START)
-      if (density > bayer(x, y)) dark.push(y * width + x)
+      if (density > bayer(ax, ay)) dark.push(y * width + x)
     }
   }
   const mask = Uint32Array.from(dark)
@@ -162,9 +176,12 @@ function vignetteMask(width: number, height: number): Uint32Array {
   return mask
 }
 
-export function vignette(fb: Framebuffer): void {
+export function vignette(
+  fb: Framebuffer,
+  area: VignetteArea = { left: 0, top: 0, width: fb.width, height: fb.height },
+): void {
   const px = fb.pixels
-  for (const i of vignetteMask(fb.width, fb.height)) {
+  for (const i of vignetteMask(fb.width, fb.height, area)) {
     px[i * 4] = 0
     px[i * 4 + 1] = 0
     px[i * 4 + 2] = 0

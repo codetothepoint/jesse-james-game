@@ -3,6 +3,7 @@ import type { Rgb } from '../engine/color.ts'
 import type { Framebuffer } from '../engine/framebuffer.ts'
 import type { Picture } from '../engine/image.ts'
 import { MAP } from './art.ts'
+import { drawPictureExtended } from './housing.ts'
 import { CARD_BLACK, CARD_WHITE } from './colors.ts'
 import { CARD_FONT } from './fonts.ts'
 import { HEIGHT, WIDTH } from './screen.ts'
@@ -176,4 +177,29 @@ export function drawStakeoutPlay(fb: Framebuffer, game: Stakeout): void {
       OBJECTIVE_H,
       cardLight(game.since, OBJECTIVE_TIME),
     )
+}
+
+// A-02, AR-30: the housing round the map: the ground field goes on (its edge colours carried out
+// past its 400 px), the rails' row runs on to the window's edges, square by square, and above and
+// below the map's rows it is black, as the screen is.
+export function drawStakeoutHousing(
+  fb: Framebuffer,
+  frameX: number,
+  frameY: number,
+  game: Stakeout,
+): void {
+  drawPictureExtended(fb, MAP.field, frameX + MAP.field.left, frameY + MAP.field.top)
+  const { map } = game
+  const first = -Math.ceil((frameX + map.left) / TILE)
+  const last = map.cols + Math.ceil((fb.width - frameX - map.left - map.cols * TILE) / TILE)
+  for (let row = 0; row < map.rows; row += 1) {
+    if (map.cellAt(0, row) !== 'edge' || map.cellAt(map.cols - 1, row) !== 'edge') continue
+    const y = frameY + map.top + row * TILE
+    for (let col = first; col < last; col += 1)
+      if (col < 0 || col >= map.cols) MAP.edge.drawAt(fb, frameX + map.left + col * TILE, y)
+  }
+  const top = frameY + map.top
+  const bottom = top + map.rows * TILE
+  fb.rect(0, 0, fb.width, top, CARD_BLACK)
+  fb.rect(0, bottom, fb.width, fb.height - bottom, CARD_BLACK)
 }

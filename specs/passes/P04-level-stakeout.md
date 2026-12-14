@@ -200,6 +200,14 @@ The owner (2026-12-13): "Let's also animate the flames and smoke coming off the 
 - **Deliverables:** the flames and the roof smoke cut from `wide.png` as two layers by `scripts/build-art.py`; on the main menu they ripple in steps, 8 a second, on the screen and in the housing round it, which is redrawn once a step; unit tests.
 - **Covers:** A-02, AR-32.
 
+### P04-W19 Every screen fills the Pixel
+
+The owner (2026-12-14): "Just to be clear, the intro, outro, and game play should all fit the dimensions of my Pixel".
+
+- **Read:** A-02, AR-20, AR-28, AR-30.
+- **Deliverables:** the housing round the screen goes on with every screen's picture: the map's ground field and rails during the stakeout's play, the stakeout shots mirrored under one wide vignette, and every other screen's edge colours carried out; redrawn only when that picture changes; unit tests.
+- **Covers:** A-02, AR-20.
+
 ## Review
 
 Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No break of a requirement at runtime; `check`, `check-docs` and a rebuild of the generated files all clean. Findings and what was done (P04-W6):
