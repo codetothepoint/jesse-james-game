@@ -13,8 +13,9 @@ Run: npm run art   (Python 3 with Pillow; the output is committed, so only an ar
   play matches the intro and outro. The ground is darkened and the twig lightened so a twig can be
   seen; the ground tiles are turned and flipped into eight looks; the broken twig is the whole one
   split in two; the edge is the rails tile far below a lit lip.
-- The shoot-out scene behind the main menu (AR-32), whole, in its own colours, and the train's steam
-  cut from it as its own layer (the grey and beige plume from the stack, the pale puff beside it and
+- The shoot-out scene behind the main menu (AR-32), widened (wide.png, the 320 x 180 scene.png at
+  (96, 48) inside it, checked pixel for pixel), whole, in its own colours with every pixel made
+  opaque, and the train's steam cut from scene.png as its own layer (the grey and beige plume from the stack, the pale puff beside it and
   2 px of sky round them), which the game ripples slowly (AR-32).
 
 Each image is stored as a palette (0xrrggbb numbers) and one palette index a pixel, base64, row by
@@ -153,6 +154,9 @@ def layer(img, mask, extend_bottom=0):
     return x0, y0, rows
 
 
+# AR-32: where scene.png sits inside the widened menu scene, wide.png.
+MENU_IN_WIDE = (96, 48)
+
 # AR-32: where the train's steam is in the menu scene.
 STEAM_BOX = (70, 58, 190, 116)  # the plume from the stack to Jesse's coat
 STEAM_PUFF_BOX = (96, 102, 130, 113)  # the pale puff beside the stack
@@ -262,7 +266,8 @@ def encode(name, comment, left, top, rows):
     pal = ", ".join("0x%02x%02x%02x" % c for c in palette)
     b64 = base64.b64encode(bytes(data)).decode()
     chunks = [b64[i : i + 96] for i in range(0, len(b64), 96)]
-    body = "\n".join(f"    '{c}' +" for c in chunks)[: -len(" +")]
+    # an array joined, not a chain of +, which is too deep for prettier on a large image
+    body = "    [\n" + "\n".join(f"      '{c}'," for c in chunks) + "\n    ].join('')"
     return (
         f"// {comment}\n"
         f"export const {name}: ImageData = {{\n"
@@ -458,8 +463,13 @@ def main():
         encode("PORTRAIT_FRANK", "AR-29: Frank's portrait on AR-19", *to_ar19(Image.open(ART / "ch-03-frank" / "portrait.png"))),
     ]
     menu = Image.open(ART / "menu" / "scene.png").convert("RGB")
+    wide = Image.open(ART / "menu" / "wide.png").convert("RGB")
+    wx, wy = MENU_IN_WIDE
+    if wide.crop((wx, wy, wx + menu.size[0], wy + menu.size[1])).tobytes() != menu.tobytes():
+        raise SystemExit("menu/wide.png does not hold menu/scene.png at MENU_IN_WIDE")
+    _, _, wide_rows = whole(wide)
     parts += [
-        encode("MENU_SCENE", "AR-32: the shoot-out behind the main menu", *whole(menu)),
+        encode("MENU_SCENE", "AR-32: the shoot-out behind the main menu, widened; left and top place it round scene.png", -wx, -wy, wide_rows),
         encode("MENU_STEAM", "AR-32: the train's steam in the menu scene, with 2 px of sky round it", *layer(menu, steam_area(menu))),
     ]
     parts += map_parts(scene)

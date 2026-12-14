@@ -9,6 +9,7 @@ import { renderSounds, SOUND_VOLUME } from './game/sounds.ts'
 import { renderSteps } from './engine/synth.ts'
 import { HEIGHT, WIDTH } from './game/screen.ts'
 import { MusicPlayer } from './platform/audio.ts'
+import { Backdrop } from './platform/backdrop.ts'
 import { fitToWindow, onGestureEnd, onRelease, onTap } from './platform/input.ts'
 import { registerServiceWorker } from './platform/service-worker.ts'
 import { loadMusicOn, saveMusicOn } from './platform/storage.ts'
@@ -24,8 +25,14 @@ if (SCREEN.width !== WIDTH || SCREEN.height !== HEIGHT) {
 
 document.body.style.backgroundColor = APP.backgroundColor
 
+const backdropCanvas = document.querySelector<HTMLCanvasElement>('#backdrop')
+if (!backdropCanvas) {
+  throw new Error('Missing <canvas id="backdrop"> in index.html')
+}
+
 const fb = new Framebuffer(SCREEN.width, SCREEN.height)
 const presenter = new Presenter(canvas, fb)
+const backdrop = new Backdrop(backdropCanvas, canvas, SCREEN) // A-02
 // F13-R6, A-01: the music as it was left, remembered on the phone.
 const game = new Game(Math.random, { musicOn: loadMusicOn(), onMusicChange: saveMusicOn })
 const music = new MusicPlayer(SAMPLE_RATE)
@@ -103,6 +110,9 @@ startLoop({
     guarded(() => {
       game.draw(fb)
       presenter.present(fb)
+      backdrop.update(game.backdrop(), (bfb, x, y) => {
+        game.drawBackdrop(bfb, x, y)
+      })
       markStarted()
     })
   },

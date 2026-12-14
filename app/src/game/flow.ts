@@ -1,12 +1,13 @@
 import { drawText } from '../engine/font.ts'
 import type { Framebuffer } from '../engine/framebuffer.ts'
 import type { Random } from '../engine/random.ts'
-import { WHITE } from './colors.ts'
+import { BLACK, WHITE } from './colors.ts'
 import { FONT } from './fonts.ts'
 import { Level } from './level.ts'
 import { FINAL_SCENES, INTRO, LEVEL_LIST } from './levels.ts'
 import {
   drawMenu,
+  drawMenuBackdrop,
   drawMenuButton,
   drawPicker,
   inBox,
@@ -393,6 +394,18 @@ export class Game implements Scene {
   bed(): BedCue {
     if (!this.#inStakeout) return { piece: null, volume: 0, loop: false, take: 0 }
     return { piece: 'woods', volume: WOODS_VOLUME, loop: true, take: this.#stakeoutTakes }
+  }
+
+  // A-02: what fills the housing round the screen: 'menu' (the menu scene's wider surroundings,
+  // AR-32) while the main menu shows, or null for black.
+  backdrop(): 'menu' | null {
+    return this.screen === 'menu' ? 'menu' : null
+  }
+
+  // A-02: draws the housing's picture, the screen's top-left corner at (frameX, frameY) in fb.
+  drawBackdrop(fb: Framebuffer, frameX: number, frameY: number): void {
+    if (this.backdrop() === 'menu') drawMenuBackdrop(fb, frameX, frameY)
+    else fb.clear(BLACK)
   }
 
   draw(fb: Framebuffer): void {

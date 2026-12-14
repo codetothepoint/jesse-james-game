@@ -59,8 +59,9 @@ export const MENU_BUTTON: Box = { x: 8, y: 8, w: 64, h: 20 }
 // second at 2x with its top at y = 16.
 export const TITLE_TOPS = [4, 16] as const
 export const TITLE_SCALES = [1, 2] as const
-// AR-32: where the scene's top-left corner sits on the screen.
-export const MENU_SCENE_AT = { x: 0, y: 0 } as const
+// AR-32: where the 320 x 180 scene's top-left corner sits on the screen. MENU_SCENE is the
+// widened scene, placed so its middle is that 320 x 180 scene; the rest falls off the screen.
+export const MENU_SCENE_AT = { x: 0, y: 16 } as const
 
 // F13-R8: BACK at (8, 8), 64 x 20; level buttons 200 x 20, tops at y = 40, 66, 92, 118, 144.
 export const BACK_BUTTON: Box = { x: 8, y: 8, w: 64, h: 20 }
@@ -163,6 +164,13 @@ export function drawMenu(fb: Framebuffer, musicOn: boolean, canResume = false, t
   drawMenuItem(fb, buttons.levels, LEVELS)
   drawMenuItem(fb, buttons.credits, CREDITS)
   drawMenuItem(fb, buttons.music, musicOn ? MUSIC_ON : MUSIC_OFF) // F13-R5
+}
+
+// A-02, AR-32: the housing round the screen while the main menu shows: the widened scene, the
+// screen's top-left corner at (frameX, frameY) in fb, black past the scene's edges.
+export function drawMenuBackdrop(fb: Framebuffer, frameX: number, frameY: number): void {
+  fb.clear(BLACK)
+  MENU_SCENE.draw(fb, frameX + MENU_SCENE_AT.x, frameY + MENU_SCENE_AT.y)
 }
 
 // F13-R10: the MENU button, drawn over a screen of play.

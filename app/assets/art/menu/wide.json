@@ -1,0 +1,20 @@
+{
+  "screen": "F13 the main menu, and round the screen while it shows (A-02)",
+  "image": "wide.png",
+  "made": "2026-12-13",
+  "why": "The owner (2026-12-13): \"The image should fit the full landscape dimensions of my Pixel 10 Pro Fold (while folded). There should be room at the top for a title\"",
+  "source_image": "scene.png, unchanged at (96, 48) inside this image",
+  "tool": "outpainting (Retro Diffusion edit tool, RD Core)",
+  "request_id": "d3fb6bb8-3766-5814-8754-60a59bf130a9",
+  "inference_id": "inf_XbLOAaper0JPQA79nNeGnjBlxWg1dK6R",
+  "idempotency_key": "jjg-menu-outpaint-512x256-v1",
+  "expand": { "left": 96, "right": 96, "top": 48, "bottom": 28 },
+  "tile_x": true,
+  "soft_inpaint": false,
+  "force_solid_pixels": true,
+  "plan_credits": 14,
+  "size": [512, 256],
+  "prompt": "Continue the same Wild West scene at sunset: dramatic purple and orange sky with long glowing clouds, open Missouri prairie, railroad tracks running across the ground, billowing grey locomotive smoke and dust clouds, the burning wooden depot's flames and dark smoke on the right, galloping horses on the left. Same painterly style, same lighting.",
+  "known_flaws": "A seam down x = 256 in the added sky (rows 0 to 47) and ground (rows 228 to 255), where the two halves' colours meet. 965 pixels are not fully opaque (alpha 193 to 254); build-art.py draws them opaque in their own colour.",
+  "not_used": "Inpainting of the sky seam, request 81085ff6-b880-5563-badd-c6b58a7fa074 (14 plan credits, 2026-12-14): it repainted the whole 128 x 64 patch flat and dark, so it was dropped."
+}

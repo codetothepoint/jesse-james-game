@@ -27,6 +27,17 @@ canvas {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
+#screen {
+  position: relative;
+  z-index: 1;
+}
+/* A-02: the backdrop fills the housing behind the screen while it has something to show (the main
+   menu's wider scene, AR-32); platform/backdrop.ts sizes and places it. */
+#backdrop {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+}
 
 /* A-04: never a silent blank screen. The boot line shows only if the game has not drawn after
    8 seconds (main.ts removes it on the first frame); an error line sits small over the game. */

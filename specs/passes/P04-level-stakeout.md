@@ -128,9 +128,13 @@ Asked by the owner on 2026-12-13: an exciting main-menu picture of Jesse in a sh
 - **Deliverables:** the scene in `app/assets/art/menu/` with its record; the scene, the outlined title and the menu's words down the left in the main menu; tests named by ID.
 - **Covers:** F13-R1, F13-R2, F13-AC1, AR-32, TX-53.
 
-### P04-W10 The scene widened (to come)
+### P04-W10 The scene widened
 
-The owner wants the picture to fill his Pixel 10 Pro Fold held sideways while folded (its outer screen is 2364 x 1080, 20:9, wider than 16:9) with room at the top for the title. A widened copy of the scene (512 x 256, made with Retro Diffusion's outpainting, request d3fb6bb8-3766-5814-8754-60a59bf130a9) is to be drawn past the 320 x 180 frame's sides while the main menu shows. Spec change to A-02 first.
+The owner wants the picture to fill his Pixel 10 Pro Fold held sideways while folded (its outer screen is 2364 x 1080, 20:9, wider than 16:9) with room at the top for the title.
+
+- **Read:** AR-32, A-02.
+- **Deliverables:** the widened scene (outpainting, request d3fb6bb8-3766-5814-8754-60a59bf130a9) in `app/assets/art/menu/` with its record; the scene moved down 16 px on the screen; `platform/backdrop.ts`, a second canvas behind the screen that shows the wide scene round it while the main menu shows; unit tests.
+- **Covers:** A-02, AR-32, F13-R1.
 
 ### P04-W11 The train's steam moving
 
