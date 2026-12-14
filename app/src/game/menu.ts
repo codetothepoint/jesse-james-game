@@ -1,10 +1,10 @@
-import { drawText } from '../engine/font.ts'
+import { drawText, textWidth } from '../engine/font.ts'
 import type { Framebuffer } from '../engine/framebuffer.ts'
-import type { BitmapFont } from '../engine/font.ts'
+import { hex } from '../engine/color.ts'
 import type { Rgb } from '../engine/color.ts'
 import { MENU_SCENE, MENU_STEAM } from './art.ts'
 import { BLACK, DARK, GREY, LIGHT, WHITE } from './colors.ts'
-import { CARD_FONT, FONT } from './fonts.ts'
+import { FONT, MENU_FONT } from './fonts.ts'
 import { LEVEL_LIST } from './levels.ts'
 import { WIDTH } from './screen.ts'
 import { BACK, CREDITS, LEVELS, MUSIC_OFF, MUSIC_ON, RESUME, START, TITLE } from './text.ts'
@@ -27,10 +27,10 @@ export type MenuButton = 'start' | 'levels' | 'credits' | 'music'
 // What a tap on the menu can press: the four buttons, or RESUME while a game is paused (F13-R11).
 export type MenuChoice = MenuButton | 'resume'
 
-// F13-R2: the menu's words down the left, each in a 112 x 16 box at x = 6; the word is drawn
-// from x = 12, 3 px below the box's top (AR-32).
+// F13-R2: the menu's words down the left, each in a 128 x 16 box at x = 6; the word is drawn
+// from x = 12, 3 px below the box's top (AR-34).
 const ITEM_X = 6
-const ITEM_W = 112
+const ITEM_W = 128
 const ITEM_H = 16
 const ITEM_TEXT_X = 12
 const ITEM_TEXT_DOWN = 3
@@ -132,8 +132,83 @@ export function drawSteam(fb: Framebuffer, t: number, ox: number, oy: number): v
     }
 }
 
-// AR-32: white words with a 1 px black edge all round (the 8 pixels around each of the word's
-// pixels), so they read over the scene.
+// AR-34: the menu's lettering. Each row of the Poster face takes its colour from a ramp (the
+// title's runs from pale gold through gold to the scene's sunset orange); a shadow of `depth` px
+// falls down and to the right in deep plum; a 1 px near-black edge goes round letters and shadow.
+export const POSTER_EDGE = hex('#14080a')
+export const POSTER_SHADOW = hex('#3c1c30')
+const PALE_GOLD = hex('#fbe2a0')
+const GOLD = hex('#fbb956')
+const SUNSET = hex('#f6752d')
+export const TITLE_RAMP: readonly Rgb[] = [
+  PALE_GOLD,
+  PALE_GOLD,
+  PALE_GOLD,
+  GOLD,
+  GOLD,
+  GOLD,
+  SUNSET,
+  SUNSET,
+  SUNSET,
+]
+const CREAM = hex('#fbe8b4')
+const LIGHT_GOLD = hex('#fbc364')
+export const WORD_RAMP: readonly Rgb[] = [
+  CREAM,
+  CREAM,
+  CREAM,
+  CREAM,
+  CREAM,
+  LIGHT_GOLD,
+  LIGHT_GOLD,
+  LIGHT_GOLD,
+  LIGHT_GOLD,
+]
+// AR-34: the title's two lines: the shadow's depth in screen pixels.
+export const TITLE_DEPTHS = [1, 2] as const
+
+export function drawPoster(
+  fb: Framebuffer,
+  text: string,
+  x: number,
+  y: number,
+  ramp: readonly Rgb[],
+  depth: number,
+  align: 'left' | 'center' = 'left',
+  scale = 1,
+): void {
+  const ink = new Map<number, Rgb>() // key: y * 4096 + x
+  let pen = Math.round(align === 'center' ? x - (textWidth(MENU_FONT, text) * scale) / 2 : x)
+  const top = Math.round(y)
+  for (const ch of text) {
+    const glyph = MENU_FONT.glyphs[ch] ?? MENU_FONT.glyphs['?']
+    if (!glyph) continue
+    const [advance, left, glyphTop, width, rows] = glyph
+    rows.forEach((bits, j) => {
+      const color = ramp[glyphTop + j] ?? ramp[ramp.length - 1] ?? WHITE
+      for (let i = 0; i < width; i += 1)
+        if ((bits >> (width - 1 - i)) & 1)
+          for (let v = 0; v < scale; v += 1)
+            for (let u = 0; u < scale; u += 1) {
+              const px = pen + (left + i) * scale + u
+              const py = top + (glyphTop + j) * scale + v
+              ink.set(py * 4096 + px, color)
+            }
+    })
+    pen += advance * scale
+  }
+  const shadow = new Set<number>()
+  for (const key of ink.keys())
+    for (let d = 1; d <= depth; d += 1) if (!ink.has(key + d * 4097)) shadow.add(key + d * 4097)
+  for (const key of [...ink.keys(), ...shadow])
+    for (const [dx, dy] of OUTLINE) {
+      const k = key + dy * 4096 + dx
+      if (!ink.has(k) && !shadow.has(k)) fb.set(k % 4096, Math.floor(k / 4096), POSTER_EDGE)
+    }
+  for (const key of shadow) fb.set(key % 4096, Math.floor(key / 4096), POSTER_SHADOW)
+  for (const [key, color] of ink) fb.set(key % 4096, Math.floor(key / 4096), color)
+}
+
 const OUTLINE: readonly (readonly [number, number])[] = [
   [-1, -1],
   [0, -1],
@@ -144,23 +219,10 @@ const OUTLINE: readonly (readonly [number, number])[] = [
   [0, 1],
   [1, 1],
 ]
-export function drawOutlined(
-  fb: Framebuffer,
-  font: BitmapFont,
-  text: string,
-  x: number,
-  y: number,
-  align: 'left' | 'center' = 'left',
-  scale = 1,
-  color: Rgb = WHITE,
-): void {
-  for (const [dx, dy] of OUTLINE) drawText(fb, font, text, x + dx, y + dy, BLACK, align, 1, scale)
-  drawText(fb, font, text, x, y, color, align, 1, scale)
-}
 
-// AR-32: one of the menu's words in its box.
+// AR-34: one of the menu's words in its box.
 export function drawMenuItem(fb: Framebuffer, box: Box, word: string): void {
-  drawOutlined(fb, CARD_FONT, word, box.x + ITEM_TEXT_X - ITEM_X, box.y + ITEM_TEXT_DOWN)
+  drawPoster(fb, word, box.x + ITEM_TEXT_X - ITEM_X, box.y + ITEM_TEXT_DOWN, WORD_RAMP, 1)
 }
 
 // The main menu, `t` seconds after it opened (the steam's clock).
@@ -176,7 +238,16 @@ export function drawMenu(
   drawSteam(fb, t, MENU_SCENE_AT.x + shift, MENU_SCENE_AT.y)
   TITLE.forEach((line, i) => {
     const top = TITLE_TOPS[i] ?? 0
-    drawOutlined(fb, CARD_FONT, line, WIDTH / 2 + shift, top, 'center', TITLE_SCALES[i])
+    drawPoster(
+      fb,
+      line,
+      WIDTH / 2 + shift,
+      top,
+      TITLE_RAMP,
+      TITLE_DEPTHS[i] ?? 1,
+      'center',
+      TITLE_SCALES[i],
+    )
   }) // F13-R1
   const buttons = canResume ? RESUME_MENU_BUTTONS : MENU_BUTTONS
   if (canResume) drawMenuItem(fb, RESUME_MENU_BUTTONS.resume, RESUME) // F13-R12

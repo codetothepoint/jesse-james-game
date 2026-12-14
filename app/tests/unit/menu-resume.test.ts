@@ -21,7 +21,7 @@ import {
 } from '../../src/game/menu.ts'
 import { MENU_SCENE } from '../../src/game/art.ts'
 import { BLACK, LIGHT, WHITE } from '../../src/game/colors.ts'
-import { CARD_FONT } from '../../src/game/fonts.ts'
+import { MENU_FONT } from '../../src/game/fonts.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
 import { GUARD } from '../../src/game/shots.ts'
 import { STEP_TIME } from '../../src/game/stakeout.ts'
@@ -94,15 +94,16 @@ describe('F13-R10 to F13-R13 MENU, RESUME, START NEW GAME', () => {
   it('TX-17 TX-51 F13-R2 F13-R10 the layouts, and every word fits its button', () => {
     expect(MENU_BUTTON).toEqual({ x: 4, y: 4, w: 20, h: 20 })
     expect(Object.values(RESUME_MENU_BUTTONS).map((b) => [b.x, b.y, b.w, b.h])).toEqual([
-      [6, 48, 112, 16],
-      [6, 64, 112, 16],
-      [6, 80, 112, 16],
-      [6, 96, 112, 16],
-      [6, 112, 112, 16],
+      [6, 48, 128, 16],
+      [6, 64, 128, 16],
+      [6, 80, 128, 16],
+      [6, 96, 128, 16],
+      [6, 112, 128, 16],
     ])
-    // AR-32: each word, drawn from x = 12 with its 1 px edge, stays inside its 112 px box.
+    // AR-34: each word, drawn from x = 12 with its 1 px shadow and 1 px edge, stays inside its
+    // 128 px box.
     for (const word of [START, RESUME, 'MUSIC: OFF', 'MUSIC: ON', 'LEVELS', 'CREDITS'])
-      expect(textWidth(CARD_FONT, word) + 6 + 1, word).toBeLessThanOrEqual(112)
+      expect(textWidth(MENU_FONT, word) + 6 + 2, word).toBeLessThanOrEqual(128)
     expect(menuButtonAt(60, 50, false)).toBe(null) // above START NEW GAME's four-button place
     expect(menuButtonAt(60, 50, true)).toBe('resume')
     expect(menuButtonAt(60, 58, false)).toBe('start')

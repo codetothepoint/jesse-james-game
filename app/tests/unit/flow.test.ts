@@ -8,6 +8,7 @@ import {
   BACK_BUTTON,
   type Box,
   drawMenuItem,
+  TITLE_RAMP,
   drawSteam,
   levelButton,
   MENU_BUTTONS,
@@ -96,6 +97,15 @@ const whiteIn = (fb: Framebuffer, y0: number, y1: number): number => {
   return n
 }
 
+// AR-34: pixels in the title's colours.
+const titleIn = (fb: Framebuffer, y0: number, y1: number): number => {
+  const colours = new Set(TITLE_RAMP.map((c) => c.join()))
+  let n = 0
+  for (let y = y0; y < y1; y += 1)
+    for (let x = 0; x < WIDTH; x += 1) if (colours.has(fb.get(x, y).join())) n += 1
+  return n
+}
+
 describe('the numbers in the spec', () => {
   it('FL-18 FL-27 F03-R9 the guard is 0.5 s', () => {
     expect(GUARD).toBe(0.5)
@@ -154,7 +164,7 @@ describe('F12 the intro', () => {
 })
 
 describe('F13 the main menu and the level picker', () => {
-  it('F13-AC1 F13-R1 F13-R2 AR-32 the scene, the title and four buttons; the music button reads its state', () => {
+  it('F13-AC1 F13-R1 F13-R2 AR-32 AR-34 the scene, the title and four buttons; the music button reads its state', () => {
     for (const on of [true, false]) {
       const game = new Game(seeded(2), { musicOn: on })
       toMenu(game)
@@ -165,8 +175,8 @@ describe('F13 the main menu and the level picker', () => {
       // AR-32: the scene shows where nothing is drawn over it (the lower right).
       const corner = { x: 200, y: 140, w: 120, h: 40 }
       expect(region(fb, corner)).toBe(region(scene, corner))
-      expect(whiteIn(fb, 3, 16) - whiteIn(scene, 3, 16)).toBeGreaterThan(100) // the title's first line
-      expect(whiteIn(fb, 16, 40) - whiteIn(scene, 16, 40)).toBeGreaterThan(200) // its second, twice the size
+      expect(titleIn(fb, 3, 15) - titleIn(scene, 3, 15)).toBeGreaterThan(150) // the title's first line
+      expect(titleIn(fb, 16, 36) - titleIn(scene, 16, 36)).toBeGreaterThan(400) // its second, twice the size
       const words: Record<MenuButton, string> = {
         start: TEXT.START,
         levels: TEXT.LEVELS,
@@ -183,10 +193,10 @@ describe('F13 the main menu and the level picker', () => {
       }
     }
     expect(Object.values(MENU_BUTTONS).map((b) => [b.x, b.y, b.w, b.h])).toEqual([
-      [6, 52, 112, 16],
-      [6, 70, 112, 16],
-      [6, 88, 112, 16],
-      [6, 106, 112, 16],
+      [6, 52, 128, 16],
+      [6, 70, 128, 16],
+      [6, 88, 128, 16],
+      [6, 106, 128, 16],
     ])
   })
 
@@ -217,7 +227,7 @@ describe('F13 the main menu and the level picker', () => {
     expect(game.screen).toBe('menu')
     game.tap(60, 122) // just below the music button
     expect(game.screen).toBe('menu')
-    game.tap(120, 58) // just right of START NEW GAME's box
+    game.tap(136, 58) // just right of START NEW GAME's box
     expect(game.screen).toBe('menu')
     expect(game.musicOn).toBe(true)
   })

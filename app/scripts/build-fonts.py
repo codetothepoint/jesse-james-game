@@ -1,5 +1,5 @@
 """Writes the game's bitmap faces into src/generated/fonts.ts: the stock text face (AR-13), rasterised,
-and the Wood type card face (AR-21), from its pixel drawings.
+the Book face (AR-21) and the Poster face (AR-34), from their pixel drawings.
 
 Run: npm run fonts   (Python 3 with Pillow; the output is committed, so only a font change needs it)
 
@@ -51,21 +51,25 @@ def rasterise(path: Path, size: int) -> dict:
     return {"height": height, "glyphs": glyphs}
 
 
-def book_face() -> dict:
-    """The Book face (AR-21) from its pixel drawings in assets/fonts/bookface.py."""
+def drawn_face(file: str, capitals_only: bool = False) -> dict:
+    """A face drawn pixel by pixel in assets/fonts/<file> (AR-21, AR-34). A face of capitals only
+    sets lower case in its capitals."""
     import importlib.util
 
-    spec = importlib.util.spec_from_file_location("bookface", FONTS / "bookface.py")
-    book = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(book)
-    glyphs = {" ": [book.SPACE, 0, 0, 0, []]}
-    for ch, art in book.GLYPHS.items():
+    spec = importlib.util.spec_from_file_location(file.removesuffix(".py"), FONTS / file)
+    face = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(face)
+    glyphs = {" ": [face.SPACE, 0, 0, 0, []]}
+    for ch, art in face.GLYPHS.items():
         width = len(art[0])
         rows = [int(row.replace("#", "1").replace(".", "0"), 2) for row in art]
         top = next(i for i, bits in enumerate(rows) if bits)
         bottom = max(i for i, bits in enumerate(rows) if bits) + 1
-        glyphs[ch] = [width + book.GAP, 0, top, width, rows[top:bottom]]
-    return {"height": book.HEIGHT, "glyphs": glyphs}
+        glyphs[ch] = [width + face.GAP, 0, top, width, rows[top:bottom]]
+    if capitals_only:
+        for ch in [c for c in glyphs if "A" <= c <= "Z"]:
+            glyphs[ch.lower()] = glyphs[ch]
+    return {"height": face.HEIGHT, "glyphs": glyphs}
 
 
 def ts_string(s: str) -> str:
@@ -85,7 +89,8 @@ def main() -> None:
         "",
     ]
     faces = [(name, f"{file} at {size} px", rasterise(FONTS / file, size)) for name, (file, size) in FACES.items()]
-    faces.append(("book", "bookface.py, drawn for the game (AR-21)", book_face()))
+    faces.append(("book", "bookface.py, drawn for the game (AR-21)", drawn_face("bookface.py")))
+    faces.append(("poster", "posterface.py, drawn for the game (AR-34)", drawn_face("posterface.py", True)))
     for name, about, data in faces:
         lines.append(f"// {about}")
         lines.append(f"export const {name.upper()}_FONT: FontData = {{")

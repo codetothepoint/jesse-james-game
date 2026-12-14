@@ -176,6 +176,14 @@ The owner (2026-12-13): "The menu items should float to the left with a margin o
 - **Deliverables:** on the main menu the screen sits against the left edge of the safe area; the game is told the housing's width and moves the scene, steam and title right by half of it; unit tests; the browser tests' menu check follows the shift.
 - **Covers:** A-02, F13-R1, F13-R2.
 
+### P04-W16 The menu's lettering
+
+The owner (2026-12-13): "The title and menu font is very bland. Let's spice is up a bit without losing the 8-bit charm."
+
+- **Read:** AR-32, AR-34, F13-R1, F13-R2.
+- **Deliverables:** the Poster face drawn in `app/assets/fonts/posterface.py` and built into `generated/fonts.ts`; the title and the menu's words drawn in it with AR-34's colours, shadow and edge; the buttons' boxes widened to 128 px for the wider words; unit tests.
+- **Covers:** AR-32, AR-34, F13-R1, F13-R2.
+
 ## Review
 
 Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No break of a requirement at runtime; `check`, `check-docs` and a rebuild of the generated files all clean. Findings and what was done (P04-W6):
