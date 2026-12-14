@@ -89,7 +89,7 @@ export function onGestureEnd(canvas: HTMLCanvasElement, handler: () => void): vo
   }
 }
 
-// Keeps the canvas at the largest whole-number scale that fits inside the body's safe area.
+// Keeps the canvas at the scale `scaleFor` picks for the body's safe area (A-02).
 export function fitToWindow(
   presenter: Presenter,
   size: Size,

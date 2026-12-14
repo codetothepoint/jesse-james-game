@@ -82,7 +82,7 @@ test('FL-13 F13-AC6 the picker opens the stand-in level, its second, from its in
   expect(await pixelAt(page, 8, 90)).toEqual([...BLACK])
 })
 
-test('A-02 held upright, the landscape screen shows at phone width, letterboxed, and plays on', async ({
+test('A-02 held upright, the landscape screen fills the phone width, letterboxed, and plays on', async ({
   page,
 }) => {
   await openPaused(page)
@@ -104,8 +104,6 @@ test('A-02 held upright, the landscape screen shows at phone width, letterboxed,
   expect(box.height).toBeLessThan(view.height / 2) // letterboxed: wide and short
   expect(Math.abs(box.x + box.width / 2 - view.width / 2)).toBeLessThanOrEqual(1)
   expect(box.width / box.height).toBeCloseTo(SCREEN.width / SCREEN.height, 2)
-  const dpr = await page.evaluate(() => window.devicePixelRatio)
-  const scale = (box.width * dpr) / SCREEN.width
-  expect(Math.abs(scale - Math.round(scale))).toBeLessThan(0.01)
+  expect(Math.abs(box.width - view.width)).toBeLessThanOrEqual(1) // fills the width
   await expectMenu(page) // turning it changed nothing: still the menu
 })

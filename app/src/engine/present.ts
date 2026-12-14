@@ -1,9 +1,9 @@
 import type { Framebuffer } from './framebuffer.ts'
 
-// The largest whole-number scale at which a w x h screen fits the available area, never below 1.
-// Whole numbers keep every game pixel square on the phone (ADR-0001).
-export function integerScale(w: number, h: number, availW: number, availH: number): number {
-  return Math.max(1, Math.floor(Math.min(availW / w, availH / h)))
+// A-02: the scale at which a w x h screen just fits the available area, not rounded to a whole
+// number, so the screen fills the phone's height held sideways (ADR-0001, amended); never below 1.
+export function fillScale(w: number, h: number, availW: number, availH: number): number {
+  return Math.max(1, Math.min(availW / w, availH / h))
 }
 
 // Copies the framebuffer to a canvas whose backing store is the framebuffer's own size; CSS scales

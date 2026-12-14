@@ -1,18 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { MAX_STEPS_PER_FRAME, stepsFor } from '../../src/engine/loop.ts'
-import { integerScale } from '../../src/engine/present.ts'
+import { fillScale } from '../../src/engine/present.ts'
 
-describe('integerScale', () => {
-  it('picks the largest whole scale that fits', () => {
-    // A 1080x2400 phone screen fits the 180x320 game at 6x (limited by width).
-    expect(integerScale(180, 320, 1080, 2400)).toBe(6)
-    expect(integerScale(180, 320, 1079, 2400)).toBe(5)
+describe('A-02 fillScale', () => {
+  it('fills the height held sideways, not rounded to a whole number', () => {
+    expect(fillScale(320, 180, 2364, 1080)).toBe(6)
+    expect(fillScale(320, 180, 2364, 930)).toBeCloseTo(930 / 180)
   })
-  it('is limited by height in landscape', () => {
-    expect(integerScale(180, 320, 2400, 1080)).toBe(3)
+  it('fills the width held upright', () => {
+    expect(fillScale(320, 180, 1080, 2364)).toBeCloseTo(1080 / 320)
   })
   it('never drops below 1', () => {
-    expect(integerScale(180, 320, 100, 100)).toBe(1)
+    expect(fillScale(320, 180, 100, 100)).toBe(1)
   })
 })
 

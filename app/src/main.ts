@@ -2,7 +2,7 @@ import { markStarted, showError } from './platform/boot.ts'
 import { APP, SCREEN } from './app.ts'
 import { Framebuffer } from './engine/framebuffer.ts'
 import { startLoop } from './engine/loop.ts'
-import { integerScale, Presenter } from './engine/present.ts'
+import { fillScale, Presenter } from './engine/present.ts'
 import { Game } from './game/flow.ts'
 import { RENDER_ORDER, SAMPLE_RATE } from './game/music/index.ts'
 import { renderSounds, SOUND_VOLUME } from './game/sounds.ts'
@@ -75,7 +75,7 @@ function withSound(action: () => void): void {
   }
 }
 
-fitToWindow(presenter, SCREEN, integerScale)
+fitToWindow(presenter, SCREEN, fillScale)
 onTap(canvas, SCREEN, (x, y) => {
   game.tap(x, y)
   withSound(() => {

@@ -4,11 +4,11 @@ import { BLACK, GREY, WHITE } from '../../src/game/colors.ts'
 import { blockAt, openPaused, pixelAt, startPictureLevel, tapAt, tapPastGuard } from './helpers.ts'
 
 // Pass 0 (specs/passes/P00-scaffold.md): the production build loads under the base path, draws into
-// the canvas at a whole-number scale, maps taps to the right game pixel, and is installable.
+// the canvas filling the window (A-02), maps taps to the right game pixel, and is installable.
 // Pass 2 (specs/passes/P02-game-frame.md): held sideways, through the intro and the menu into a
 // level's cut scene and the level, in placeholder shapes.
 
-test('the game screen draws at a whole-number scale', async ({ page }) => {
+test('A-02 the game screen fills the window, height or width', async ({ page }) => {
   await page.goto('')
   await expect(page).toHaveTitle(APP.name)
   const canvas = page.locator('canvas#screen')
@@ -17,14 +17,16 @@ test('the game screen draws at a whole-number scale', async ({ page }) => {
     backingW: el.width,
     backingH: el.height,
     cssW: el.getBoundingClientRect().width,
-    dpr: window.devicePixelRatio,
+    cssH: el.getBoundingClientRect().height,
+    viewW: window.innerWidth,
+    viewH: window.innerHeight,
   }))
   expect(size.backingW).toBe(SCREEN.width)
   expect(size.backingH).toBe(SCREEN.height)
-  const devicePixelsPerGamePixel = (size.cssW * size.dpr) / SCREEN.width
-  expect(Math.abs(devicePixelsPerGamePixel - Math.round(devicePixelsPerGamePixel))).toBeLessThan(
-    0.01,
-  )
+  // It touches the window's sides or its top and bottom, whichever comes first.
+  const fillsWidth = Math.abs(size.cssW - size.viewW) <= 1
+  const fillsHeight = Math.abs(size.cssH - size.viewH) <= 1
+  expect(fillsWidth || fillsHeight).toBe(true)
   // The first frame has been drawn: something on the black screen is lit.
   const lit = () =>
     canvas.evaluate((el: HTMLCanvasElement) => {
