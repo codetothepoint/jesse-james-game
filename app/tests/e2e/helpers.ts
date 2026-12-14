@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 import { SCREEN } from '../../src/app.ts'
 import { Framebuffer } from '../../src/engine/framebuffer.ts'
-import { drawMenu } from '../../src/game/menu.ts'
+import { drawMenu, menuShift } from '../../src/game/menu.ts'
 
 // Shared steps for the browser tests. Coordinates are game pixels (320 x 180).
 
@@ -77,18 +77,26 @@ export async function startLevel(page: Page): Promise<void> {
   await tapPastGuard(page, BUTTON.start.x, BUTTON.start.y)
 }
 
-// The main menu as the game draws it (F13-R1, AR-32), and points on it that no button covers:
-// the scene's lower right, the title, Jesse.
-const MENU = new Framebuffer(SCREEN.width, SCREEN.height)
-drawMenu(MENU, true, false)
+// The main menu as the game draws it (F13-R1, AR-32), moved right on a wide window as the game
+// moves it (A-02), and points on it that no button covers: the scene's lower right, the title, Jesse.
+async function menuAsDrawn(page: Page): Promise<Framebuffer> {
+  const housing = await page.locator('canvas#screen').evaluate((el: HTMLCanvasElement) => {
+    const scale = el.getBoundingClientRect().width / el.width
+    return document.body.clientWidth / scale - el.width
+  })
+  const fb = new Framebuffer(SCREEN.width, SCREEN.height)
+  drawMenu(fb, true, false, 0, menuShift(housing))
+  return fb
+}
 const MENU_POINTS = [
   [300, 170],
   [160, 20],
   [250, 100],
 ] as const
 export async function isMenu(page: Page): Promise<boolean> {
+  const menu = await menuAsDrawn(page)
   for (const [x, y] of MENU_POINTS)
-    if ((await pixelAt(page, x, y)).join() !== MENU.get(x, y).join()) return false
+    if ((await pixelAt(page, x, y)).join() !== menu.get(x, y).join()) return false
   return true
 }
 export async function expectMenu(page: Page): Promise<void> {

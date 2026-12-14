@@ -89,11 +89,13 @@ export function onGestureEnd(canvas: HTMLCanvasElement, handler: () => void): vo
   }
 }
 
-// Keeps the canvas at the scale `scaleFor` picks for the body's safe area (A-02).
+// Keeps the canvas at the scale `scaleFor` picks for the body's safe area (A-02), and tells
+// `onHousing` how wide the safe area is beyond the screen, in game pixels.
 export function fitToWindow(
   presenter: Presenter,
   size: Size,
   scaleFor: (w: number, h: number, availW: number, availH: number) => number,
+  onHousing: (width: number) => void = () => undefined,
 ): void {
   const fit = (): void => {
     const dpr = window.devicePixelRatio || 1
@@ -106,6 +108,7 @@ export function fitToWindow(
     // Scale in device pixels so game pixels land on whole device pixels, then convert to CSS.
     const deviceScale = scaleFor(size.width, size.height, availW * dpr, availH * dpr)
     presenter.fit(deviceScale / dpr)
+    onHousing(Math.max(0, (availW * dpr) / deviceScale - size.width))
   }
   fit()
   window.addEventListener('resize', fit)

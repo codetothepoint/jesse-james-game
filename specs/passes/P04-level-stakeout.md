@@ -160,6 +160,14 @@ The owner (2026-12-13): "The menu button should be a bit smaller and should only
 - **Deliverables:** the chevron in place of the MENU button, with its smaller tap area; tests named by ID.
 - **Covers:** F13-R10, AR-33, TX-52.
 
+### P04-W15 The menu's words against the left edge
+
+The owner (2026-12-13): "The menu items should float to the left with a margin on the left of the text."
+
+- **Read:** A-02, F13-R1, F13-R2.
+- **Deliverables:** on the main menu the screen sits against the left edge of the safe area; the game is told the housing's width and moves the scene, steam and title right by half of it; unit tests; the browser tests' menu check follows the shift.
+- **Covers:** A-02, F13-R1, F13-R2.
+
 ## Review
 
 Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No break of a requirement at runtime; `check`, `check-docs` and a rebuild of the generated files all clean. Findings and what was done (P04-W6):

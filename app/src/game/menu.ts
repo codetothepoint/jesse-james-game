@@ -70,6 +70,11 @@ export const TITLE_SCALES = [1, 2] as const
 // AR-32: where the 320 x 180 scene's top-left corner sits on the screen. MENU_SCENE is the
 // widened scene, placed so its middle is that 320 x 180 scene; the rest falls off the screen.
 export const MENU_SCENE_AT = { x: 0, y: 16 } as const
+// A-02: on a screen wider than 16:9 the scene, steam and title move right by half the housing's
+// width W (game pixels), at most as far as the wider scene reaches past the screen's left edge.
+export const MAX_MENU_SHIFT = 96
+export const menuShift = (housing: number): number =>
+  Math.max(0, Math.min(MAX_MENU_SHIFT, Math.floor(housing / 2 + 1e-6)))
 
 // F13-R8: BACK at (8, 8), 64 x 20; level buttons 200 x 20, tops at y = 40, 66, 92, 118, 144.
 export const BACK_BUTTON: Box = { x: 8, y: 8, w: 64, h: 20 }
@@ -159,12 +164,19 @@ export function drawMenuItem(fb: Framebuffer, box: Box, word: string): void {
 }
 
 // The main menu, `t` seconds after it opened (the steam's clock).
-export function drawMenu(fb: Framebuffer, musicOn: boolean, canResume = false, t = 0): void {
+export function drawMenu(
+  fb: Framebuffer,
+  musicOn: boolean,
+  canResume = false,
+  t = 0,
+  shift = 0, // A-02: menuShift
+): void {
   fb.clear(BLACK)
-  MENU_SCENE.draw(fb, MENU_SCENE_AT.x, MENU_SCENE_AT.y) // AR-32
-  drawSteam(fb, t, MENU_SCENE_AT.x, MENU_SCENE_AT.y)
+  MENU_SCENE.draw(fb, MENU_SCENE_AT.x + shift, MENU_SCENE_AT.y) // AR-32
+  drawSteam(fb, t, MENU_SCENE_AT.x + shift, MENU_SCENE_AT.y)
   TITLE.forEach((line, i) => {
-    drawOutlined(fb, CARD_FONT, line, WIDTH / 2, TITLE_TOPS[i] ?? 0, 'center', TITLE_SCALES[i])
+    const top = TITLE_TOPS[i] ?? 0
+    drawOutlined(fb, CARD_FONT, line, WIDTH / 2 + shift, top, 'center', TITLE_SCALES[i])
   }) // F13-R1
   const buttons = canResume ? RESUME_MENU_BUTTONS : MENU_BUTTONS
   if (canResume) drawMenuItem(fb, RESUME_MENU_BUTTONS.resume, RESUME) // F13-R12
@@ -176,9 +188,9 @@ export function drawMenu(fb: Framebuffer, musicOn: boolean, canResume = false, t
 
 // A-02, AR-32: the housing round the screen while the main menu shows: the widened scene, the
 // screen's top-left corner at (frameX, frameY) in fb, black past the scene's edges.
-export function drawMenuBackdrop(fb: Framebuffer, frameX: number, frameY: number): void {
+export function drawMenuBackdrop(fb: Framebuffer, frameX: number, frameY: number, shift = 0): void {
   fb.clear(BLACK)
-  MENU_SCENE.draw(fb, frameX + MENU_SCENE_AT.x, frameY + MENU_SCENE_AT.y)
+  MENU_SCENE.draw(fb, frameX + MENU_SCENE_AT.x + shift, frameY + MENU_SCENE_AT.y)
 }
 
 // F13-R10, AR-33: the MENU button, drawn over a screen of play: a light grey chevron pointing

@@ -75,7 +75,9 @@ function withSound(action: () => void): void {
   }
 }
 
-fitToWindow(presenter, SCREEN, fillScale)
+fitToWindow(presenter, SCREEN, fillScale, (housing) => {
+  game.setHousing(housing) // A-02
+})
 onTap(canvas, SCREEN, (x, y) => {
   game.tap(x, y)
   withSound(() => {
@@ -110,6 +112,7 @@ startLoop({
     guarded(() => {
       game.draw(fb)
       presenter.present(fb)
+      document.body.classList.toggle('jjg-left', game.frameAlign() === 'left') // A-02
       backdrop.update(game.backdrop(), (bfb, x, y) => {
         game.drawBackdrop(bfb, x, y)
       })

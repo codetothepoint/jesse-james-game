@@ -31,6 +31,10 @@ canvas {
   position: relative;
   z-index: 1;
 }
+/* A-02: on the main menu the screen sits against the safe area's left edge. */
+body.jjg-left {
+  justify-content: flex-start;
+}
 /* A-02: the backdrop fills the housing behind the screen while it has something to show (the main
    menu's wider scene, AR-32); platform/backdrop.ts sizes and places it. */
 #backdrop {

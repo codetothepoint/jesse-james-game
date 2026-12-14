@@ -10,6 +10,7 @@ import {
   inBox,
   MENU_BUTTON,
   menuButtonAt,
+  menuShift,
   pickerButtonAt,
 } from './menu.ts'
 import type { PieceName } from './music/index.ts'
@@ -102,6 +103,7 @@ export class Game implements Scene {
   #paused: Paused | null = null
   #buzzAge = Infinity // AU-20: seconds since the last buzz began
   #dip = 0 // AU-20: how far the music has dipped, 0 (none) to 1 (down to DIP_TO)
+  #housing = 0 // A-02: the width of the housing round the screen, in game pixels
 
   // `random` is for levels that play by chance; the stakeout needs none.
   constructor(random: Random, options: GameOptions = {}) {
@@ -380,6 +382,16 @@ export class Game implements Scene {
     return { piece: 'woods', volume: WOODS_VOLUME, loop: true, take: this.#stakeoutTakes }
   }
 
+  // A-02: told by the platform how wide the housing round the screen is, in game pixels.
+  setHousing(width: number): void {
+    this.#housing = width
+  }
+
+  // A-02: the main menu sits against the left edge, so its words do; other screens are centred.
+  frameAlign(): 'left' | 'center' {
+    return this.screen === 'menu' ? 'left' : 'center'
+  }
+
   // A-02: what fills the housing round the screen: 'menu' (the menu scene's wider surroundings,
   // AR-32) while the main menu shows, or null for black.
   backdrop(): 'menu' | null {
@@ -388,7 +400,7 @@ export class Game implements Scene {
 
   // A-02: draws the housing's picture, the screen's top-left corner at (frameX, frameY) in fb.
   drawBackdrop(fb: Framebuffer, frameX: number, frameY: number): void {
-    if (this.backdrop() === 'menu') drawMenuBackdrop(fb, frameX, frameY)
+    if (this.backdrop() === 'menu') drawMenuBackdrop(fb, frameX, frameY, menuShift(this.#housing))
     else fb.clear(BLACK)
   }
 
@@ -403,7 +415,7 @@ export class Game implements Scene {
         this.run.draw(fb)
         return
       case 'menu':
-        drawMenu(fb, this.musicOn, this.canResume, this.since)
+        drawMenu(fb, this.musicOn, this.canResume, this.since, menuShift(this.#housing))
         return
       case 'picker':
         drawPicker(fb)
