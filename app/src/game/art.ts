@@ -1,3 +1,4 @@
+import type { Rgb } from '../engine/color.ts'
 import { Picture } from '../engine/image.ts'
 import type { Direction } from './swipe.ts'
 import {
@@ -8,11 +9,10 @@ import {
   MAP_BUSH,
   MAP_EDGE,
   MAP_FRANK,
-  MAP_GROUND,
+  MAP_FIELD,
   MAP_ROCK,
   MAP_TREE,
-  MAP_TWIG,
-  MAP_TWIG_BROKEN,
+  MAP_TWIG_SHADES,
   MENU_SCENE as MENU_SCENE_DATA,
   MENU_STEAM as MENU_STEAM_DATA,
   PORTRAIT_BOB,
@@ -40,13 +40,14 @@ export const PORTRAITS: Readonly<Record<Speaker, Picture>> = {
 
 // AR-30: the stakeout's map from above, on the scene's colours.
 export const MAP = {
-  ground: MAP_GROUND.map((data) => new Picture(data)),
+  // The ground, one field wider than the screen: its `left` is where it sits on the screen.
+  field: new Picture(MAP_FIELD),
   edge: new Picture(MAP_EDGE),
   rock: new Picture(MAP_ROCK),
   bush: new Picture(MAP_BUSH),
   tree: new Picture(MAP_TREE),
-  twig: new Picture(MAP_TWIG),
-  twigBroken: new Picture(MAP_TWIG_BROKEN),
+  // A twig's shadow, then its dark, middle and light colour (stakeout-twig.ts draws each twig).
+  twigShades: MAP_TWIG_SHADES.map((n): Rgb => [(n >> 16) & 255, (n >> 8) & 255, n & 255]),
   bob: {
     up: new Picture(MAP_BOB_UP),
     down: new Picture(MAP_BOB_DOWN),

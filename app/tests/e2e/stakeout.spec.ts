@@ -50,7 +50,7 @@ test('F06-R8 F06-R9 F06-R12 F06-R2 START opens the stakeout: intro, card, map, a
   await tapPastGuard(page, 160, 90) // closes it at once
   await page.clock.runFor(100)
   expect(await pixelAt(page, 42, 90)).not.toEqual([...CARD_DARK_TEAL])
-  // F06-R2: a swipe right moves Bob off his start square (column 9, row 10; a tree is above it).
+  // F06-R2: a swipe right moves Bob off his start square (column 9, row 10).
   const before = await blockAt(page, 152, 170, 6)
   await swipe(page, 120, 120, 40, 0)
   await page.clock.runFor(400)

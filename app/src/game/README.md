@@ -19,6 +19,7 @@ Scenes and the rules the spec describes. Everything is drawn in placeholder shap
 | `stakeout-layout.ts`        | The stakeout's layout, the one place to redesign the map (F06-R17)                                                                                                     |
 | `stakeout-scenes.ts`        | The stakeout's animated intro and outro shots (F06-R8, F06-R7)                                                                                                         |
 | `stakeout-draw.ts`          | The stakeout map from above, Bob, Frank, the bubble and the objective card (AR-30, AR-31)                                                                              |
+| `stakeout-twig.ts`          | Each twig on the map drawn from its own square's seed, whole or snapped (AR-30)                                                                                        |
 | `swipe.ts`                  | A touch's movement to a swipe direction or a tap (F06-R2)                                                                                                              |
 | `sounds.ts`                 | The stakeout's sounds as scores: the snap, footsteps, Bob's mind (one-shot) and the woods (a loop) (AU-15, AU-17 to AU-19)                                             |
 | `colors.ts`                 | The five placeholder greys (AR-14) and AR-19's eight colours for cards                                                                                                 |

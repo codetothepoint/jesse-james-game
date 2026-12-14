@@ -282,6 +282,13 @@ def encode(name, comment, left, top, rows):
 MAP = ART / "stakeout-map"
 SCENE_COLOURS = 48  # the scene's palette the map is put on (OQ-19)
 GROUND_LIGHT = 0.72  # the ground darkened, so the twigs show
+FIELD_W, FIELD_H = 400, 180  # the ground field: wide enough for a screen wider than 16:9
+FIELD_LEFT = (FIELD_W - 320) // 2  # the field's x at the screen's left edge
+FIELD_SEED = 30
+MOSS = (88, 96, 46)  # the scene's moss green, mixed a little into some patches of ground
+BOB_OUTLINE = (255, 246, 210)  # light cream round Bob, so the player always finds him
+FRANK_OUTLINE = (176, 158, 118)  # a dimmer tan round Frank
+SHADOW = (20, 18, 14)  # a twig's shadow
 TWIG_LIGHT = 1.35  # and the twig lightened
 EDGE_LIGHT = 0.55  # the rails far below in the cut's shadow
 TREE_LIGHT = 0.7  # the trees a little darker than made, as in the scene's shade
@@ -344,6 +351,93 @@ def ground_looks(pal):
     return looks
 
 
+def smooth_noise(rnd, w, h, step):
+    """Values 0..1 on a coarse grid every `step` px, blended between, so they change slowly."""
+    gw, gh = w // step + 2, h // step + 2
+    grid = [[rnd.random() for _ in range(gw)] for _ in range(gh)]
+
+    def at(x, y):
+        fx, fy = x / step, y / step
+        i, j = int(fx), int(fy)
+        tx, ty = fx - i, fy - j
+        tx, ty = tx * tx * (3 - 2 * tx), ty * ty * (3 - 2 * ty)
+        top = grid[j][i] * (1 - tx) + grid[j][i + 1] * tx
+        bottom = grid[j + 1][i] * (1 - tx) + grid[j + 1][i + 1] * tx
+        return top * (1 - ty) + bottom * ty
+
+    return at
+
+
+def ground_field(pal):
+    """AR-30: one continuous field of ground with no squares in it: round patches of the two ground
+    tiles, turned and flipped, laid over each other at random places, then lit unevenly in broad
+    patches, some a little mossy, darkened and put on the scene's colours."""
+    rnd = random.Random(FIELD_SEED)
+    T = Image.Transpose
+    sources = []
+    for name in ("ground-1.png", "ground-2.png"):
+        tile = Image.open(MAP / name).convert("RGB")
+        for t in (None, T.ROTATE_90, T.ROTATE_180, T.ROTATE_270, T.FLIP_LEFT_RIGHT, T.FLIP_TOP_BOTTOM):
+            turned = tile if t is None else tile.transpose(t)
+            big = Image.new("RGB", (48, 48))
+            for i in range(3):
+                for j in range(3):
+                    big.paste(turned, (i * 16, j * 16))
+            sources.append(big)
+    field = Image.new("RGB", (FIELD_W, FIELD_H))
+    for y in range(-7, FIELD_H, 48):
+        for x in range(-11, FIELD_W, 48):
+            field.paste(sources[0], (x, y))
+    for _ in range(FIELD_W * FIELD_H // 50):
+        r = rnd.uniform(4.5, 9.5)
+        size = int(2 * r) + 2
+        mask = Image.new("L", (size, size))
+        mp = mask.load()
+        for y in range(size):
+            for x in range(size):
+                d = ((x + 0.5 - size / 2) ** 2 + (y + 0.5 - size / 2) ** 2) ** 0.5 / r
+                mp[x, y] = 255 if d + rnd.uniform(-0.2, 0.2) < 1 else 0
+        ox, oy = rnd.randrange(16), rnd.randrange(16)
+        patch = rnd.choice(sources).crop((ox, oy, ox + size, oy + size))
+        field.paste(patch, (rnd.randrange(-size, FIELD_W), rnd.randrange(-size, FIELD_H)), mask)
+    light = smooth_noise(rnd, FIELD_W, FIELD_H, 28)
+    detail = smooth_noise(rnd, FIELD_W, FIELD_H, 9)
+    moss = smooth_noise(rnd, FIELD_W, FIELD_H, 36)
+    px = field.load()
+    for y in range(FIELD_H):
+        for x in range(FIELD_W):
+            lit = GROUND_LIGHT * (0.78 + 0.34 * light(x, y) + 0.12 * (detail(x, y) - 0.5))
+            m = max(0.0, moss(x, y) - 0.6) * 0.9
+            c = px[x, y]
+            px[x, y] = tuple(min(255, round((c[i] * (1 - m) + MOSS[i] * m) * lit)) for i in range(3))
+    return on_scene(field, pal)
+
+
+def outlined(rows, colour):
+    """rows with a 1 px outline of `colour` round the figure, so it stands out from the ground."""
+    h, w = len(rows), len(rows[0])
+    solid = lambda x, y: 0 <= x < w and 0 <= y < h and rows[y][x] is not None
+    out = [[None] * (w + 2) for _ in range(h + 2)]
+    for y in range(-1, h + 1):
+        for x in range(-1, w + 1):
+            if solid(x, y):
+                out[y + 1][x + 1] = rows[y][x]
+            elif any(solid(x + dx, y + dy) for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1))):
+                out[y + 1][x + 1] = colour
+    return out
+
+
+def twig_shades(pal):
+    """AR-30: the colours a twig is drawn in: its shadow, then the twig tile's darkest, middle and
+    lightest colour once lit and put on the scene."""
+    colours = sorted({c for row in on_scene(Image.open(MAP / "twig.png"), pal, TWIG_LIGHT) for c in row if c}, key=lum)
+    shades = [nearest(pal, SHADOW, {}), colours[0], colours[len(colours) // 2], colours[-1]]
+    return (
+        "// AR-30: a twig's shadow, and its darkest, middle and lightest colour, as 0xrrggbb\n"
+        f"export const MAP_TWIG_SHADES: readonly number[] = [{', '.join('0x%02x%02x%02x' % c for c in shades)}]\n"
+    )
+
+
 def edge_tile(pal, ground):
     """The edge of the cut: the rails far below in shadow, then the cut's dark face and the lit lip
     of the ground at the bottom of the square."""
@@ -356,21 +450,6 @@ def edge_tile(pal, ground):
     lip.putdata([tuple(min(255, round(v * 1.3)) for v in c) + (255,) for c in ground[1] + ground[2]])
     rows[14], rows[15] = on_scene(lip, pal)
     return rows
-
-
-def broken_twig(rows):
-    """The twig snapped in the middle: its left half moved down and left, its right half up and right."""
-    h, w = len(rows), len(rows[0])
-    out = [[None] * w for _ in range(h)]
-    for y in range(h):
-        for x in range(w):
-            c = rows[y][x]
-            if c is None:
-                continue
-            dx, dy = (-1, 1) if x < w // 2 else (1, -1)
-            if 0 <= x + dx < w and 0 <= y + dy < h:
-                out[y + dy][x + dx] = c
-    return out
 
 
 def figure(img, box=None):
@@ -405,7 +484,7 @@ def crouched(img):
 def map_parts(scene):
     pal = scene_palette(scene)
     ground = ground_looks(pal)
-    twig = on_scene(Image.open(MAP / "twig.png"), pal, TWIG_LIGHT)
+    bob_line, frank_line = nearest(pal, BOB_OUTLINE, {}), nearest(pal, FRANK_OUTLINE, {})
     bob_sheet = Image.open(ART / "ch-01-bob" / "turnaround-sheet.png")
     frank_sheet = Image.open(ART / "ch-03-frank" / "turnaround-sheet.png")
     bob = {
@@ -415,24 +494,17 @@ def map_parts(scene):
         "LEFT": figure(bob_sheet, cell(bob_sheet, 2, 1)),
     }
     frank = crouched(figure(frank_sheet, cell(frank_sheet, 1, 2)))
-    parts = []
-    for i, rows in enumerate(ground):
-        parts.append(encode(f"MAP_GROUND_{i}", f"AR-30: the ground, look {i}", 0, 0, rows))
-    parts.append(
-        "// AR-30: the ground's eight looks, picked a square at a time\n"
-        f"export const MAP_GROUND: readonly ImageData[] = [{', '.join(f'MAP_GROUND_{i}' for i in range(len(ground)))}]\n"
-    )
-    parts += [
+    parts = [
+        encode("MAP_FIELD", "AR-30: the ground, one field; its x 40 is the screen's left edge", -FIELD_LEFT, 0, ground_field(pal)),
+        twig_shades(pal),
         encode("MAP_EDGE", "AR-30: the edge of the cut, the rails far below", 0, 0, edge_tile(pal, ground[0])),
         encode("MAP_ROCK", "AR-30: a rock", 0, 0, on_scene(Image.open(MAP / "rock.png"), pal)),
         encode("MAP_BUSH", "AR-30: a bush", 0, 0, on_scene(olive(Image.open(MAP / "bush.png"), BUSH_LIGHT), pal)),
         encode("MAP_TREE", "AR-30: a tree, two squares tall, its foot in the bottom square", 0, 0, on_scene(Image.open(MAP / "tree.png"), pal, TREE_LIGHT)),
-        encode("MAP_TWIG", "AR-30: a twig", 0, 0, twig),
-        encode("MAP_TWIG_BROKEN", "AR-30: a snapped twig", 0, 0, broken_twig(twig)),
     ]
     for facing, img in bob.items():
-        parts.append(encode(f"MAP_BOB_{facing}", f"AR-30: Bob on the map, facing {facing.lower()}", 0, 0, on_scene(img, pal)))
-    parts.append(encode("MAP_FRANK", "AR-30: Frank on the map, crouched, his back to us", 0, 0, on_scene(frank, pal)))
+        parts.append(encode(f"MAP_BOB_{facing}", f"AR-30: Bob on the map, facing {facing.lower()}", 0, 0, outlined(on_scene(img, pal), bob_line)))
+    parts.append(encode("MAP_FRANK", "AR-30: Frank on the map, crouched, his back to us", 0, 0, outlined(on_scene(frank, pal), frank_line)))
     return parts
 
 

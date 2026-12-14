@@ -160,6 +160,14 @@ The owner (2026-12-13): "The menu button should be a bit smaller and should only
 - **Deliverables:** the chevron in place of the MENU button, with its smaller tap area; tests named by ID.
 - **Covers:** F13-R10, AR-33, TX-52.
 
+### P04-W14 The map reworked
+
+The owner's feedback of 2026-12-14 on the stakeout's map: "The contrast between the map and the two figures is not enough to clearly see where the player is. The map is way too "grid" looking. It should have more of an organic look with less clutter. Each twig should be unique and there should not be a path that avoids twigs entirely. You should always step on at least one twig to get to Frank."
+
+- **Read:** AR-30, AR-20, F06-R3, F06-R17, the layout.
+- **Deliverables:** a new, sparser layout with a line of brush across it whose gaps are twigs; the continuous ground field, the outlined figures and the twigs' colours from `build-art.py` (no new Retro Diffusion art); objects nudged and mirrored per square; each twig drawn from its own seed; no vignette on the map; unit tests (F06-AC4 reversed, every twig unlike the others).
+- **Covers:** AR-20, AR-30, F06-R3, F06-AC4.
+
 ## Review
 
 Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No break of a requirement at runtime; `check`, `check-docs` and a rebuild of the generated files all clean. Findings and what was done (P04-W6):
