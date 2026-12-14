@@ -113,9 +113,13 @@ startLoop({
       game.draw(fb)
       presenter.present(fb)
       document.body.classList.toggle('jjg-left', game.frameAlign() === 'left') // A-02
-      backdrop.update(game.backdrop(), (bfb, x, y) => {
-        game.drawBackdrop(bfb, x, y)
-      })
+      backdrop.update(
+        game.backdrop(),
+        (bfb, x, y) => {
+          game.drawBackdrop(bfb, x, y)
+        },
+        game.backdropStep(), // AR-32: the fire and smoke move in the housing too
+      )
       markStarted()
     })
   },

@@ -15,6 +15,8 @@ import {
   MAP_TWIG_SHADES,
   MENU_SCENE as MENU_SCENE_DATA,
   MENU_STEAM as MENU_STEAM_DATA,
+  MENU_FIRE as MENU_FIRE_DATA,
+  MENU_SMOKE as MENU_SMOKE_DATA,
   PORTRAIT_BOB,
   PORTRAIT_FRANK,
   STAKEOUT_BOB,
@@ -61,3 +63,5 @@ export const MAP = {
 export const MENU_SCENE = new Picture(MENU_SCENE_DATA)
 // AR-32: its train's steam, with a little sky round it, placed in the scene by its left and top.
 export const MENU_STEAM = new Picture(MENU_STEAM_DATA)
+export const MENU_FIRE = new Picture(MENU_FIRE_DATA)
+export const MENU_SMOKE = new Picture(MENU_SMOKE_DATA)

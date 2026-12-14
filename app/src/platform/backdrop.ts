@@ -30,8 +30,9 @@ export class Backdrop {
     canvas.style.display = 'none'
   }
 
-  // Each frame: `name` says what the backdrop shows (null: nothing, the housing stays black).
-  update(name: string | null, draw: BackdropDraw): void {
+  // Each frame: `name` says what the backdrop shows (null: nothing, the housing stays black) and
+  // `step` which step of its movement; it is redrawn only when one of them or the layout changes.
+  update(name: string | null, draw: BackdropDraw, step = 0): void {
     if (name === null) {
       if (this.#drawn !== '') this.#canvas.style.display = 'none'
       this.#drawn = ''
@@ -42,7 +43,7 @@ export class Backdrop {
     if (!(scale > 0)) return
     const viewW = window.innerWidth
     const viewH = window.innerHeight
-    const key = [name, rect.left, rect.top, rect.width, viewW, viewH].join()
+    const key = [name, step, rect.left, rect.top, rect.width, viewW, viewH].join()
     if (key === this.#drawn) return
     const left = Math.max(0, Math.ceil(rect.left / scale - EPSILON))
     const top = Math.max(0, Math.ceil(rect.top / scale - EPSILON))

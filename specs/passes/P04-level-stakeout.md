@@ -192,6 +192,14 @@ The owner (2026-12-13), on the menu's scene: remove the seam, the railroad track
 - **Deliverables:** the repainted `wide.png` and `scene.png` in `app/assets/art/menu/` with their records and the collage that fed the pass (`source/`); the steam's box moved to the new train in `scripts/build-art.py`; the steam's wave starts at the new stack; unit tests.
 - **Covers:** AR-26, AR-32.
 
+### P04-W18 The depot's fire and smoke move
+
+The owner (2026-12-13): "Let's also animate the flames and smoke coming off the roof of the building."
+
+- **Read:** A-02, AR-32.
+- **Deliverables:** the flames and the roof smoke cut from `wide.png` as two layers by `scripts/build-art.py`; on the main menu they ripple in steps, 8 a second, on the screen and in the housing round it, which is redrawn once a step; unit tests.
+- **Covers:** A-02, AR-32.
+
 ## Review
 
 Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No break of a requirement at runtime; `check`, `check-docs` and a rebuild of the generated files all clean. Findings and what was done (P04-W6):

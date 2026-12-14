@@ -2,7 +2,8 @@ import { drawText, textWidth } from '../engine/font.ts'
 import type { Framebuffer } from '../engine/framebuffer.ts'
 import { hex } from '../engine/color.ts'
 import type { Rgb } from '../engine/color.ts'
-import { MENU_SCENE, MENU_STEAM } from './art.ts'
+import { MENU_FIRE, MENU_SCENE, MENU_SMOKE, MENU_STEAM } from './art.ts'
+import type { Picture } from '../engine/image.ts'
 import { BLACK, DARK, GREY, LIGHT, WHITE } from './colors.ts'
 import { FONT, MENU_FONT } from './fonts.ts'
 import { LEVEL_LIST } from './levels.ts'
@@ -116,20 +117,62 @@ export function steamShift(x: number, y: number, t: number): readonly [number, n
   return [Math.round(amp * Math.sin(phase)), Math.round(0.7 * amp * Math.cos(phase + x / 17))]
 }
 
-// Draws the steam at time t over the scene drawn with its top-left corner at (ox, oy). A pixel
-// whose shifted source falls outside the steam keeps the scene's own colour.
-export function drawSteam(fb: Framebuffer, t: number, ox: number, oy: number): void {
-  const s = MENU_STEAM
+type Shift = (x: number, y: number, t: number) => readonly [number, number]
+
+// Draws a layer of the scene (steam, fire, smoke) at time t over the scene drawn with its top-left
+// corner at (ox, oy): each pixel shows the layer's pixel `shift` away. A pixel whose shifted source
+// falls outside the layer keeps the scene's own colour.
+function drawRipple(
+  fb: Framebuffer,
+  s: Picture,
+  shift: Shift,
+  t: number,
+  ox: number,
+  oy: number,
+): void {
   for (let j = 0; j < s.height; j += 1)
     for (let i = 0; i < s.width; i += 1) {
       if (!s.at(i, j)) continue
-      const [dx, dy] = steamShift(s.left + i, s.top + j, t)
+      const [dx, dy] = shift(s.left + i, s.top + j, t)
       const si = i - dx
       const sj = j - dy
       if (si < 0 || sj < 0 || si >= s.width || sj >= s.height) continue
       const color = s.at(si, sj)
       if (color) fb.set(ox + s.left + i, oy + s.top + j, color)
     }
+}
+
+export function drawSteam(fb: Framebuffer, t: number, ox: number, oy: number): void {
+  drawRipple(fb, MENU_STEAM, steamShift, t, ox, oy)
+}
+
+// AR-32: the depot's flames and the smoke off its roof move in steps, FIRE_RATE a second (so the
+// housing round the screen, redrawn once a step, keeps up with the screen). The flames lick up:
+// each pixel shows the flame 0 to 2 px below it and up to 1 px aside, over FIRE_PERIOD seconds.
+// The smoke rolls up and drifts, up to 2 px, over SMOKE_PERIOD seconds.
+export const FIRE_RATE = 8
+export const FIRE_PERIOD = 1
+export const SMOKE_PERIOD = 4
+const step = (t: number, period: number): number =>
+  Math.floor((t % period) * FIRE_RATE) / (period * FIRE_RATE)
+
+export function fireShift(x: number, y: number, t: number): readonly [number, number] {
+  const phase = 2 * Math.PI * (step(t, FIRE_PERIOD) + y / 9 - x / 23)
+  return [Math.round(0.8 * Math.sin(phase + x / 5)), Math.round(1 - Math.cos(phase))]
+}
+
+export function smokeShift(x: number, y: number, t: number): readonly [number, number] {
+  const amp = Math.min(2, 1 + Math.max(0, 60 - y) / 50)
+  const phase = 2 * Math.PI * (step(t, SMOKE_PERIOD) + y / 30 - x / 50)
+  return [
+    Math.round(0.6 * amp * Math.sin(phase + y / 13)),
+    Math.round((amp / 2) * (1 - Math.cos(phase))),
+  ]
+}
+
+export function drawFire(fb: Framebuffer, t: number, ox: number, oy: number): void {
+  drawRipple(fb, MENU_SMOKE, smokeShift, t, ox, oy)
+  drawRipple(fb, MENU_FIRE, fireShift, t, ox, oy)
 }
 
 // AR-34: the menu's lettering. Each row of the Poster face takes its colour from a ramp (the
@@ -225,7 +268,7 @@ export function drawMenuItem(fb: Framebuffer, box: Box, word: string): void {
   drawPoster(fb, word, box.x + ITEM_TEXT_X - ITEM_X, box.y + ITEM_TEXT_DOWN, WORD_RAMP, 1)
 }
 
-// The main menu, `t` seconds after it opened (the steam's clock).
+// The main menu, `t` seconds after it opened (the clock of its steam, fire and smoke).
 export function drawMenu(
   fb: Framebuffer,
   musicOn: boolean,
@@ -236,6 +279,7 @@ export function drawMenu(
   fb.clear(BLACK)
   MENU_SCENE.draw(fb, MENU_SCENE_AT.x + shift, MENU_SCENE_AT.y) // AR-32
   drawSteam(fb, t, MENU_SCENE_AT.x + shift, MENU_SCENE_AT.y)
+  drawFire(fb, t, MENU_SCENE_AT.x + shift, MENU_SCENE_AT.y)
   TITLE.forEach((line, i) => {
     const top = TITLE_TOPS[i] ?? 0
     drawPoster(
@@ -258,10 +302,20 @@ export function drawMenu(
 }
 
 // A-02, AR-32: the housing round the screen while the main menu shows: the widened scene, the
-// screen's top-left corner at (frameX, frameY) in fb, black past the scene's edges.
-export function drawMenuBackdrop(fb: Framebuffer, frameX: number, frameY: number, shift = 0): void {
+// screen's top-left corner at (frameX, frameY) in fb, black past the scene's edges, its fire and
+// smoke at time t (they reach past the screen's right edge).
+export function drawMenuBackdrop(
+  fb: Framebuffer,
+  frameX: number,
+  frameY: number,
+  shift = 0,
+  t = 0,
+): void {
   fb.clear(BLACK)
-  MENU_SCENE.draw(fb, frameX + MENU_SCENE_AT.x + shift, frameY + MENU_SCENE_AT.y)
+  const x = frameX + MENU_SCENE_AT.x + shift
+  const y = frameY + MENU_SCENE_AT.y
+  MENU_SCENE.draw(fb, x, y)
+  drawFire(fb, t, x, y)
 }
 
 // F13-R10, AR-33: the MENU button, drawn over a screen of play: a light grey chevron pointing

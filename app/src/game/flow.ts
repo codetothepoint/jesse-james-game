@@ -5,6 +5,7 @@ import { FINAL_SCENES, INTRO, LEVEL_LIST } from './levels.ts'
 import {
   drawMenu,
   drawMenuBackdrop,
+  FIRE_RATE,
   drawMenuButton,
   drawPicker,
   inBox,
@@ -398,9 +399,22 @@ export class Game implements Scene {
     return this.screen === 'menu' ? 'menu' : null
   }
 
+  // A-02, AR-32: which step of the backdrop's movement shows (the menu's fire and smoke move
+  // FIRE_RATE steps a second); the housing is redrawn only when this changes.
+  backdropStep(): number {
+    return this.backdrop() === 'menu' ? Math.floor(this.since * FIRE_RATE) : 0
+  }
+
   // A-02: draws the housing's picture, the screen's top-left corner at (frameX, frameY) in fb.
   drawBackdrop(fb: Framebuffer, frameX: number, frameY: number): void {
-    if (this.backdrop() === 'menu') drawMenuBackdrop(fb, frameX, frameY, menuShift(this.#housing))
+    if (this.backdrop() === 'menu')
+      drawMenuBackdrop(
+        fb,
+        frameX,
+        frameY,
+        menuShift(this.#housing),
+        this.backdropStep() / FIRE_RATE,
+      )
     else fb.clear(BLACK)
   }
 

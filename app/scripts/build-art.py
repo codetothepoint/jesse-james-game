@@ -15,8 +15,9 @@ Run: npm run art   (Python 3 with Pillow; the output is committed, so only an ar
   split in two; the edge is the rails tile far below a lit lip.
 - The shoot-out scene behind the main menu (AR-32), widened (wide.png, the 320 x 180 scene.png at
   (96, 48) inside it, checked pixel for pixel), whole, in its own colours with every pixel made
-  opaque, and the train's steam cut from scene.png as its own layer (the grey and beige plume from the stack, the pale puff beside it and
-  2 px of sky round them), which the game ripples slowly (AR-32).
+  opaque; the train's steam cut from scene.png as its own layer (the grey and beige plume from the stack,
+  and 2 px of sky round it), and the depot's flames and roof smoke cut from wide.png as two more, which
+  the game ripples (AR-32).
 
 Each image is stored as a palette (0xrrggbb numbers) and one palette index a pixel, base64, row by
 row; index 255 is see-through.
@@ -204,6 +205,64 @@ def steam_area(img):
                     grown.add(n)
         area |= grown
     return area
+
+
+# AR-32: the depot's fire and the smoke off its roof, in scene.png's coordinates (they are cut from
+# wide.png, so the smoke reaches the rows above the scene and the housing round the screen).
+DEPOT_ROOF = [(258, 108), (284, 84), (306, 96), (338, 104)]  # the roof's top edge, left to right
+FIRE_BOX = (266, 50, 332, 108)
+SMOKE_BOX = (276, -16, 360, 74)
+LAYER_EDGE = 2  # px of sky grown round the fire and the smoke, so their edges can move
+
+
+def roof_line(x):
+    """AR-32: the y of the depot roof's top edge at x (flames are only above it)."""
+    for (a, b), (c, d) in zip(DEPOT_ROOF, DEPOT_ROOF[1:]):
+        if a <= x <= c:
+            return b + (d - b) * (x - a) / (c - a)
+    return DEPOT_ROOF[-1][1]
+
+
+def grow_area(area, ok, steps):
+    for _ in range(steps):
+        grown = set()
+        for x, y in area:
+            for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if n not in area and ok(*n):
+                    grown.add(n)
+        area = area | grown
+    return area
+
+
+def fire_and_smoke(wide):
+    """AR-32: the flames above the depot's roof and the dark smoke above them, each with a little
+    sky round it, as pixel sets in wide.png's coordinates."""
+    px = wide.load()
+    wx, wy = MENU_IN_WIDE
+
+    def hls(x, y):
+        return colorsys.rgb_to_hls(*[v / 255 for v in px[x + wx, y + wy]])
+
+    def is_fire(x, y):
+        h, l, s = hls(x, y)
+        return (h < 0.15 or h > 0.96) and s > 0.45 and l > 0.28 and y < roof_line(x)
+
+    def is_smoke(x, y):
+        h, l, s = hls(x, y)
+        return s < 0.30 and 0.08 < l < 0.42
+
+    x0, y0, x1, y1 = FIRE_BOX
+    fire = {(x, y) for y in range(y0, y1) for x in range(x0, x1) if is_fire(x, y)}
+    fire = grow_area(fire, lambda x, y: x0 <= x < x1 and y0 <= y < y1 and y < roof_line(x) and not is_smoke(x, y), LAYER_EDGE)
+    x0, y0, x1, y1 = SMOKE_BOX
+    smoke = {(x, y) for y in range(y0, y1) for x in range(x0, x1) if is_smoke(x, y) and (x, y) not in fire}
+    smoke = grow_area(smoke, lambda x, y: x0 <= x < x1 and y0 <= y < y1 and (x, y) not in fire and 0.2 < hls(x, y)[1] < 0.6, LAYER_EDGE)
+    return ({(x + wx, y + wy) for x, y in fire}, {(x + wx, y + wy) for x, y in smoke})
+
+
+def in_scene(x0, y0, rows):
+    """A layer cut from wide.png, placed in scene.png's coordinates."""
+    return x0 - MENU_IN_WIDE[0], y0 - MENU_IN_WIDE[1], rows
 
 
 def whole(img):
@@ -542,6 +601,11 @@ def main():
     parts += [
         encode("MENU_SCENE", "AR-32: the shoot-out behind the main menu, widened; left and top place it round scene.png", -wx, -wy, wide_rows),
         encode("MENU_STEAM", "AR-32: the train's steam in the menu scene, with 2 px of sky round it", *layer(menu, steam_area(menu))),
+    ]
+    fire, smoke = fire_and_smoke(wide)
+    parts += [
+        encode("MENU_FIRE", "AR-32: the flames above the depot's roof, with 2 px of sky round them", *in_scene(*layer(wide, fire))),
+        encode("MENU_SMOKE", "AR-32: the dark smoke off the depot's roof, with 2 px of sky round it", *in_scene(*layer(wide, smoke))),
     ]
     parts += map_parts(scene)
     OUT.write_text("\n".join(parts))
