@@ -102,3 +102,37 @@ export async function isMenu(page: Page): Promise<boolean> {
 export async function expectMenu(page: Page): Promise<void> {
   expect(await isMenu(page)).toBe(true)
 }
+
+// F13-R10, AR-33: the MENU chevron counts from the window's top-left corner, so on a phone wider
+// than 16:9 it sits in the housing, half the housing's width left of the screen (A-02). Returns
+// that shift in game pixels: the screen's left edge from the window's, at the screen's scale.
+export async function menuSide(page: Page): Promise<number> {
+  const box = await page.locator('canvas#screen').boundingBox()
+  if (!box) throw new Error('no canvas')
+  return Math.round(box.x / (box.width / SCREEN.width))
+}
+
+// The colour of game pixel (x, y) as the phone shows it, on the screen or in the housing round it.
+export async function windowPixelAt(page: Page, x: number, y: number): Promise<number[]> {
+  const box = await page.locator('canvas#screen').boundingBox()
+  if (!box) throw new Error('no canvas')
+  if (x >= 0 && y >= 0 && x < SCREEN.width && y < SCREEN.height) return pixelAt(page, x, y)
+  const scale = box.width / SCREEN.width
+  return page.locator('canvas#backdrop').evaluate(
+    (el: HTMLCanvasElement, at) => {
+      const r = el.getBoundingClientRect()
+      const px = Math.floor((at.cx - r.left) / at.scale)
+      const py = Math.floor((at.cy - r.top) / at.scale)
+      return Array.from(el.getContext('2d')?.getImageData(px, py, 1, 1).data.slice(0, 3) ?? [])
+    },
+    { cx: box.x + (x + 0.5) * scale, cy: box.y + (y + 0.5) * scale, scale },
+  )
+}
+
+// Taps game pixel (x, y), which may lie in the housing round the screen.
+export async function tapWindowAt(page: Page, x: number, y: number): Promise<void> {
+  const box = await page.locator('canvas#screen').boundingBox()
+  if (!box) throw new Error('no canvas')
+  const scale = box.width / SCREEN.width
+  await page.mouse.click(box.x + (x + 0.5) * scale, box.y + (y + 0.5) * scale)
+}

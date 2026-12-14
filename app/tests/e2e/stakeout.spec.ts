@@ -5,10 +5,13 @@ import {
   blockAt,
   BUTTON,
   expectMenu,
+  menuSide,
   openPaused,
   pixelAt,
   startLevel,
   tapPastGuard,
+  tapWindowAt,
+  windowPixelAt,
 } from './helpers.ts'
 
 // Pass 4 (specs/passes/P04-level-stakeout.md): the stakeout in a real browser: START opens its
@@ -69,9 +72,11 @@ test('F13-AC7 F13-AC8 FL-28 FL-29 MENU pauses the stakeout; RESUME brings it bac
   await swipe(page, 120, 120, 40, 0)
   await page.clock.runFor(400)
   const map = await blockAt(page, 152, 170, 6)
-  // F13-R10, AR-33: MENU's chevron at the top left, drawn over the map.
-  expect(await pixelAt(page, 11, 13)).toEqual([...LIGHT])
-  await tapPastGuard(page, 14, 14)
+  // F13-R10, AR-33: MENU's chevron at the window's top-left corner, over the map or its housing.
+  const side = await menuSide(page)
+  expect(await windowPixelAt(page, 11 - side, 13)).toEqual([...LIGHT])
+  await page.clock.runFor(600)
+  await tapWindowAt(page, 14 - side, 14)
   await page.clock.runFor(100)
   // F13-R2: the menu, with RESUME first.
   await expectMenu(page)
