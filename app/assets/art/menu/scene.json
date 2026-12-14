@@ -1,15 +1,21 @@
 {
   "screen": "F13 the main menu",
   "image": "scene.png",
-  "made": "2026-12-13",
-  "picked_by_owner": "2026-12-13 (\"Number 2 for sure! Let's use this as the opening visual.\")",
-  "copied_from": "the second of four images (position 1) of the request below",
-  "request_id": "edff23f3-c48c-430e-bdbf-1d6fccccbcef",
-  "style": "rd_core__painterly",
-  "size": [320, 180],
-  "num_images": 4,
-  "strength": 0.75,
-  "seed": null,
-  "reference_files": ["app/assets/art/ch-02-jesse/portrait.png"],
-  "prompt": "dramatic Old West gunfight at dusk, wide cinematic movie-poster composition: the outlaw from the reference (lean bearded face, close-cropped dark beard, slightly worn wide-brimmed black felt hat with a pinched crown, black frock coat flaring open, white wing collar, black tie) mid-leap in the foreground firing two Colt revolvers, bright muzzle flashes and smoke, a steam locomotive and a burning Missouri railroad depot behind him, horses rearing, flying dust and sparks, blazing orange and purple sunset sky, heroic low camera angle, Missouri 1881, intense action, no blood"
+  "made": "2026-12-14",
+  "cut_from": "wide.png, the 320 x 180 at (96, 48); see wide.json for the request",
+  "first_scene": {
+    "screen": "F13 the main menu",
+    "image": "scene.png",
+    "made": "2026-12-13",
+    "picked_by_owner": "2026-12-13 (\"Number 2 for sure! Let's use this as the opening visual.\")",
+    "copied_from": "the second of four images (position 1) of the request below",
+    "request_id": "edff23f3-c48c-430e-bdbf-1d6fccccbcef",
+    "style": "rd_core__painterly",
+    "size": [320, 180],
+    "num_images": 4,
+    "strength": 0.75,
+    "seed": null,
+    "reference_files": ["app/assets/art/ch-02-jesse/portrait.png"],
+    "prompt": "dramatic Old West gunfight at dusk, wide cinematic movie-poster composition: the outlaw from the reference (lean bearded face, close-cropped dark beard, slightly worn wide-brimmed black felt hat with a pinched crown, black frock coat flaring open, white wing collar, black tie) mid-leap in the foreground firing two Colt revolvers, bright muzzle flashes and smoke, a steam locomotive and a burning Missouri railroad depot behind him, horses rearing, flying dust and sparks, blazing orange and purple sunset sky, heroic low camera angle, Missouri 1881, intense action, no blood"
+  }
 }

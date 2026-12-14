@@ -158,8 +158,9 @@ def layer(img, mask, extend_bottom=0):
 MENU_IN_WIDE = (96, 48)
 
 # AR-32: where the train's steam is in the menu scene.
-STEAM_BOX = (70, 58, 190, 116)  # the plume from the stack to Jesse's coat
-STEAM_PUFF_BOX = (96, 102, 130, 113)  # the pale puff beside the stack
+STEAM_BOX = (38, 62, 168, 117)  # the plume from the stack toward Jesse's coat
+STEAM_FLOOR = 114  # the train's roofs start here: no steam at or below this row
+STEAM_COAT = (150, 96)  # Jesse's coat: no steam right of x 150 below row 96
 STEAM_MIN_PART = 30  # smaller specks of grey are not steam
 STEAM_EDGE = 2  # px of sky round the steam, so its edge can move
 
@@ -175,7 +176,7 @@ def steam_area(img):
         h, l, s = hls(px[x, y])
         warm = h < 0.14 or h > 0.97
         greyish = s < 0.12 or (warm and s < 0.42)
-        return greyish and 0.20 < l < 0.97 and not (y >= 112 and x > 95)
+        return greyish and 0.20 < l < 0.97 and y < STEAM_FLOOR and not (x >= STEAM_COAT[0] and y >= STEAM_COAT[1])
 
     x0, y0, x1, y1 = STEAM_BOX
     found = {(x, y) for y in range(y0, y1) for x in range(x0, x1) if is_steam(x, y)}
@@ -194,14 +195,12 @@ def steam_area(img):
                     todo.append(n)
         if len(part) >= STEAM_MIN_PART:
             steam |= set(part)
-    x0, y0, x1, y1 = STEAM_PUFF_BOX
-    steam |= {(x, y) for y in range(y0, y1) for x in range(x0, x1) if hls(px[x, y])[1] > 0.72}
     area = set(steam)
     for _ in range(STEAM_EDGE):
         grown = set()
         for x, y in area:
             for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                if n not in area and hls(px[n])[1] > 0.25 and not (n[1] >= 110 and n[0] > 95):
+                if n not in area and hls(px[n])[1] > 0.25 and n[1] < STEAM_FLOOR and not (n[0] >= STEAM_COAT[0] and n[1] >= STEAM_COAT[1]):
                     grown.add(n)
         area |= grown
     return area

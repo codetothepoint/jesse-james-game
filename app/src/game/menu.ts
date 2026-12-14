@@ -109,10 +109,10 @@ export function drawButton(fb: Framebuffer, box: Box, word: string): void {
 // AR-32: the train's steam billows: each of its pixels shows the scene's pixel up to 2 px away, on
 // a slow wave that runs out from the stack and repeats every STEAM_PERIOD seconds.
 export const STEAM_PERIOD = 6
-const STACK_X = 78
+const STACK_X = 45
 export function steamShift(x: number, y: number, t: number): readonly [number, number] {
   const amp = Math.min(2, 1 + Math.max(0, x - STACK_X) / 70)
-  const phase = 2 * Math.PI * (t / STEAM_PERIOD - (x - STACK_X) / 40 - y / 60)
+  const phase = 2 * Math.PI * ((t % STEAM_PERIOD) / STEAM_PERIOD - (x - STACK_X) / 40 - y / 60)
   return [Math.round(amp * Math.sin(phase)), Math.round(0.7 * amp * Math.cos(phase + x / 17))]
 }
 

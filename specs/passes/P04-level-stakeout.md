@@ -184,6 +184,14 @@ The owner (2026-12-13): "The title and menu font is very bland. Let's spice is u
 - **Deliverables:** the Poster face drawn in `app/assets/fonts/posterface.py` and built into `generated/fonts.ts`; the title and the menu's words drawn in it with AR-34's colours, shadow and edge; the buttons' boxes widened to 128 px for the wider words; unit tests.
 - **Covers:** AR-32, AR-34, F13-R1, F13-R2.
 
+### P04-W17 The menu's scene repainted
+
+The owner (2026-12-13), on the menu's scene: remove the seam, the railroad tracks and the billow of dust under Jesse, and "pull the elements of the image slightly apart so they have a little bit more breathing room".
+
+- **Read:** AR-26, AR-32.
+- **Deliverables:** the repainted `wide.png` and `scene.png` in `app/assets/art/menu/` with their records and the collage that fed the pass (`source/`); the steam's box moved to the new train in `scripts/build-art.py`; the steam's wave starts at the new stack; unit tests.
+- **Covers:** AR-26, AR-32.
+
 ## Review
 
 Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No break of a requirement at runtime; `check`, `check-docs` and a rebuild of the generated files all clean. Findings and what was done (P04-W6):

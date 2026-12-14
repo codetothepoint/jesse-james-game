@@ -283,7 +283,7 @@ describe('AR-32 the train steam on the main menu', () => {
     expect(at(1)).not.toBe(at(0))
     expect(at(STEAM_PERIOD + 1.5)).toBe(at(1.5))
     for (let t = 0; t < STEAM_PERIOD; t += 0.25)
-      for (let x = 60; x < 200; x += 7)
+      for (let x = 30; x < 180; x += 7)
         for (let y = 50; y < 120; y += 5) {
           const [dx, dy] = steamShift(x, y, t)
           expect(Math.abs(dx)).toBeLessThanOrEqual(2)
