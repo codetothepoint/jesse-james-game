@@ -8,6 +8,7 @@ import {
   BACK_BUTTON,
   type Box,
   drawMenuItem,
+  drawSteam,
   levelButton,
   MENU_BUTTONS,
   MENU_SCENE_AT,
@@ -207,6 +208,7 @@ describe('F13 the main menu and the level picker', () => {
         const word = words[name]
         const ref = new Framebuffer(WIDTH, HEIGHT)
         MENU_SCENE.draw(ref, MENU_SCENE_AT.x, MENU_SCENE_AT.y)
+        drawSteam(ref, game.since, MENU_SCENE_AT.x, MENU_SCENE_AT.y)
         drawMenuItem(ref, box, word)
         expect(region(fb, box), name).toBe(region(ref, box))
       }

@@ -47,4 +47,4 @@ The owner (2026-12-13): "We need a way to get back to the main menu from anywher
 
 ## Not in this feature
 
-Keeping a paused game after the game is closed ([OQ-22](../open-questions.md)); scrolling in the picker, needed only past five levels (FL-20, that level's pass); a settings screen (out of scope, [00-vision.md](../00-vision.md)); the picker's real look ([P03](../passes/P03-look-and-sound.md)); the scene widened to fill a wider screen than 16:9 and the train's steam moving (P04-W10, P04-W11).
+Keeping a paused game after the game is closed ([OQ-22](../open-questions.md)); scrolling in the picker, needed only past five levels (FL-20, that level's pass); a settings screen (out of scope, [00-vision.md](../00-vision.md)); the picker's real look ([P03](../passes/P03-look-and-sound.md)); the scene widened to fill a wider screen than 16:9 (P04-W10).

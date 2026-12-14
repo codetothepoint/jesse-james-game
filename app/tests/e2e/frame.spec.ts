@@ -16,12 +16,12 @@ import {
 // to the menu, the music toggle remembered across a reload, the picker into the stand-in level, and
 // the screen held upright.
 
-// The music button's pixels (F13-R2: 112 x 16, top-left at (6, 106)).
+// The music button's pixels (F13-R2: its box's top-left is (6, 106)), left of the moving steam (AR-32).
 const musicButton = (page: Page) =>
   page
     .locator('canvas#screen')
     .evaluate((el: HTMLCanvasElement) =>
-      Array.from(el.getContext('2d')?.getImageData(6, 106, 112, 16).data ?? []).join(','),
+      Array.from(el.getContext('2d')?.getImageData(6, 106, 70, 16).data ?? []).join(','),
     )
 
 test('FL-11 FL-12 F12-AC3 the intro ends on the main menu', async ({ page }) => {

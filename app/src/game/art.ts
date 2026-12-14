@@ -14,6 +14,7 @@ import {
   MAP_TWIG,
   MAP_TWIG_BROKEN,
   MENU_SCENE as MENU_SCENE_DATA,
+  MENU_STEAM as MENU_STEAM_DATA,
   PORTRAIT_BOB,
   PORTRAIT_FRANK,
   STAKEOUT_BOB,
@@ -57,3 +58,5 @@ export const MAP = {
 
 // AR-32: the shoot-out scene behind the main menu.
 export const MENU_SCENE = new Picture(MENU_SCENE_DATA)
+// AR-32: its train's steam, with a little sky round it, placed in the scene by its left and top.
+export const MENU_STEAM = new Picture(MENU_STEAM_DATA)

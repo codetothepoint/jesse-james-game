@@ -13,12 +13,15 @@ Run: npm run art   (Python 3 with Pillow; the output is committed, so only an ar
   play matches the intro and outro. The ground is darkened and the twig lightened so a twig can be
   seen; the ground tiles are turned and flipped into eight looks; the broken twig is the whole one
   split in two; the edge is the rails tile far below a lit lip.
-- The shoot-out scene behind the main menu (AR-32), whole, in its own colours.
+- The shoot-out scene behind the main menu (AR-32), whole, in its own colours, and the train's steam
+  cut from it as its own layer (the grey and beige plume from the stack, the pale puff beside it and
+  2 px of sky round them), which the game ripples slowly (AR-32).
 
 Each image is stored as a palette (0xrrggbb numbers) and one palette index a pixel, base64, row by
 row; index 255 is see-through.
 """
 import base64
+import colorsys
 import random
 from collections import deque
 from pathlib import Path
@@ -148,6 +151,56 @@ def layer(img, mask, extend_bottom=0):
         sy = min(y, img.size[1] - 1)
         rows.append([px[x, sy] if (x, sy) in mask else None for x in range(x0, x1)])
     return x0, y0, rows
+
+
+# AR-32: where the train's steam is in the menu scene.
+STEAM_BOX = (70, 58, 190, 116)  # the plume from the stack to Jesse's coat
+STEAM_PUFF_BOX = (96, 102, 130, 113)  # the pale puff beside the stack
+STEAM_MIN_PART = 30  # smaller specks of grey are not steam
+STEAM_EDGE = 2  # px of sky round the steam, so its edge can move
+
+
+def steam_area(img):
+    """AR-32: the steam's pixels (grey or warm beige, neither dark nor the train) and a little sky round them."""
+    px = img.load()
+
+    def hls(c):
+        return colorsys.rgb_to_hls(*[v / 255 for v in c])
+
+    def is_steam(x, y):
+        h, l, s = hls(px[x, y])
+        warm = h < 0.14 or h > 0.97
+        greyish = s < 0.12 or (warm and s < 0.42)
+        return greyish and 0.20 < l < 0.97 and not (y >= 112 and x > 95)
+
+    x0, y0, x1, y1 = STEAM_BOX
+    found = {(x, y) for y in range(y0, y1) for x in range(x0, x1) if is_steam(x, y)}
+    steam, seen = set(), set()
+    for p in sorted(found):
+        if p in seen:
+            continue
+        part, todo = [], [p]
+        seen.add(p)
+        while todo:
+            x, y = todo.pop()
+            part.append((x, y))
+            for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if n in found and n not in seen:
+                    seen.add(n)
+                    todo.append(n)
+        if len(part) >= STEAM_MIN_PART:
+            steam |= set(part)
+    x0, y0, x1, y1 = STEAM_PUFF_BOX
+    steam |= {(x, y) for y in range(y0, y1) for x in range(x0, x1) if hls(px[x, y])[1] > 0.72}
+    area = set(steam)
+    for _ in range(STEAM_EDGE):
+        grown = set()
+        for x, y in area:
+            for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if n not in area and hls(px[n])[1] > 0.25 and not (n[1] >= 110 and n[0] > 95):
+                    grown.add(n)
+        area |= grown
+    return area
 
 
 def whole(img):
@@ -403,7 +456,11 @@ def main():
         encode("STAKEOUT_FRANK", "AR-28: Frank's figure", *layer(scene, frank)),
         encode("PORTRAIT_BOB", "AR-29: Bob's portrait on AR-19", *to_ar19(Image.open(ART / "ch-01-bob" / "portrait.png"))),
         encode("PORTRAIT_FRANK", "AR-29: Frank's portrait on AR-19", *to_ar19(Image.open(ART / "ch-03-frank" / "portrait.png"))),
-        encode("MENU_SCENE", "AR-32: the shoot-out behind the main menu", *whole(Image.open(ART / "menu" / "scene.png").convert("RGB"))),
+    ]
+    menu = Image.open(ART / "menu" / "scene.png").convert("RGB")
+    parts += [
+        encode("MENU_SCENE", "AR-32: the shoot-out behind the main menu", *whole(menu)),
+        encode("MENU_STEAM", "AR-32: the train's steam in the menu scene, with 2 px of sky round it", *layer(menu, steam_area(menu))),
     ]
     parts += map_parts(scene)
     OUT.write_text("\n".join(parts))

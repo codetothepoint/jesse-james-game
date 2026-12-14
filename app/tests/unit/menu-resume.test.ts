@@ -9,12 +9,15 @@ import {
   type Box,
   drawButton,
   drawMenuItem,
+  drawSteam,
   levelButton,
   MENU_BUTTON,
   MENU_BUTTONS,
   menuButtonAt,
   MENU_SCENE_AT,
   RESUME_MENU_BUTTONS,
+  STEAM_PERIOD,
+  steamShift,
 } from '../../src/game/menu.ts'
 import { MENU_SCENE } from '../../src/game/art.ts'
 import { CARD_FONT } from '../../src/game/fonts.ts'
@@ -142,6 +145,7 @@ describe('F13-R10 to F13-R13 MENU, RESUME, START NEW GAME', () => {
     game.draw(fb)
     const ref = new Framebuffer(WIDTH, HEIGHT)
     MENU_SCENE.draw(ref, MENU_SCENE_AT.x, MENU_SCENE_AT.y)
+    drawSteam(ref, game.since, MENU_SCENE_AT.x, MENU_SCENE_AT.y)
     drawMenuItem(ref, RESUME_MENU_BUTTONS.resume, RESUME)
     expect(region(fb, RESUME_MENU_BUTTONS.resume)).toBe(region(ref, RESUME_MENU_BUTTONS.resume))
     run(game, 5) // nothing moves while paused
@@ -233,5 +237,33 @@ describe('F13-R10 to F13-R13 MENU, RESUME, START NEW GAME', () => {
     expect(game.runKind).toBe('final')
     expect(game.music().piece).toBe('credits')
     expect(game.music().take).toBe(ending.take + 1)
+  })
+})
+
+describe('AR-32 the train steam on the main menu', () => {
+  it('AR-32 moves, never more than 2 px, and repeats every STEAM_PERIOD seconds', () => {
+    const at = (t: number): string => {
+      const fb = new Framebuffer(WIDTH, HEIGHT)
+      MENU_SCENE.draw(fb, 0, 0)
+      drawSteam(fb, t, 0, 0)
+      return region(fb, { x: 0, y: 0, w: WIDTH, h: HEIGHT })
+    }
+    expect(at(1)).not.toBe(at(0))
+    expect(at(STEAM_PERIOD + 1.5)).toBe(at(1.5))
+    for (let t = 0; t < STEAM_PERIOD; t += 0.25)
+      for (let x = 60; x < 200; x += 7)
+        for (let y = 50; y < 120; y += 5) {
+          const [dx, dy] = steamShift(x, y, t)
+          expect(Math.abs(dx)).toBeLessThanOrEqual(2)
+          expect(Math.abs(dy)).toBeLessThanOrEqual(2)
+        }
+    // Away from the steam the scene does not move.
+    const still = { x: 200, y: 120, w: 120, h: 60 }
+    const fb0 = new Framebuffer(WIDTH, HEIGHT)
+    MENU_SCENE.draw(fb0, 0, 0)
+    drawSteam(fb0, 2.2, 0, 0)
+    const fb1 = new Framebuffer(WIDTH, HEIGHT)
+    MENU_SCENE.draw(fb1, 0, 0)
+    expect(region(fb0, still)).toBe(region(fb1, still))
   })
 })

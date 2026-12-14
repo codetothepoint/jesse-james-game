@@ -2,7 +2,7 @@ import { drawText } from '../engine/font.ts'
 import type { Framebuffer } from '../engine/framebuffer.ts'
 import type { BitmapFont } from '../engine/font.ts'
 import type { Rgb } from '../engine/color.ts'
-import { MENU_SCENE } from './art.ts'
+import { MENU_SCENE, MENU_STEAM } from './art.ts'
 import { BLACK, DARK, GREY, WHITE } from './colors.ts'
 import { CARD_FONT, FONT } from './fonts.ts'
 import { LEVEL_LIST } from './levels.ts'
@@ -92,6 +92,32 @@ export function drawButton(fb: Framebuffer, box: Box, word: string): void {
   drawText(fb, FONT, word, box.x + box.w / 2, box.y, WHITE, 'center')
 }
 
+// AR-32: the train's steam billows: each of its pixels shows the scene's pixel up to 2 px away, on
+// a slow wave that runs out from the stack and repeats every STEAM_PERIOD seconds.
+export const STEAM_PERIOD = 6
+const STACK_X = 78
+export function steamShift(x: number, y: number, t: number): readonly [number, number] {
+  const amp = Math.min(2, 1 + Math.max(0, x - STACK_X) / 70)
+  const phase = 2 * Math.PI * (t / STEAM_PERIOD - (x - STACK_X) / 40 - y / 60)
+  return [Math.round(amp * Math.sin(phase)), Math.round(0.7 * amp * Math.cos(phase + x / 17))]
+}
+
+// Draws the steam at time t over the scene drawn with its top-left corner at (ox, oy). A pixel
+// whose shifted source falls outside the steam keeps the scene's own colour.
+export function drawSteam(fb: Framebuffer, t: number, ox: number, oy: number): void {
+  const s = MENU_STEAM
+  for (let j = 0; j < s.height; j += 1)
+    for (let i = 0; i < s.width; i += 1) {
+      if (!s.at(i, j)) continue
+      const [dx, dy] = steamShift(s.left + i, s.top + j, t)
+      const si = i - dx
+      const sj = j - dy
+      if (si < 0 || sj < 0 || si >= s.width || sj >= s.height) continue
+      const color = s.at(si, sj)
+      if (color) fb.set(ox + s.left + i, oy + s.top + j, color)
+    }
+}
+
 // AR-32: white words with a 1 px black edge all round (the 8 pixels around each of the word's
 // pixels), so they read over the scene.
 const OUTLINE: readonly (readonly [number, number])[] = [
@@ -123,9 +149,11 @@ export function drawMenuItem(fb: Framebuffer, box: Box, word: string): void {
   drawOutlined(fb, CARD_FONT, word, box.x + ITEM_TEXT_X - ITEM_X, box.y + ITEM_TEXT_DOWN)
 }
 
-export function drawMenu(fb: Framebuffer, musicOn: boolean, canResume = false): void {
+// The main menu, `t` seconds after it opened (the steam's clock).
+export function drawMenu(fb: Framebuffer, musicOn: boolean, canResume = false, t = 0): void {
   fb.clear(BLACK)
   MENU_SCENE.draw(fb, MENU_SCENE_AT.x, MENU_SCENE_AT.y) // AR-32
+  drawSteam(fb, t, MENU_SCENE_AT.x, MENU_SCENE_AT.y)
   TITLE.forEach((line, i) => {
     drawOutlined(fb, CARD_FONT, line, WIDTH / 2, TITLE_TOPS[i] ?? 0, 'center', TITLE_SCALES[i])
   }) // F13-R1

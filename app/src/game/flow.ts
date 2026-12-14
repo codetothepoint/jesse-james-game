@@ -406,7 +406,7 @@ export class Game implements Scene {
         this.run.draw(fb)
         return
       case 'menu':
-        drawMenu(fb, this.musicOn, this.canResume)
+        drawMenu(fb, this.musicOn, this.canResume, this.since)
         return
       case 'picker':
         drawPicker(fb)

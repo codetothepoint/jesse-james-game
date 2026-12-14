@@ -132,9 +132,13 @@ Asked by the owner on 2026-12-13: an exciting main-menu picture of Jesse in a sh
 
 The owner wants the picture to fill his Pixel 10 Pro Fold held sideways while folded (its outer screen is 2364 x 1080, 20:9, wider than 16:9) with room at the top for the title. A widened copy of the scene (512 x 256, made with Retro Diffusion's outpainting, request d3fb6bb8-3766-5814-8754-60a59bf130a9) is to be drawn past the 320 x 180 frame's sides while the main menu shows. Spec change to A-02 first.
 
-### P04-W11 The train's steam moving (to come)
+### P04-W11 The train's steam moving
 
-The owner: "let's make the steam from the train slowly billow out on a loop so the image has some motion". Spec change to AR-32 first.
+The owner: "let's make the steam from the train slowly billow out on a loop so the image has some motion".
+
+- **Read:** AR-32.
+- **Deliverables:** the steam cut from the scene by `build-art.py`; its slow ripple in the main menu; a unit test.
+- **Covers:** AR-32.
 
 ## Review
 
