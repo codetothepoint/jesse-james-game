@@ -26,7 +26,7 @@ function block(id: string): string[] {
 }
 
 describe('TX the text matches specs/05-text.md', () => {
-  it('TX-01, TX-15, TX-17 to TX-21, TX-28, TX-29, TX-31, TX-34, TX-51, TX-52 single lines', () => {
+  it('TX-01, TX-15, TX-17 to TX-21, TX-28, TX-29, TX-31, TX-34, TX-51 single lines', () => {
     const lines: Record<string, string> = {
       'TX-01': TEXT.NAME,
       'TX-15': TEXT.INTRO_SHOT,
@@ -40,7 +40,6 @@ describe('TX the text matches specs/05-text.md', () => {
       'TX-31': TEXT.FINAL_2_SHOT,
       'TX-34': TEXT.CREDITS_HINT,
       'TX-51': TEXT.RESUME,
-      'TX-52': TEXT.MENU,
     }
     for (const [id, text] of Object.entries(lines)) expect(quoted(id), id).toEqual([text])
   })

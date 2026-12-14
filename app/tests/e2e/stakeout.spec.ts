@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { SCREEN } from '../../src/app.ts'
-import { CARD_DARK_TEAL, CARD_GREY, GREY } from '../../src/game/colors.ts'
+import { CARD_DARK_TEAL, CARD_GREY, LIGHT } from '../../src/game/colors.ts'
 import {
   blockAt,
   BUTTON,
@@ -69,9 +69,9 @@ test('F13-AC7 F13-AC8 FL-28 FL-29 MENU pauses the stakeout; RESUME brings it bac
   await swipe(page, 120, 120, 40, 0)
   await page.clock.runFor(400)
   const map = await blockAt(page, 152, 170, 6)
-  // F13-R10: MENU at the top left, drawn over the map.
-  expect(await pixelAt(page, 8, 18)).toEqual([...GREY])
-  await tapPastGuard(page, 40, 18)
+  // F13-R10, AR-33: MENU's chevron at the top left, drawn over the map.
+  expect(await pixelAt(page, 11, 13)).toEqual([...LIGHT])
+  await tapPastGuard(page, 14, 14)
   await page.clock.runFor(100)
   // F13-R2: the menu, with RESUME first.
   await expectMenu(page)

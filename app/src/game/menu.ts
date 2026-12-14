@@ -3,11 +3,11 @@ import type { Framebuffer } from '../engine/framebuffer.ts'
 import type { BitmapFont } from '../engine/font.ts'
 import type { Rgb } from '../engine/color.ts'
 import { MENU_SCENE, MENU_STEAM } from './art.ts'
-import { BLACK, DARK, GREY, WHITE } from './colors.ts'
+import { BLACK, DARK, GREY, LIGHT, WHITE } from './colors.ts'
 import { CARD_FONT, FONT } from './fonts.ts'
 import { LEVEL_LIST } from './levels.ts'
 import { WIDTH } from './screen.ts'
-import { BACK, CREDITS, LEVELS, MENU, MUSIC_OFF, MUSIC_ON, RESUME, START, TITLE } from './text.ts'
+import { BACK, CREDITS, LEVELS, MUSIC_OFF, MUSIC_ON, RESUME, START, TITLE } from './text.ts'
 
 // specs/features/F13-main-menu.md: the main menu over the shoot-out scene (AR-32), and the level
 // picker, in the placeholder look.
@@ -53,8 +53,16 @@ export const RESUME_MENU_BUTTONS: Readonly<Record<MenuChoice, Box>> = {
 const menuButtons = (canResume: boolean): Readonly<Partial<Record<MenuChoice, Box>>> =>
   canResume ? RESUME_MENU_BUTTONS : MENU_BUTTONS
 
-// F13-R10: MENU on every screen of play, top left, 64 x 20.
-export const MENU_BUTTON: Box = { x: 8, y: 8, w: 64, h: 20 }
+// F13-R10: MENU on every screen of play, top left: a 20 x 20 tap area round its chevron (AR-33).
+export const MENU_BUTTON: Box = { x: 4, y: 4, w: 20, h: 20 }
+// AR-33: the chevron's top-left corner, and each of its 9 rows' left pixel (2 wide), point left.
+export const CHEVRON_AT = { x: 11, y: 9 } as const
+export const CHEVRON_ROWS = [4, 3, 2, 1, 0, 1, 2, 3, 4] as const
+const chevronPixels = (): [number, number][] =>
+  CHEVRON_ROWS.flatMap((left, row): [number, number][] => [
+    [CHEVRON_AT.x + left, CHEVRON_AT.y + row],
+    [CHEVRON_AT.x + left + 1, CHEVRON_AT.y + row],
+  ])
 // F13-R1, AR-32: the title's two lines, centred: the first at 1x with its top at y = 4, the
 // second at 2x with its top at y = 16.
 export const TITLE_TOPS = [4, 16] as const
@@ -173,9 +181,14 @@ export function drawMenuBackdrop(fb: Framebuffer, frameX: number, frameY: number
   MENU_SCENE.draw(fb, frameX + MENU_SCENE_AT.x, frameY + MENU_SCENE_AT.y)
 }
 
-// F13-R10: the MENU button, drawn over a screen of play.
+// F13-R10, AR-33: the MENU button, drawn over a screen of play: a light grey chevron pointing
+// left with a 1 px black edge, no box and no word.
 export function drawMenuButton(fb: Framebuffer): void {
-  drawButton(fb, MENU_BUTTON, MENU)
+  const stroke = chevronPixels()
+  for (const [x, y] of stroke)
+    for (let dy = -1; dy <= 1; dy += 1)
+      for (let dx = -1; dx <= 1; dx += 1) fb.set(x + dx, y + dy, BLACK)
+  for (const [x, y] of stroke) fb.set(x, y, LIGHT)
 }
 
 export function drawPicker(fb: Framebuffer): void {

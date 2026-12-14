@@ -31,7 +31,7 @@ Apart from the game's name (TX-01, the owner's), every word below is a **placeho
 
 - **TX-17** `START NEW GAME` (was START until 2026-12-13, when the owner asked for a separate "Start new game" button beside Resume)
 - **TX-51** `RESUME` (the main menu, F13-R12)
-- **TX-52** `MENU` (the button on every game screen, F13-R10)
+- **TX-52** Withdrawn (P04-W13): `MENU`, the word on the button on every game screen. The button is a chevron with no word now (F13-R10, AR-33).
 - **TX-18** `LEVELS` (the menu button and the picker's heading)
 - **TX-19** `CREDITS`
 - **TX-20** `MUSIC: ON`

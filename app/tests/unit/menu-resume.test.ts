@@ -3,11 +3,11 @@ import { textWidth } from '../../src/engine/font.ts'
 import { Framebuffer } from '../../src/engine/framebuffer.ts'
 import { seeded } from '../../src/engine/random.ts'
 import { Game } from '../../src/game/flow.ts'
-import { FONT } from '../../src/game/fonts.ts'
 import { INTRO, LEVEL_LIST } from '../../src/game/levels.ts'
 import {
   type Box,
-  drawButton,
+  CHEVRON_AT,
+  drawMenuButton,
   drawMenuItem,
   drawSteam,
   levelButton,
@@ -20,12 +20,13 @@ import {
   steamShift,
 } from '../../src/game/menu.ts'
 import { MENU_SCENE } from '../../src/game/art.ts'
+import { BLACK, LIGHT, WHITE } from '../../src/game/colors.ts'
 import { CARD_FONT } from '../../src/game/fonts.ts'
 import { HEIGHT, WIDTH } from '../../src/game/screen.ts'
 import { GUARD } from '../../src/game/shots.ts'
 import { STEP_TIME } from '../../src/game/stakeout.ts'
 import { STEPS } from '../../src/game/swipe.ts'
-import { MENU, RESUME, START } from '../../src/game/text.ts'
+import { RESUME, START } from '../../src/game/text.ts'
 import { pathTo } from './stakeout-way.ts'
 
 // P04-W8: MENU on every screen of play, RESUME and START NEW GAME (F13-R10 to F13-R13, FL-28, FL-29).
@@ -75,15 +76,23 @@ const region = (fb: Framebuffer, b: Box): string => {
     for (let x = b.x; x < b.x + b.w; x += 1) out.push(fb.get(x, y).join())
   return out.join(';')
 }
-const drawn = (draw: (fb: Framebuffer) => void, box: Box): string => {
+// AR-33: the pixels the chevron paints (its stroke and black edge), as drawn on a screen.
+const chevronOn = (draw: (fb: Framebuffer) => void): string => {
+  const mask = new Framebuffer(WIDTH, HEIGHT)
+  mask.clear(WHITE)
+  drawMenuButton(mask)
   const fb = new Framebuffer(WIDTH, HEIGHT)
   draw(fb)
-  return region(fb, box)
+  const out: string[] = []
+  for (let y = 0; y < HEIGHT; y += 1)
+    for (let x = 0; x < WIDTH; x += 1)
+      if (mask.get(x, y).join() !== WHITE.join()) out.push(fb.get(x, y).join())
+  return out.join(';')
 }
 
 describe('F13-R10 to F13-R13 MENU, RESUME, START NEW GAME', () => {
-  it('TX-17 TX-51 TX-52 F13-R2 F13-R10 the layouts, and every word fits its button', () => {
-    expect(MENU_BUTTON).toEqual({ x: 8, y: 8, w: 64, h: 20 })
+  it('TX-17 TX-51 F13-R2 F13-R10 the layouts, and every word fits its button', () => {
+    expect(MENU_BUTTON).toEqual({ x: 4, y: 4, w: 20, h: 20 })
     expect(Object.values(RESUME_MENU_BUTTONS).map((b) => [b.x, b.y, b.w, b.h])).toEqual([
       [6, 48, 112, 16],
       [6, 64, 112, 16],
@@ -94,10 +103,38 @@ describe('F13-R10 to F13-R13 MENU, RESUME, START NEW GAME', () => {
     // AR-32: each word, drawn from x = 12 with its 1 px edge, stays inside its 112 px box.
     for (const word of [START, RESUME, 'MUSIC: OFF', 'MUSIC: ON', 'LEVELS', 'CREDITS'])
       expect(textWidth(CARD_FONT, word) + 6 + 1, word).toBeLessThanOrEqual(112)
-    expect(textWidth(FONT, MENU)).toBeLessThanOrEqual(64 - 8)
     expect(menuButtonAt(60, 50, false)).toBe(null) // above START NEW GAME's four-button place
     expect(menuButtonAt(60, 50, true)).toBe('resume')
     expect(menuButtonAt(60, 58, false)).toBe('start')
+  })
+
+  it('AR-33 F13-R10 MENU is a light grey chevron pointing left, edged in black, inside its tap area', () => {
+    const fb = new Framebuffer(WIDTH, HEIGHT)
+    fb.clear(WHITE)
+    drawMenuButton(fb)
+    const at = (x: number, y: number): string => fb.get(x, y).join()
+    expect(CHEVRON_AT).toEqual({ x: 11, y: 9 })
+    expect(at(11, 13)).toBe(LIGHT.join()) // the point, on the middle row
+    expect(at(12, 13)).toBe(LIGHT.join())
+    expect(at(15, 9)).toBe(LIGHT.join()) // the top row, 4 px to the right
+    expect(at(16, 17)).toBe(LIGHT.join()) // the bottom row
+    expect(at(10, 13)).toBe(BLACK.join()) // its edge
+    expect(at(13, 13)).toBe(BLACK.join())
+    let light = 0
+    for (let y = 0; y < HEIGHT; y += 1)
+      for (let x = 0; x < WIDTH; x += 1) {
+        const c = at(x, y)
+        if (c === LIGHT.join()) light += 1
+        if (c !== WHITE.join()) {
+          expect(x >= MENU_BUTTON.x && x < MENU_BUTTON.x + MENU_BUTTON.w, `x ${String(x)}`).toBe(
+            true,
+          )
+          expect(y >= MENU_BUTTON.y && y < MENU_BUTTON.y + MENU_BUTTON.h, `y ${String(y)}`).toBe(
+            true,
+          )
+        }
+      }
+    expect(light).toBe(18) // 9 rows, 2 px each: no box, no word
   })
 
   it('F13-AC10 F13-R11 MENU in the intro opens the menu with no RESUME', () => {
@@ -111,11 +148,11 @@ describe('F13-R10 to F13-R13 MENU, RESUME, START NEW GAME', () => {
   it('F13-AC7 F13-R10 FL-27 MENU shows on cut scenes, levels and the stakeout; not in its first 0.5 s', () => {
     const game = new Game(seeded(2))
     toMenu(game)
-    const ref = drawn((fb) => drawButton(fb, MENU_BUTTON, MENU), MENU_BUTTON)
-    expect(drawn((fb) => game.draw(fb), MENU_BUTTON)).not.toBe(ref) // not on the menu
+    const ref = chevronOn((fb) => drawMenuButton(fb))
+    expect(chevronOn((fb) => game.draw(fb))).not.toBe(ref) // not on the menu
     tapBox(game, MENU_BUTTONS.start)
     expect(game.screen).toBe('cut')
-    expect(drawn((fb) => game.draw(fb), MENU_BUTTON)).toBe(ref)
+    expect(chevronOn((fb) => game.draw(fb))).toBe(ref)
     tapBox(game, MENU_BUTTON) // at 0 s: nothing at all
     expect(game.screen).toBe('cut')
     expect(game.run.index).toBe(0)

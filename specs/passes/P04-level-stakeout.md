@@ -152,6 +152,14 @@ The owner (2026-12-13): "remove the place holder picture frame level".
 - **Deliverables:** the stand-in level, its screen, its words and its drawing gone from the app; the stakeout's outro goes straight on to the final cut scenes; tests that played through the stand-in play through the stakeout instead.
 - **Covers:** F02, FL-22, FL-23, F13-R8, F13-R10, F13-AC7, TX-22 to TX-27, AR-15.
 
+### P04-W13 MENU as a chevron
+
+The owner (2026-12-13): "The menu button should be a bit smaller and should only show a discreet leftward pointing chevron. No text."
+
+- **Read:** F13-R10, AR-33.
+- **Deliverables:** the chevron in place of the MENU button, with its smaller tap area; tests named by ID.
+- **Covers:** F13-R10, AR-33, TX-52.
+
 ## Review
 
 Run 2026-12-13 on commits 9de9d27 to deed6a4 by a second agent, read-only. No break of a requirement at runtime; `check`, `check-docs` and a rebuild of the generated files all clean. Findings and what was done (P04-W6):
